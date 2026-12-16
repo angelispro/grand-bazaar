@@ -11,12 +11,16 @@ the party kills and craft with them.
 
 ## Install
 
-In Foundry's **Add-on Modules** tab, choose **Install Module** and
-paste the manifest link from the latest release.
+1. On Foundry's setup screen, open **Add-on Modules**, press **Install Module**, and paste this into **Manifest URL**:
+   `https://github.com/angelispro/grand-bazaar/releases/latest/download/module.json`
+2. Launch your world, open **Manage Modules**, turn on Angel's Emporium, Item Piles and Item Piles: D&D 5e, and save.
 
 **Needs:** Foundry 13 or 14, the dnd5e system 5.0 or later, and
 [Item Piles](https://github.com/fantasycalendar/FoundryVTT-ItemPiles) with its
-dnd5e setup applied.
+free add-on
+[Item Piles: D&D 5e](https://github.com/fantasycalendar/FoundryVTT-ItemPilesDnD5e).
+Foundry offers to install both with the Emporium. Without the add-on, shops
+have no coins to trade in until you press **Set up for dnd5e** in Diagnostics.
 
 **Works with, if you have them:** Epic Rolls 5e (haggles and thefts become a roll
 the whole table watches), midi-qol (names who landed a kill) and SW5E (see
@@ -69,8 +73,7 @@ saga and its Deeds show who felled what.
 With the SW5E module on, the Emporium plays Star Wars by itself: credits, stock
 from the SW5E compendiums, nine Star Wars trades from outposts to
 ecumenopolises, and droids and constructs salvaged with Technology. Crafting
-stays off there. Open Diagnostics once and press **Pay in credits** so Item
-Piles pays in credits.
+stays off there. Item Piles is switched to credits when the world loads.
 
 ## A campaign's own harvest book
 

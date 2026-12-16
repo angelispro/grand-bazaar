@@ -294,6 +294,35 @@ function gbEpicRollTimeoutMs() {
   return GB_EPIC_ROLL_TIMEOUT_MS;
 }
 
+/**
+ * One Epic Roll, opened from this GM's screen, and its answer read from the
+ * window here.
+ *
+ * Not Epic Rolls' own routeRequest, which waits for every connected screen to
+ * say the window opened there. One screen that does not say so within 30
+ * seconds (a player still loading, a tab asleep) lost the number the player
+ * had rolled, and Epic Rolls opened nothing it was asked for after it until
+ * the GM reloaded. Found live with harvests: a 22 on screen and nothing cut,
+ * then no dice at all for the next body.
+ *
+ * dispatchEpicRoll opens the window on every screen at once, or puts it behind
+ * one already up, with this very rollData; the window's promise settles with
+ * what was rolled, whoever concludes it. routeRequest stays for a player's
+ * screen and for an Epic Rolls that keeps its windows some other way.
+ *
+ * @param {object} rollData
+ * @returns {Promise<*>} as gbReadRollResponse reads it
+ */
+function gbOpenEpicRoll(rollData) {
+  const er = ui.EpicRolls5e;
+  if (!game.user?.isGM || !Array.isArray(er._queue) || typeof er.Socket.dispatchEpicRoll !== "function") {
+    return er.Socket.routeRequest(rollData, { users: [game.users.activeGM?.id ?? game.user.id] });
+  }
+  er.Socket.dispatchEpicRoll(rollData).catch(err =>
+    console.warn("Angel's Emporium | a connected screen did not answer Epic Rolls; the roll goes on without it:", err));
+  return [er._currentRoll, ...er._queue].find(roll => roll?.rollData === rollData)?.promise ?? null;
+}
+
 async function gbRollSkillCheck({ actor, skill, tool = null, dc, label, requestedBy = null, advantage = false, disadvantage = false, wantNatural = false }) {
   const rollData = {
     actors: [actor.uuid],
@@ -313,13 +342,12 @@ async function gbRollSkillCheck({ actor, skill, tool = null, dc, label, requeste
       // and the character's owner rolls their own dice, but only a GM can
       // conclude it: the Conclude button carries a hidden class for players.
       // Routing the hosting to the player left the ceremony unconcludable and
-      // the awaited promise never settled.
-      const host = game.users.activeGM?.id ?? game.user.id;
+      // the awaited promise never settled. See gbOpenEpicRoll.
       // Set aside if nobody finishes it (gbEpicRollTimeoutMs): a late answer is not read.
       const lapsed = Symbol("lapsed");
       let timer = null;
       const lapse = new Promise((resolve) => { timer = setTimeout(() => resolve(lapsed), gbEpicRollTimeoutMs()); });
-      const response = await Promise.race([ui.EpicRolls5e.Socket.routeRequest(rollData, { users: [host] }), lapse])
+      const response = await Promise.race([gbOpenEpicRoll(rollData), lapse])
         .finally(() => clearTimeout(timer));
       if (response === lapsed) {
         gbWarn("Roll.EpicTimedOut", { label });

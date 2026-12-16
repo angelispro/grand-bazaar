@@ -4,7 +4,7 @@ A setting pack teaches Angel's Emporium to stock and name shops in your world's
 voice. Packs are plain JSON, need no code, and can be pasted into the module
 settings, shared as a file, or registered by another module.
 
-Three ship: a neutral default, Barovia, and a Norse/seafaring pack. This document
+Three ship: a neutral default, a Gothic pack, and a Norse/seafaring pack (with Galactic for Star Wars worlds). This document
 is the contract.
 
 ---
@@ -49,7 +49,7 @@ dropdown.
 
 | Slot | Meaning | Example |
 |---|---|---|
-| `proprietor` | The owner's name | `Bildrath` |
+| `proprietor` | The shopkeeper's name | `Yesenia` |
 | `locale` | The settlement or district | `the valley` |
 | `trade` | What the sign calls the business | `sundries` |
 | `signage` | The image or adjective on the sign | `Broken` |
@@ -74,9 +74,9 @@ An overlay is a partial theme, merged onto the built-in. Only name what changes.
 
 ```json
 {
-  "id": "barovia",
-  "label": "Gothic",
-  "vocab": { "proprietor": ["Bildrath", "Arik", "Urwin"] },
+  "id": "my-gothic",
+  "label": "My gothic valley",
+  "vocab": { "proprietor": ["Dragomir", "Ludmila", "Radu"] },
   "overlays": {
     "general-store": {
       "buyMod": 1.75,
@@ -132,7 +132,7 @@ a failed one.
 ## Refusing a source
 
 A pack may name compendium prefixes it will not stock from. This is how the
-Norse pack keeps Exandria firearms out of a viking market: Chris's Premades is
+Norse pack keeps firearms out of a viking market: Chris's Premades is
 indexed by default under the legacy ruleset and carries them among its items.
 
 ```js
@@ -157,10 +157,7 @@ Three rules, and the reasons for them:
   shop in the world fails to generate, with the cause several layers from the
   symptom.
 - **A restock reads the shop's own pack**, not the world's current one, so a
-  Norse shop keeps refusing Exandria after you switch settings.
-
-Measured on a Raiders world: the catalogue goes from 1,038 entries to 900, and
-the six Exandria items to none.
+  Norse shop keeps refusing that source after you switch settings.
 
 ## Translating the guide
 

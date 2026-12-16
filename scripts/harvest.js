@@ -2305,7 +2305,10 @@ function gbHarvestOpenTo(facts) {
   if (facts?.isGM) return "ok";
   if (facts?.body === false) return "nobody";
   const hp = Number(facts?.hp);
-  if (Number.isFinite(hp) && hp > 0) return "alive";
+  // Marked dead with hit points left (the tracker's skull) is a body, as the
+  // harvest call and the Bodies window count it. Never a companion: its Dead
+  // may be stale, and Foundry leaves it on a creature that is healed.
+  if (Number.isFinite(hp) && hp > 0 && (facts?.companion || !facts?.markedDead)) return "alive";
   if (facts?.companion && !facts?.markedDead) return "dying";
   if (facts?.gm === "no" || facts?.gm === "never") return "closed";
   if (facts?.fighting) return "fighting";

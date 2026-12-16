@@ -103,7 +103,7 @@ function gbGuidePages() {
         every board. Answer any <strong>DRAFT</strong> bounty cards and word
         waiting on a shop's card (see A world that moves).${sw5e ? "" : ` At the end, with Lorekeeper, its <strong>End the
         session</strong> tells the night's harvests, deals and crafts in The
-        Saga; this module has had no End the session of its own since 0.140.0.`}</p>
+        Saga.`}</p>
 
         <h2>After every update</h2>
         <p><strong>Diagnostics</strong>: Installed correctly should name the
@@ -128,8 +128,7 @@ function gbGuidePages() {
         blade smith, armorer, droid shop, medcenter, tech shop, outfitter,
         cantina, black market), trading in credits from the SW5E compendiums,
         in outposts up to ecumenopolises. The tools for crafting are not in
-        the toolbox there; Bodies, Harvest book files and the Dawn of
-        Defiance harvest book are.</p>` : ""}
+        the toolbox there; Bodies and Harvest book files are.</p>` : ""}
 
         <p>Everything starts from one button in the token controls, on the
         left of the screen: <strong>Angel's Emporium</strong>, a list of every
@@ -298,13 +297,13 @@ function gbGuidePages() {
             at the end. Run it after an update, or when a player says something
             did nothing.</li>
         </ul>
-        <p>The session's saga, and Rolls of the Night, are Lorekeeper's
-        since 0.140.0: its <strong>End the session</strong> writes the
+        <p>The session's saga, and Rolls of the Night, are
+        Lorekeeper's: its <strong>End the session</strong> writes the
         page in The Saga from what this module keeps (${sw5e ? "the market's bargains and thefts" : `what was harvested, the
         market's bargains and thefts, crafts begun and finished, recipes
         learned`}) and the kills it records: who felled what, where, the
         attacker midi-qol names or, without it, whoever's turn it was. The
-        kills are Lorekeeper's to show (its Deeds) since 0.142.0; Angel's
+        kills are Lorekeeper's to show (its Deeds); Angel's
         Emporium only records them (setting: <em>Record kills for
         Lorekeeper</em>). Without Lorekeeper there is no saga and no
         Deeds; everything here is kept all the same.</p>
@@ -983,7 +982,7 @@ function gbGuidePages() {
         a creature besides its usual parts, and each makes real items from the
         system's packs (Slippers of Spider Climbing, Ring of Regeneration, Oil
         of Etherealness and more), asking parts by the item's rarity. A type
-        your campaign wrote its own way ("Monstrosity (Yoten)", "Swarm of Tiny
+        your campaign wrote its own way ("Monstrosity (Frostborn)", "Swarm of Tiny
         Constructs") is read as the type it names.</p>
 
         <p><strong>Stomachs.</strong> The first time a creature's common parts are cut, its
@@ -1322,11 +1321,7 @@ recipe: werewolf-rage: Entrails x1 -&gt; item Potion of Werewolf Rage, alchemist
         Imported: and the file's name in Bazaar Recipes, and the part lines on
         one in Bazaar Harvest. Import the same file again and its items and
         pages are replaced, never doubled; an item of the same name anywhere
-        else is never touched. <strong>Import the starter signatures</strong>,
-        in the same window, imports the file the module ships: an item and a
-        recipe locked behind its lore for each Saga boss with a harvest page
-        (the Witchking, Fenrir and Ormur), for you to keep, edit or
-        delete.</p>
+        else is never touched.</p>
 
         <p><strong>Find recipes</strong> in the toolbox reads every item in your
         Items tab and every item compendium, and proposes a recipe for each one
@@ -1712,7 +1707,7 @@ recipe: wyvern-sting-tonic: Stinger x1 -&gt; item Wyvern-Sting Tonic, alchemist,
 
         <p>A <strong>setting pack</strong> does more than rename things: it can
         also refuse to stock from a compendium that does not belong in its
-        world, which is how a Norse market avoids selling Exandria firearms. It
+        world, which is how a Norse market avoids selling firearms. It
         can only ever narrow the sources, never add one.</p>`
     },
     {
@@ -1781,159 +1776,9 @@ recipe: wyvern-sting-tonic: Stinger x1 -&gt; item Wyvern-Sting Tonic, alchemist,
  * once (owner's pick 3A, 0.135.0), and the rest kept for the guide's page.
  */
 const GB_WHATS_NEW = Object.freeze({
-  "0.174.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0174.Trim"]),
-    more: Object.freeze(["WhatsNew.V0174.Once"])
-  }),
-  "0.173.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0173.Towns"]),
-    more: Object.freeze(["WhatsNew.V0173.Folders", "WhatsNew.V0173.Looks"])
-  }),
-  // 0.171.0 shipped without its entry; keyed to 0.172.0 so every world on 0.171.0 or older hears it once.
-  "0.172.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0171.World"]),
-    more: Object.freeze(["WhatsNew.V0171.Word", "WhatsNew.V0171.Bounties", "WhatsNew.V0171.Prices", "WhatsNew.V0171.Clock", "WhatsNew.V0171.Away", "WhatsNew.V0172.Polish"])
-  }),
-  "0.169.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0169.Themes"]),
-    more: Object.freeze(["WhatsNew.V0169.Shop", "WhatsNew.V0169.Rest", "WhatsNew.V0169.Sound", "WhatsNew.V0169.Moments"])
-  }),
-  "0.168.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0168.Page", "WhatsNew.V0168.Counter"]),
-    more: Object.freeze(["WhatsNew.V0168.Book", "WhatsNew.V0168.Poster", "WhatsNew.V0168.Sample", "WhatsNew.V0168.Job", "WhatsNew.V0168.Themes"])
-  }),
-  "0.167.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0167.Bounties"]),
-    more: Object.freeze(["WhatsNew.V0167.Coin", "WhatsNew.V0167.Door"])
-  }),
-  "0.163.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0163.Ledger"]),
-    more: Object.freeze(["WhatsNew.V0163.Off"])
-  }),
-  "0.162.4": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V01624.Load"]),
-    more: Object.freeze([])
-  }),
-  "0.162.3": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V01623.Chip"]),
-    more: Object.freeze([])
-  }),
-  "0.162.2": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V01622.Ink"]),
-    more: Object.freeze(["WhatsNew.V01622.Undo", "WhatsNew.V01622.Order"])
-  }),
-  "0.162.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0162.Scales"]),
-    more: Object.freeze(["WhatsNew.V0162.Greyed"])
-  }),
-  "0.158.1": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V01581.Guide"]),
-    more: Object.freeze([])
-  }),
-  "0.158.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0158.Name"]),
-    more: Object.freeze(["WhatsNew.V0158.Kept"])
-  }),
-  "0.156.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0156.Dials"]),
-    more: Object.freeze(["WhatsNew.V0156.Days"])
-  }),
-  "0.155.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0155.Signs"]),
-    more: Object.freeze(["WhatsNew.V0155.Look"])
-  }),
-  "0.154.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0154.Settings"]),
-    more: Object.freeze(["WhatsNew.V0154.Coins"])
-  }),
-  "0.153.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0153.Fixes"]),
-    more: Object.freeze(["WhatsNew.V0153.Shops"])
-  }),
-  "0.152.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0152.Cards"]),
-    more: Object.freeze(["WhatsNew.V0152.Off"])
-  }),
-  "0.151.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0151.Sw5e", "WhatsNew.V0151.Dod"]),
-    more: Object.freeze([])
-  }),
-  "0.150.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0150.Commission", "WhatsNew.V0150.Rarity"]),
-    more: Object.freeze(["WhatsNew.V0150.Windows"])
-  }),
-  "0.149.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0149.Sell", "WhatsNew.V0149.Coins"]),
-    more: Object.freeze(["WhatsNew.V0149.Lists"])
-  }),
-  "0.148.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0148.Diag", "WhatsNew.V0148.Harvest"]),
-    more: Object.freeze(["WhatsNew.V0148.Windows"])
-  }),
-  "0.147.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0147.Bodies"]),
-    more: Object.freeze(["WhatsNew.V0147.Kinds"])
-  }),
-  "0.146.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0146.Grey"]),
-    more: Object.freeze([])
-  }),
-  "0.145.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0145.Gate", "WhatsNew.V0145.Asks"]),
-    more: Object.freeze(["WhatsNew.V0145.Hud"])
-  }),
-  "0.144.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0144.Credits", "WhatsNew.V0144.Dnd53"]),
-    more: Object.freeze(["WhatsNew.V0144.Senses"])
-  }),
-  "0.143.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0143.Tabs", "WhatsNew.V0143.Guide"]),
-    more: Object.freeze(["WhatsNew.V0143.Told", "WhatsNew.V0143.Rehearsal"])
-  }),
-  "0.142.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0142.Tally"]),
-    more: Object.freeze(["WhatsNew.V0142.Journal"])
-  }),
-  "0.141.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0141.Srd", "WhatsNew.V0141.Files"]),
-    more: Object.freeze(["WhatsNew.V0141.Kept", "WhatsNew.V0141.Gothic"])
-  }),
-  "0.140.1": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V01401.Close"]),
-    more: Object.freeze([])
-  }),
-  "0.140.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0140.Plays", "WhatsNew.V0140.Off"]),
-    more: Object.freeze(["WhatsNew.V0140.Saga", "WhatsNew.V0140.Relaunch"])
-  }),
-  "0.139.2": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V01392.Appraiser", "WhatsNew.V01392.Rolls"]),
-    more: Object.freeze(["WhatsNew.V01392.TwoGMs"])
-  }),
-  "0.139.1": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V01391.Sw5e", "WhatsNew.V01391.Tutorial"]),
-    more: Object.freeze(["WhatsNew.V01391.Workshop"])
-  }),
-  "0.139.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0139.Tutorial", "WhatsNew.V0139.Steps"]),
-    more: Object.freeze(["WhatsNew.V0139.Guide", "WhatsNew.V0139.Shelf"])
-  }),
-  "0.138.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0138.Workshop", "WhatsNew.V0138.Tools"]),
-    more: Object.freeze(["WhatsNew.V0138.Guide", "WhatsNew.V0138.Custom"])
-  }),
-  "0.137.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0137.Sw5e", "WhatsNew.V0137.Credits"]),
-    more: Object.freeze(["WhatsNew.V0137.Game", "WhatsNew.V0137.Off"])
-  }),
-  "0.136.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0136.Sheet", "WhatsNew.V0136.Shop", "WhatsNew.V0136.Exit"]),
-    more: Object.freeze(["WhatsNew.V0136.Chip"])
-  }),
-  "0.135.0": Object.freeze({
-    lines: Object.freeze(["WhatsNew.V0135.Players", "WhatsNew.V0135.Restock", "WhatsNew.V0135.Stock"]),
-    more: Object.freeze(["WhatsNew.V0135.Haggle", "WhatsNew.V0135.TurnedDown", "WhatsNew.V0135.Saga",
-      "WhatsNew.V0135.Standing", "WhatsNew.V0135.Guide", "WhatsNew.V0135.Words"])
+  "0.183.0": Object.freeze({
+    lines: Object.freeze(["WhatsNew.V0183.Start"]),
+    more: Object.freeze(["WhatsNew.V0183.Guide"])
   })
 });
 
@@ -1999,13 +1844,15 @@ async function gbWhatsNewCard(version, seen = "") {
  * What a GM's load says: the first-run question for a world new to the
  * Bazaar, What's new for one that has seen an earlier version, or nothing.
  * A world that has a shop, or was offered the guide, had the Bazaar before
- * 0.135.0 even with nothing chosen.
+ * 0.135.0 even with nothing chosen. "asked" is a question shown and not yet
+ * answered: a reload before the answer (to turn a module on, say) asks again (0.183.0).
  *
  * @param {{choice: string, seen: string, version: string, offered: boolean, hasShops: boolean}} state
  * @returns {"first-run"|"whats-new"|"nothing"}
  */
 function gbWelcomePlan({ choice = "", seen = "", version = "", offered = false, hasShops = false } = {}) {
   if (!choice && !seen && !offered && !hasShops) return "first-run";
+  if (choice === "asked" && !hasShops) return "first-run";
   return seen === version ? "nothing" : "whats-new";
 }
 
@@ -2054,6 +1901,7 @@ async function gbWelcome() {
   });
   if (plan === "first-run") {
     await game.settings.set(GB_ID, "guideOffered", true);
+    await game.settings.set(GB_ID, "firstRunChoice", "asked");
     new GBFirstRun().render(true);
   } else if (!choice) {
     await game.settings.set(GB_ID, "firstRunChoice", "existing");
@@ -2069,7 +1917,7 @@ class GBFirstRun extends foundry.applications.api.HandlebarsApplicationMixin(fou
     id: "grand-bazaar-first-run",
     tag: "div",
     window: { title: "GRAND-BAZAAR.FirstRun.Title", icon: "fas fa-scale-balanced", resizable: true },
-    position: { width: 680, height: 460 },
+    position: { width: 680, height: 640 },
     classes: ["grand-bazaar", "gb-dialog", "gb-first-run"],
     actions: { pick: GBFirstRun.#onPick }
   };

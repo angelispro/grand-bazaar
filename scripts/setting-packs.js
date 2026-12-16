@@ -17,7 +17,7 @@
 
 /** Every slot a naming pattern may use. Keep small: a pack author fills all of it in one sitting. */
 const GB_SLOTS = [
-  { id: "proprietor", label: "Proprietor", hint: "The owner's name.", example: "Bildrath" },
+  { id: "proprietor", label: "Proprietor", hint: "The owner's name.", example: "Yesenia" },
   { id: "locale",     label: "Place",      hint: "The settlement or district.", example: "the valley" },
   { id: "trade",      label: "Trade word", hint: "What the sign calls the business.", example: "sundries" },
   { id: "signage",    label: "Sign",       hint: "The image or adjective on the sign.", example: "Broken" },

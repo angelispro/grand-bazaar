@@ -1,10 +1,26 @@
 # Changelog
 
+## 0.183.0 (public beta)
+
+From 0.181.0 or later, a reload is enough.
+
+- **Setting up is clearer.** Item Piles: D&D 5e, the free add-on that teaches Item Piles how dnd5e counts coins, is now recommended, so Foundry offers it when you install. If it is missing, the warning names it.
+- **The welcome question waits for you.** Reload before answering how much of the Emporium your world wants, and it asks again. Its three choices now fit in the window.
+- The guide no longer describes tools that are gone.
+
+## 0.182.0 (public beta)
+
+From 0.181.0, a reload is enough.
+
+- **Harvest rolls no longer jam** when one player's screen is slow to answer Epic Rolls. Haggling, theft, study and crafting use the same roll and are fixed too.
+- **A creature marked dead with hit points left can be harvested**, and one killed off the tracker is called with the rest when the fight ends.
+- A harvest that spoiled says so, where it used to say nothing was left.
+
 ## 0.181.0 (public beta)
 
 - **One build for Foundry 13 and 14.**
 - **Diagnostics sets Item Piles up for dnd5e** when Item Piles does not recognise the system by itself.
-- The Star Wars campaign's harvest book no longer ships; a book of your own is a file you import (Harvest book files).
+- A harvest book of your own is a file you import (Harvest book files).
 - A new README; the long tour is docs/FEATURES.md.
 
 Earlier versions were private.

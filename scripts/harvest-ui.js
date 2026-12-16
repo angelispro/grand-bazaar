@@ -1188,6 +1188,7 @@ async function gbOnHarvestRequest(data, senderId = null) {
       const still = gbHarvestOpenTo(gbHarvestState(body, user));
       if (still !== "ok") { gbTellUser(user.id, "warn", GB_HARVEST_REFUSED[still], { creature: body.name }); answer(false); return; }
     }
+    const offered = total !== null && gbHarvestOffer(body).harvest.some(h => want.has(`harvest:${h.name}`));
     const made = await gbCommitHarvest(body, {
       butcher, skill, total, picked, into,
       helper: helping?.name ?? "",
@@ -1196,6 +1197,8 @@ async function gbOnHarvestRequest(data, senderId = null) {
     });
     // Nothing left by the time it was cut (another's harvest took it): said, not silent.
     if (made) gbTellUser(user.id, "info", "Harvest.DeliveredPack", { creature: body.name, actor: butcher.name });
+    // Cut and all of it spoiled is not the same: the card's own words, where this said nothing had been left to take.
+    else if (offered) gbTellUser(user.id, "info", "Harvest.Card.Ruined", { creature: body.name, actor: butcher.name });
     else gbTellUser(user.id, "info", "Harvest.NothingLeft", { creature: body.name, actor: butcher.name });
     answer(true);
   });
@@ -1462,9 +1465,50 @@ const GB_CALLED = new Set();
 function gbFightBodiesToCall(combat) {
   const rows = [];
   for (const c of combat?.combatants ?? []) rows.push(gbHarvestCallRow(c));
+  // And those that fell in it off its tracker (gbHoldForFight).
+  for (const uuid of foundry.utils.getProperty(combat ?? {}, `flags.${GB_ID}.alsoFell`) ?? []) {
+    const actor = gbFallenCreature(uuid);
+    if (actor) rows.push(gbHarvestCallRow({ actor, token: fromUuidSync(uuid) }));
+  }
   const felled = new Map(rows.map(r => [r.uuid, r.felledBy ?? ""]));
   const said = new Map(rows.map(r => [r.uuid, r.gm ?? ""]));
   return gbBodiesToCall(rows).map(b => ({ ...b, felledBy: felled.get(b.uuid) ?? "", gm: said.get(b.uuid) ?? "" }));
+}
+
+/**
+ * Keep on an encounter a body its end would miss: one that fell while it ran
+ * and is not on its tracker, never added to it or taken off it once dead. Its
+ * end then calls the party to it with the rest (gbFightBodiesToCall), as a
+ * death a fight holds is promised (gbFallenHeld).
+ *
+ * @param {Combat|null} combat
+ * @param {TokenDocument|null} token
+ */
+async function gbHoldForFight(combat, token) {
+  const scene = token?.parent;
+  // Never a hidden one, or the GM setting out corpses where nobody is looking, as gbFallenHeld asks.
+  if (!combat?.setFlag || !scene || token.hidden) return;
+  if (![...(game.users ?? [])].some(u => !u.isGM && (scene.active || u.viewedScene === scene.id))) return;
+  await gbOneAtATime(`also-fell:${combat.id}`, async () => {
+    const kept = combat.getFlag(GB_ID, "alsoFell") ?? [];
+    if (!kept.includes(token.uuid) && game.combats?.get?.(combat.id)) await combat.setFlag(GB_ID, "alsoFell", [...kept, token.uuid]);
+  });
+}
+
+/** The running fight that holds this death though no tracker lists the creature, or null: see gbHoldForFight. */
+function gbFightUnlisted(actor, token) {
+  const all = (list) => [...(list?.contents ?? (typeof list?.[Symbol.iterator] === "function" ? list : []))];
+  const sceneOf = (c) => c?.scene?.id ?? c?.scene ?? null;
+  const fights = all(game.combats);
+  if (!actor || !token || fights.some(c => all(c?.combatants).some(cb => cb?.actor === actor || cb?.tokenId === token.id))) return null;
+  return fights.find(c => c?.started && (sceneOf(c) === null || sceneOf(c) === token.parent?.id)) ?? null;
+}
+
+/** A combatant taken off a tracker: dead already, the fight keeps it (gbHoldForFight). */
+function gbOnCombatantRemoved(combatant) {
+  if (!gbResponsibleGM() || !gbSetting("harvestCall", true) || !combatant?.token) return null;
+  const row = gbHarvestCallRow(combatant);
+  return row.isNpc && row.dead ? gbHoldForFight(combatant.parent, combatant.token) : null;
 }
 
 /** Posts the harvest call for these bodies. `combat` may be a stand-in { flags } once the fight is gone (its rehearsal mark). */
@@ -1577,7 +1621,10 @@ async function gbFallenCall(actor, { once = false } = {}) {
   const scene = token?.parent ?? null;
   if (!token || !scene) return 0;
   if (once) await actor.setFlag?.(GB_ID, "standsOver", true);
-  if (gbFallenHeld(actor, token)) return 0;
+  if (gbFallenHeld(actor, token)) {
+    await gbHoldForFight(gbFightUnlisted(actor, token), token);
+    return 0;
+  }
   const entry = GB_FALLEN.get(scene.id) ?? { bodies: [], timer: null };
   if (!entry.bodies.some(b => b.uuid === token.uuid)) {
     entry.bodies.push({ uuid: token.uuid, name: String(token.name ?? actor.name ?? ""), token,
@@ -1633,6 +1680,8 @@ async function gbFlushFallen(sceneId = null) {
     if (sceneId && id !== sceneId) continue;
     clearTimeout(entry.timer);
     GB_FALLEN.delete(id);
+    // A fight begun since holds them now: its end calls them.
+    for (const b of entry.bodies) await gbHoldForFight(gbFightUnlisted(b.token?.actor, b.token), b.token);
     const bodies = entry.bodies.filter(b => !gbFallenHeld(b.token?.actor, b.token))
       .sort((a, b) => a.name.localeCompare(b.name))
       .map(b => ({ ...b, gm: gbHarvestDecision(b.token?.actor) }));
@@ -2236,6 +2285,7 @@ function gbRegisterHarvestHooks() {
     console.error("Angel's Emporium | the harvest call failed:", err));
   Hooks.on("deleteCombat", call);
   Hooks.on("combatEnd", call);
+  gbOnGMHook("deleteCombatant", (combatant) => { Promise.resolve(gbOnCombatantRemoved(combatant)).catch(err => console.error("Angel's Emporium | keeping a body taken off the tracker failed:", err)); });
   // 0.176.0: with Marshal's one card on, the bodies are a row on it (gbHarvestPart) and its buttons come back here.
   Hooks.on("marshal.afterFight", (ask) => { try { gbHarvestPart(ask); } catch (err) { console.error("Angel's Emporium | the bodies' row on Marshal's card failed:", err); } });
   Hooks.on("marshal.afterFightPress", (press) => { try { gbHarvestPress(press); } catch (err) { console.error("Angel's Emporium | the bodies' row failed:", err); } });

@@ -72,7 +72,6 @@ const GB_TOOL_ROWS = Object.freeze([
   { key: "starters", group: "crafting", tab: "setup", icon: "fas fa-book-open", title: "Tool.StarterJournals", blurb: "Tool.Blurb.Starters" },
   { key: "harvestbook", group: "crafting", tab: "setup", icon: "fas fa-feather-pointed", title: "Tool.SrdBook", blurb: "Tool.Blurb.SrdBook" },
   { key: "bookfiles", group: "crafting", tab: "setup", icon: "fas fa-file-export", title: "Tool.BookFiles", blurb: "Tool.Blurb.BookFiles", sw5e: "also" },
-  // The Dawn of Defiance harvest book (0.151.0), for an SW5E world only.
   { key: "bestiarybook", group: "crafting", tab: "setup", icon: "fas fa-paw", title: "Tool.BestiaryBook", blurb: "Tool.Blurb.BestiaryBook" },
   { key: "appraiser", group: "upkeep", tab: "setup", icon: "fas fa-scale-unbalanced", title: "Tool.Appraiser", blurb: "Tool.Blurb.Appraiser" },
   { key: "bodies", group: "session", tab: "table", icon: "fas fa-skull", title: "Tool.Bodies", blurb: "Tool.Blurb.Bodies" },

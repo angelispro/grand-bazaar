@@ -385,9 +385,7 @@ rather than six, so art is claimed as it is taken, the same way keeper names
 already are.
 
 **A setting can refuse a source.** A setting pack renames everything, but it
-could not stop an installed module putting a Blunderbuss (Exandria) on a viking
+could not stop an installed module putting a Blunderbuss on a viking
 shelf. A pack may now list source prefixes it will not stock from. It can only
 ever narrow, never add, and a narrowing that would empty the catalogue is
 ignored. See `docs/SETTING-PACKS.md`.
-
----
