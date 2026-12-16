@@ -1,0 +1,95 @@
+{{!-- Everything the module offers on one window, grouped. Every row opens
+     something; nothing changes until it does. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+    {{#if page}}
+      {{!-- The keeper's page (I, owner's pick A, 2026-11-26): where the shop stands, then what is likely next. --}}
+      <div class="gb-page-head">
+        <span class="gb-page-stamp {{#if page.open}}is-open{{else}}is-shut{{/if}}">{{page.stamp}}</span>
+        <span class="gb-page-line">{{page.line}}</span>
+      </div>
+      <dl class="gb-page-facts">
+        {{#each page.rows}}<dt>{{label}}</dt><dd>{{text}}</dd>{{/each}}
+      </dl>
+      {{#if page.next.length}}
+        <h4 class="gb-menu-group">{{localize "GRAND-BAZAAR.Page.Next"}}</h4>
+        <div class="gb-tool-list gb-page-next">
+          {{#each page.next}}
+            <button type="button" class="gb-tool gb-menu-row" data-action="run" data-key="{{key}}">
+              <span class="gb-menu-text"><b>{{label}}</b>{{#if why}}<small>{{why}}</small>{{/if}}</span>
+            </button>
+          {{/each}}
+        </div>
+      {{/if}}
+      <details class="gb-page-all">
+        <summary>{{localize "GRAND-BAZAAR.Page.AllOfIt"}}</summary>
+    {{/if}}
+    {{#each groups}}
+      <h4 class="gb-menu-group">{{label}}</h4>
+      <div class="gb-tool-list">
+        {{#each actions}}
+          <button type="button" class="gb-tool gb-menu-row" data-action="run" data-key="{{key}}">
+            <i class="{{icon}}"></i>
+            <span class="gb-menu-text"><b>{{label}}{{#each badges}}<span class="gb-pill gb-pill-{{tone}}">{{text}}</span>{{/each}}</b>{{#if hint}}<small>{{hint}}</small>{{/if}}</span>
+          </button>
+        {{/each}}
+      </div>
+    {{/each}}
+    {{#if page}}</details>{{/if}}
+    {{#if heard}}
+      {{!-- What the town has heard (word travels, the owner's look A "In the margins", 2026-11-27): each deed with its
+           chip, where it came from and how long it has; the GM lets it be known, keeps it quiet or forgets it. --}}
+      <h4 class="gb-menu-group">{{heard.title}}</h4>
+      <div class="gb-word">
+        {{#each heard.rows}}
+          <div class="gb-word-row{{#if held}} is-held{{/if}}{{#if dim}} is-dim{{/if}}">
+            <div class="gb-word-head"><b>{{text}}</b>{{#if chip}}<span class="gb-word-chip gb-word-chip-{{chip.tone}}">{{chip.text}}</span>{{/if}}</div>
+            {{#if lines}}<small>{{lines}}</small>{{/if}}
+            <div class="gb-word-acts">
+              {{#if know}}<button type="button" class="gb-act" data-action="wordKnown" data-id="{{id}}">{{localize "GRAND-BAZAAR.Word.Card.Know"}}</button>{{/if}}
+              {{#if quiet}}<button type="button" data-action="wordQuiet" data-id="{{id}}">{{localize "GRAND-BAZAAR.Word.Card.Quiet"}}</button>{{/if}}
+              <button type="button" data-action="wordForget" data-id="{{id}}">{{localize "GRAND-BAZAAR.Word.Card.Forget"}}</button>
+            </div>
+            {{#if reach}}
+              {{!-- Louder or quieter (2026-11-27): how far word the GM let be known reaches, its own reach pressed. --}}
+              <div class="gb-word-reach" role="group" aria-label="{{localize "GRAND-BAZAAR.Word.Reach.Group"}}">
+                {{#each reach}}<button type="button" data-action="wordReach" data-id="{{../id}}" data-reach="{{value}}" data-tooltip="{{hint}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}"{{#if on}} class="is-on"{{/if}}>{{label}}</button>{{/each}}
+              </div>
+            {{/if}}
+            <label class="gb-word-hear"><input type="checkbox" data-action="wordHear" data-id="{{id}}" {{checked hear}}> {{localize "GRAND-BAZAAR.Word.Card.Hear"}}</label>
+          </div>
+        {{/each}}
+        {{#if heard.hint}}<p class="hint">{{heard.hint}}</p>{{/if}}
+        <div class="gb-word-foot">
+          {{#if heard.foot}}<p class="hint">{{heard.foot}}</p>{{/if}}
+          <button type="button" data-action="wordAdd">{{localize "GRAND-BAZAAR.Word.Card.Add"}}</button>
+        </div>
+      </div>
+    {{/if}}
+    {{#if who}}
+      {{!-- Who they know (owner's pick 4A, 0.135.0): each standing, a word and its number, and a nudge either way. --}}
+      {{#if page}}<details class="gb-page-all"><summary>{{localize "GRAND-BAZAAR.Panel.Group.Who"}}</summary>{{else}}<h4 class="gb-menu-group">{{localize "GRAND-BAZAAR.Panel.Group.Who"}}</h4>{{/if}}
+      <div class="gb-who">
+        {{#each who.rows}}
+          <div class="gb-who-row">
+            <span><b>{{name}}</b> &middot; <span class="{{tone}}">{{label}}</span></span>
+            <small>{{effect}}{{#if word}} {{word}}{{/if}}</small>
+            <span class="gb-who-nudge">
+              <button type="button" data-action="nudge" data-uuid="{{uuid}}" data-delta="-1" data-tooltip="GRAND-BAZAAR.Panel.Who.Down" aria-label="{{localize 'GRAND-BAZAAR.Panel.Who.Down'}}">&minus;</button>
+              <button type="button" data-action="nudge" data-uuid="{{uuid}}" data-delta="1" data-tooltip="GRAND-BAZAAR.Panel.Who.Up" aria-label="{{localize 'GRAND-BAZAAR.Panel.Who.Up'}}">+</button>
+            </span>
+          </div>
+        {{/each}}
+        <p class="hint">{{who.hint}}</p>
+        {{#if who.others.length}}
+          <div class="gb-who-new">
+            <select name="gbWhoNew" aria-label="{{localize 'GRAND-BAZAAR.Panel.Who.Pick'}}">{{gbPeopleOptions who.others value="uuid"}}</select>
+            <button type="button" data-action="nudge" data-pick="1" data-delta="-1" data-tooltip="GRAND-BAZAAR.Panel.Who.Down" aria-label="{{localize 'GRAND-BAZAAR.Panel.Who.Down'}}">&minus;</button>
+            <button type="button" data-action="nudge" data-pick="1" data-delta="1" data-tooltip="GRAND-BAZAAR.Panel.Who.Up" aria-label="{{localize 'GRAND-BAZAAR.Panel.Who.Up'}}">+</button>
+          </div>
+        {{/if}}
+      </div>
+      {{#if page}}</details>{{/if}}
+    {{/if}}
+  </div>
+</div>

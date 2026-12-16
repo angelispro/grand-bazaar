@@ -1,0 +1,152 @@
+<div class="gb-shell">
+  <div class="gb-body">
+    {{#if inHand.length}}
+      <div class="gb-inhand">
+        <span class="gb-pill gb-pill-ok">{{localize "GRAND-BAZAAR.Ledger.Tag.Waiting"}}</span>
+        <ul>{{#each inHand}}<li>{{this.name}} &middot; {{this.when}}</li>{{/each}}</ul>
+        <button type="button" class="gb-inhand-ledger" data-action="ledger">{{localize "GRAND-BAZAAR.Window.Ledger"}}</button>
+      </div>
+    {{/if}}
+    {{#if canStudy}}
+      <p class="gb-craft-study"><button type="button" data-action="study">{{localize "GRAND-BAZAAR.Craft.Study"}}</button></p>
+      <ul class="gb-study-lines">{{#each studyLines}}<li>{{this}}</li>{{/each}}</ul>
+    {{/if}}
+    {{#if canScribe}}
+      <p class="gb-craft-study"><button type="button" data-action="scribe">{{localize "GRAND-BAZAAR.Scribe.Button"}}</button></p>
+    {{/if}}
+    {{#if canStudyReset}}
+      <p class="gb-craft-study"><button type="button" data-action="studyReset">{{localize "GRAND-BAZAAR.Craft.StudyReset"}}</button></p>
+    {{/if}}
+    {{#if impossible}}
+      <p class="gb-note">{{localize "GRAND-BAZAAR.Craft.Impossible"}}</p>
+    {{else if empty}}
+      <p class="gb-note">{{emptyLine}}</p>
+    {{else}}
+      {{#if showHelp}}
+      <label class="gb-craft-help">
+        <input type="checkbox" name="help">
+        {{localize "GRAND-BAZAAR.Craft.HelpToggle"}}
+      </label>
+      {{/if}}
+      {{#if craftRule}}<p class="hint gb-craft-rule">{{craftRule}}</p>{{/if}}
+      {{#each rowGroups}}
+      {{#if @root.showGroups}}<div class="gb-craft-group-h"><strong>{{this.title}}</strong> <span class="gb-pill gb-pill-{{this.tone}}">{{this.countText}}</span></div>{{/if}}
+      <ol class="gb-craft-list">
+        {{#each this.rows}}
+          <li class="gb-craft-row {{#if this.blocked}}gb-craft-blocked{{/if}}">
+            <div class="gb-craft-what">
+              <strong>{{this.targetName}}</strong>
+              <span class="gb-craft-from">{{this.fromText}}</span>
+              {{#if this.makesText}}<span class="gb-craft-from">{{this.makesText}}</span>{{/if}}
+              {{#if this.needsBase}}<span class="gb-craft-from {{#unless this.hasBase}}gb-warn{{/unless}}">{{this.needsBase}}</span>{{/if}}
+              {{#if this.needsComponents}}<span class="gb-craft-from {{#unless this.hasComponents}}gb-warn{{/unless}}">{{this.needsComponents}}</span>{{/if}}
+            </div>
+            <div class="gb-craft-numbers">
+              {{#if this.numbersText}}<span>{{this.numbersText}}</span>{{/if}}
+              <span>{{this.daysText}}</span>
+            </div>
+            <div class="gb-craft-state">
+              {{#if this.unknown}}
+                <span class="gb-warn">{{localize "GRAND-BAZAAR.Craft.Unknown"}}</span>
+              {{else if this.noRecord}}
+                <span class="gb-warn">{{localize "GRAND-BAZAAR.Craft.NoRecord"}}</span>
+              {{else if this.beyond}}
+                <span class="gb-warn">{{this.beyondText}}</span>
+              {{else if this.blockers.length}}
+                <span class="gb-craft-blockers">{{#each this.blockers}}<span class="gb-warn">{{this}}</span>{{/each}}</span>
+              {{else if this.onlyTool}}
+                <span class="gb-craft-only">{{localize "GRAND-BAZAAR.Craft.Group.OnlyTool"}}</span>
+              {{else}}
+                <button type="button" data-action="start" data-key="{{this.key}}">
+                  {{@root.startLabel}}
+                </button>
+              {{/if}}
+            </div>
+          </li>
+        {{/each}}
+      </ol>
+      {{/each}}
+    {{/if}}
+
+    {{#if preserve.length}}
+      <h3 class="gb-salvage-head">{{localize "GRAND-BAZAAR.Preserve.Heading"}}</h3>
+      <p class="hint">{{localize "GRAND-BAZAAR.Preserve.Hint"}}</p>
+      <ol class="gb-craft-list">
+        {{#each preserve}}
+          <li class="gb-craft-row">
+            <div class="gb-craft-what">
+              <strong>{{this.name}}</strong>
+              <span class="gb-warn">{{this.leftText}}</span>
+            </div>
+            <div class="gb-craft-numbers"><span>{{gbMarks this.feeLabel}}</span></div>
+            <div class="gb-craft-state">
+              <button type="button" data-action="preserve" data-key="{{this.key}}">{{localize "GRAND-BAZAAR.Preserve.Button"}}</button>
+            </div>
+          </li>
+        {{/each}}
+      </ol>
+    {{/if}}
+
+    {{#if mend.length}}
+      <h3 class="gb-salvage-head">{{localize "GRAND-BAZAAR.Mend.Heading"}}</h3>
+      <p class="hint">{{localize "GRAND-BAZAAR.Mend.Hint"}}</p>
+      <ol class="gb-craft-list">
+        {{#each mend}}
+          <li class="gb-craft-row {{#unless this.canMend}}gb-craft-blocked{{/unless}}">
+            <div class="gb-craft-what">
+              <strong>{{this.name}}</strong>
+              <span class="gb-craft-from">{{localize "GRAND-BAZAAR.Mend.Back"}} {{this.restores}}</span>
+            </div>
+            <div class="gb-craft-numbers">
+              {{#if this.feeGp}}<span>{{gbMarks this.feeLabel}}</span>{{/if}}
+            </div>
+            <div class="gb-craft-state">
+              {{#if this.noTool}}
+                <span class="gb-warn">{{localize "GRAND-BAZAAR.Craft.NeedsTool"}} {{this.toolLabel}}</span>
+              {{else}}
+                <button type="button" data-action="mend" data-key="{{this.key}}">{{localize "GRAND-BAZAAR.Mend.Button"}}</button>
+              {{/if}}
+            </div>
+          </li>
+        {{/each}}
+      </ol>
+    {{/if}}
+
+    {{#if salvage.length}}
+      <h3 class="gb-salvage-head">{{localize "GRAND-BAZAAR.Salvage.Heading"}}</h3>
+      <p class="hint">{{localize "GRAND-BAZAAR.Salvage.Hint"}}</p>
+      {{#if helpers.length}}
+        <div class="form-group">
+          <label for="gb-salvage-helper">{{localize "GRAND-BAZAAR.Harvest.Field.Helper"}}</label>
+          <select id="gb-salvage-helper" name="helper">
+            <option value="">{{localize "GRAND-BAZAAR.Harvest.Field.Nobody"}}</option>
+            {{gbPeopleOptions helpers}}
+          </select>
+        </div>
+      {{/if}}
+      <ol class="gb-craft-list">
+        {{#each salvage}}
+          <li class="gb-craft-row {{#unless this.canSalvage}}gb-craft-blocked{{/unless}}">
+            <div class="gb-craft-what">
+              <strong>{{this.name}}</strong>
+              <span class="gb-craft-from">{{localize "GRAND-BAZAAR.Salvage.Into"}} {{this.into}}</span>
+            </div>
+            <div class="gb-craft-numbers">
+              {{#if this.feeGp}}<span>{{gbMarks this.feeLabel}}</span>{{/if}}
+              {{#if this.dc}}<span>DC {{this.dc}}, {{this.toolLabel}}</span>{{/if}}
+            </div>
+            <div class="gb-craft-state">
+              {{#if this.noTool}}
+                <span class="gb-warn">{{localize "GRAND-BAZAAR.Craft.NeedsTool"}} {{this.toolLabel}}</span>
+              {{else}}
+                <button type="button" data-action="salvage" data-key="{{this.key}}">
+                  {{localize "GRAND-BAZAAR.Salvage.Button"}}
+                </button>
+              {{/if}}
+            </div>
+          </li>
+        {{/each}}
+      </ol>
+    {{/if}}
+  </div>
+</div>

@@ -1,0 +1,52 @@
+{{!-- A launcher. Nothing here changes anything; every row opens a window. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    {{!-- Two tabs (the owner's look B of three, 0.143.0): in play, and setting up. --}}
+    <div class="gb-tool-tabs" role="tablist" aria-label="{{localize 'GRAND-BAZAAR.Window.Tools'}}">
+      {{#each tabs}}
+        <button type="button" class="gb-tool-tab {{#if active}}gb-on{{/if}}" id="gb-tools-tab-{{key}}" role="tab" aria-selected="{{#if active}}true{{else}}false{{/if}}" aria-controls="gb-tools-panel" tabindex="{{#if active}}0{{else}}-1{{/if}}" data-action="pickTab" data-tab="{{key}}">{{label}}{{#if badge}}<span class="gb-tool-tab-dot" aria-hidden="true"></span>{{/if}}</button>
+      {{/each}}
+      {{!-- Keep the toolbox open behind what it opens (D-AE3, 0.159.0). --}}
+      <button type="button" class="gb-tool-pin {{#if pinned}}gb-on{{/if}}" data-action="pin" aria-pressed="{{#if pinned}}true{{else}}false{{/if}}"
+              data-tooltip="{{#if pinned}}GRAND-BAZAAR.Tools.Unpin{{else}}GRAND-BAZAAR.Tools.Pin{{/if}}"
+              aria-label="{{#if pinned}}{{localize 'GRAND-BAZAAR.Tools.Unpin'}}{{else}}{{localize 'GRAND-BAZAAR.Tools.Pin'}}{{/if}}"><i class="fas fa-thumbtack"></i></button>
+    </div>
+
+    {{!-- What the chosen tab shows, named by its tabs (0.180.0). --}}
+    <div class="gb-tool-panel" id="gb-tools-panel" role="tabpanel" aria-labelledby="gb-tools-tab-{{tab}}">
+
+    {{!-- Above the rows, where it is read (0.135.0): at the foot it was not.
+         Setting up only (0.148.0): the journal rows it speaks of are there. --}}
+    {{#unless flat}}
+    <p class="hint">{{localize "GRAND-BAZAAR.Tools.Intro"}}</p>
+    {{/unless}}
+
+    {{#if flat}}
+    <div class="gb-tool-list">
+      {{#each rows}}
+        <button type="button" class="gb-tool" data-action="open" data-tool="{{key}}">
+          <i class="{{icon}}"></i>
+          <b>{{label}}{{#if badge}}<span class="gb-tool-badge" title="{{badgeTitle}}">{{badge}}</span>{{/if}}</b>
+          <small>{{blurbText}}</small>
+        </button>
+      {{/each}}
+    </div>
+    {{else}}
+    {{#each groups}}
+    <h3 class="gb-tool-group">{{this.title}}</h3>
+    <div class="gb-tool-list">
+      {{#each this.rows}}
+        <button type="button" class="gb-tool" data-action="open" data-tool="{{key}}">
+          <i class="{{icon}}"></i>
+          <b>{{label}}{{#if badge}}<span class="gb-tool-badge" title="{{badgeTitle}}">{{badge}}</span>{{/if}}</b>
+          <small>{{blurbText}}</small>
+        </button>
+      {{/each}}
+    </div>
+    {{/each}}
+    {{/if}}
+    </div>
+
+  </div>
+</div>

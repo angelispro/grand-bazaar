@@ -1,0 +1,69 @@
+{{!-- Theme editor. The parts a GM reads in words are a form (VIII, owner's pick A, 2026-11-26); every change is
+      written into the theme's file below as it is made, and the file holds the rest (trade weights, rarity, price
+      band). Save saves the file. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-editor-body">
+    <div class="form-group">
+      <label for="gb-theme-select">{{localize "GRAND-BAZAAR.Themes.Field.Theme"}}</label>
+      <select id="gb-theme-select">
+        {{#each themes}}
+          <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}{{#if edited}} {{localize "GRAND-BAZAAR.Themes.Edited"}}{{/if}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="gb-theme-form">
+      <div class="form-group"><label for="gb-tf-label">{{localize "GRAND-BAZAAR.ThemeForm.Label"}}</label>
+        <input id="gb-tf-label" type="text" data-tf="label" value="{{fields.label}}"></div>
+      <div class="form-group"><label for="gb-tf-img">{{localize "GRAND-BAZAAR.ThemeForm.Img"}}</label>
+        <input id="gb-tf-img" type="text" data-tf="img" value="{{fields.img}}"></div>
+      <div class="form-group"><span class="gb-tf-k">{{localize "GRAND-BAZAAR.ThemeForm.Sells"}}</span>
+        <span class="gb-tf-chips">{{#each itemTypes}}<label class="gb-poster-chip"><input type="checkbox" data-tf="itemTypes" value="{{key}}" {{#if on}}checked{{/if}}><span>{{label}}</span></label>{{/each}}</span></div>
+      <div class="form-group"><label for="gb-tf-boost">{{localize "GRAND-BAZAAR.ThemeForm.Boost"}}</label>
+        <input id="gb-tf-boost" type="text" data-tf="boost" value="{{fields.boost}}">
+        <p class="hint">{{localize "GRAND-BAZAAR.ThemeForm.BoostHint"}}</p></div>
+      <div class="form-group"><label for="gb-tf-block">{{localize "GRAND-BAZAAR.ThemeForm.Block"}}</label>
+        <input id="gb-tf-block" type="text" data-tf="block" value="{{fields.block}}"></div>
+      <div class="form-group"><label for="gb-tf-signature">{{localize "GRAND-BAZAAR.ThemeForm.Signature"}}</label>
+        <textarea id="gb-tf-signature" rows="4" data-tf="signature">{{fields.signature}}</textarea>
+        <p class="hint">{{localize "GRAND-BAZAAR.ThemeForm.SignatureHint"}} {{{localize "GRAND-BAZAAR.Themes.Hint.Signature"}}}</p></div>
+      <div class="form-group"><label for="gb-tf-works">{{localize "GRAND-BAZAAR.ThemeForm.Works"}}</label>
+        <input id="gb-tf-works" type="text" data-tf="works" value="{{fields.works}}">
+        <p class="hint">{{localize "GRAND-BAZAAR.ThemeForm.WorksHint"}}</p></div>
+      <div class="form-group"><span class="gb-tf-k">{{localize "GRAND-BAZAAR.ThemeForm.Takes"}}</span>
+        <span class="gb-tf-chips">
+          <label class="gb-poster-chip"><input type="checkbox" data-tf="commissions" {{#if fields.commissions}}checked{{/if}}><span>{{localize "GRAND-BAZAAR.ThemeForm.Commissions"}}</span></label>
+          <label class="gb-poster-chip"><input type="checkbox" data-tf="scrolls" {{#if fields.scrolls}}checked{{/if}}><span>{{localize "GRAND-BAZAAR.ThemeForm.Scrolls"}}</span></label>
+        </span></div>
+      <div class="form-group"><label for="gb-tf-buy">{{localize "GRAND-BAZAAR.ThemeForm.Prices"}}</label>
+        <span class="gb-tf-prices"><input id="gb-tf-buy" type="number" step="0.05" min="0.05" data-tf="buyMod" value="{{fields.buyMod}}" aria-label="{{localize 'GRAND-BAZAAR.ThemeForm.Buy'}}">
+        <input type="number" step="0.05" min="0.05" data-tf="sellMod" value="{{fields.sellMod}}" aria-label="{{localize 'GRAND-BAZAAR.ThemeForm.Sell'}}"></span>
+        <p class="hint">{{localize "GRAND-BAZAAR.ThemeForm.PricesHint"}}</p></div>
+      <div class="form-group"><label for="gb-tf-patterns">{{localize "GRAND-BAZAAR.ThemeForm.Names"}}</label>
+        <textarea id="gb-tf-patterns" rows="3" data-tf="patterns">{{fields.patterns}}</textarea></div>
+      <div class="form-group"><label for="gb-tf-desc">{{localize "GRAND-BAZAAR.ThemeForm.Descriptions"}}</label>
+        <textarea id="gb-tf-desc" rows="3" data-tf="descriptions">{{fields.descriptions}}</textarea></div>
+    </div>
+
+    <details class="gb-page-all gb-theme-file">
+      <summary>{{localize "GRAND-BAZAAR.ThemeForm.File"}}</summary>
+      <p class="hint">{{localize "GRAND-BAZAAR.ThemeForm.FileHint"}}</p>
+      <textarea name="themeJson" rows="20" spellcheck="false">{{json}}</textarea>
+    </details>
+
+  </div>
+
+  <footer class="form-footer">
+      <button type="button" data-action="create"><i class="fas fa-plus"></i> {{localize "GRAND-BAZAAR.Themes.Button.New"}}</button>
+      <button type="button" data-action="save"><i class="fas fa-floppy-disk"></i> {{localize "GRAND-BAZAAR.Button.Save"}}</button>
+      <button type="button" data-action="copy"><i class="fas fa-copy"></i> {{localize "GRAND-BAZAAR.Button.Copy"}}</button>
+      <button type="button" data-action="export"><i class="fas fa-file-export"></i> {{localize "GRAND-BAZAAR.Themes.Button.Export"}}</button>
+      <button type="button" data-action="import"><i class="fas fa-file-import"></i> {{localize "GRAND-BAZAAR.Themes.Button.Import"}}</button>
+      {{#if isEdited}}
+        <button type="button" data-action="reset"><i class="fas fa-rotate-left"></i> {{localize "GRAND-BAZAAR.Themes.Button.Restore"}}</button>
+      {{/if}}
+      {{#if isCustom}}
+        <button type="button" data-action="remove"><i class="fas fa-trash"></i> {{localize "GRAND-BAZAAR.Button.Delete"}}</button>
+      {{/if}}
+  </footer>
+</div>

@@ -1,0 +1,82 @@
+/*
+ * grand-bazaar | dials.css
+ *
+ * Prices, hours and restocking as dials (0.156.0, the owner's look A of
+ * three): Generate a shop and both Hours windows. A sheet of its own, so the
+ * module's main sheet stays with the windows' look; it reads that look's
+ * tokens (gold, the type scale) and falls back to plain values without them.
+ */
+
+.grand-bazaar .gb-dials { --gb-dial-accent: var(--gb-gold, #d3ae5e); --gb-dial-line: var(--gb-rule, rgba(255, 255, 255, 0.18)); }
+
+.grand-bazaar .gb-dial-card { display: flex; flex-direction: column; gap: 10px; }
+.grand-bazaar .gb-dial-card .hint { margin: 0; }
+
+/* Prices: presets, two sliders, a worked example. */
+.grand-bazaar .gb-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.grand-bazaar .gb-chip {
+  flex: 0 0 auto; width: auto; line-height: 1.2; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid var(--gb-dial-line); background: transparent; color: inherit; font-size: var(--gb-t2, 0.8rem);
+}
+.grand-bazaar .gb-chip.gb-on { border-color: var(--gb-dial-accent); color: var(--gb-dial-accent); --button-text-color: var(--gb-dial-accent); }
+.grand-bazaar .gb-dial-row { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
+.grand-bazaar .gb-dial-row output { color: var(--gb-dial-accent); font-variant-numeric: tabular-nums; }
+.grand-bazaar .gb-dials input[type="range"] { width: 100%; accent-color: var(--gb-dial-accent); }
+.grand-bazaar .gb-dial-example {
+  margin: 0; padding: 8px 10px; border-radius: 4px; border: 1px solid var(--gb-dial-line); font-size: var(--gb-t2, 0.8rem);
+}
+
+/* Hours: a switch, the day bar, two steppers, the day pills. */
+.grand-bazaar .gb-dial-switch { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
+/* The tick box is the window look's own (the shared look): the drawn switch beside it is put away. */
+.grand-bazaar .gb-switch { display: none; }
+.grand-bazaar [data-gb-hours]:has([name="hoursEnabled"]:not(:checked)) .gb-dial-hours { display: none; }
+.grand-bazaar [data-gb-hours]:has([name="hoursEnabled"]:checked) .gb-dial-off { display: none; }
+.grand-bazaar .gb-dial-hours { display: flex; flex-direction: column; gap: 10px; }
+
+.grand-bazaar .gb-hours-bar {
+  position: relative; height: 26px; border-radius: 4px; border: 1px solid var(--gb-dial-line); overflow: hidden;
+}
+.grand-bazaar .gb-hours-open > span {
+  position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--gb-dial-accent) 35%, transparent);
+  border-left: 2px solid var(--gb-dial-accent); border-right: 2px solid var(--gb-dial-accent); box-sizing: border-box;
+}
+.grand-bazaar .gb-hours-ticks {
+  position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 6px;
+  font-size: var(--gb-t1, 0.72rem); color: var(--gb-paper-dim, inherit); pointer-events: none;
+}
+
+.grand-bazaar .gb-hours-steps { display: flex; flex-wrap: wrap; gap: 10px; }
+.grand-bazaar .gb-stepper {
+  flex: 1 1 200px; display: flex; align-items: center; gap: 6px; padding: 4px 8px;
+  border: 1px solid var(--gb-dial-line); border-radius: 4px;
+}
+.grand-bazaar .gb-stepper > span { flex-grow: 1; }
+.grand-bazaar .gb-stepper output { min-width: 3.2em; text-align: center; font-size: var(--gb-t4, 1rem); font-weight: 600; font-variant-numeric: tabular-nums; }
+.grand-bazaar .gb-stepper button,
+.grand-bazaar .gb-restock-every button { flex: 0 0 28px; width: 28px; height: 28px; padding: 0; line-height: 1; }
+
+.grand-bazaar .gb-day-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.grand-bazaar .gb-day { position: relative; cursor: pointer; }
+.grand-bazaar .gb-day input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.grand-bazaar .gb-day span {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 3.2em; height: 32px; padding: 0 8px;
+  border-radius: 6px; border: 1px solid var(--gb-dial-accent); color: var(--gb-dial-accent); font-weight: 600;
+}
+/* A ticked box is a day the shop is shut: dim and struck through. */
+.grand-bazaar .gb-day input:checked + span { border-color: var(--gb-dial-line); color: var(--gb-paper-dim, inherit); text-decoration: line-through; }
+.grand-bazaar .gb-day input:focus-visible + span { outline: 2px solid var(--gb-dial-accent); outline-offset: 2px; }
+
+/* Restock: by hand or on a schedule, and how often. */
+.grand-bazaar .gb-seg { display: flex; border: 1px solid var(--gb-dial-line); border-radius: 4px; overflow: hidden; }
+.grand-bazaar .gb-seg label { flex: 1; position: relative; cursor: pointer; }
+.grand-bazaar .gb-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.grand-bazaar .gb-seg span { display: block; padding: 7px 10px; text-align: center; font-weight: 600; color: var(--gb-paper-dim, inherit); }
+.grand-bazaar .gb-seg input:checked + span { color: var(--gb-dial-accent); box-shadow: inset 0 -2px 0 var(--gb-dial-accent); }
+.grand-bazaar .gb-seg input:focus-visible + span { outline: 2px solid var(--gb-dial-accent); outline-offset: -2px; }
+.grand-bazaar .gb-restock-every { display: flex; align-items: center; gap: 6px; }
+.grand-bazaar .gb-restock-every input[type="number"] { flex: 0 0 4em; width: 4em; text-align: center; }
+.grand-bazaar .gb-dial-card:has([name="restockMode"][value="manual"]:checked) .gb-restock-every { display: none; }
+
+/* The Hours board's shop list reads in the body face, not the art list's typewriter. */
+.grand-bazaar.gb-schedule .gb-art-names small { font-family: inherit; }

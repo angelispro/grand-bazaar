@@ -1,0 +1,73 @@
+{{!-- Shared by Generate a shop, the single-shop dialog and the world board.
+      Not a window body: it is one part of one, which is why it has no shell of
+      its own. The dials (0.156.0, the owner's look A): every value stays in
+      the field it always had, so what reads the form is unchanged; the buttons
+      and the day bar are drawn and wired by gbWireDials. --}}
+<div class="gb-schedule-fields gb-dials">
+  <fieldset class="gb-dial-card" data-gb-hours>
+    <legend>{{localize "GRAND-BAZAAR.Schedule.Legend.Hours"}}</legend>
+
+    <label class="gb-dial-switch">
+      <input type="checkbox" name="hoursEnabled" {{#if hours.enabled}}checked{{/if}}>
+      <span class="gb-switch" aria-hidden="true"></span>
+      <span>{{localize "GRAND-BAZAAR.Schedule.Field.Keep"}}</span>
+    </label>
+    <p class="hint gb-dial-off">{{localize "GRAND-BAZAAR.Schedule.Hint.Keep"}}</p>
+
+    <div class="gb-dial-hours">
+      <div class="gb-hours-bar" aria-hidden="true">
+        <span class="gb-hours-open"></span>
+        <span class="gb-hours-ticks"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></span>
+      </div>
+      <div class="gb-hours-steps">
+        <div class="gb-stepper">
+          <span>{{localize "GRAND-BAZAAR.Dials.Opens"}}</span>
+          <button type="button" data-gb-step="open" data-gb-by="-30" aria-label="{{localize 'GRAND-BAZAAR.Dials.OpenEarlier'}}">&minus;</button>
+          <output data-gb-show="open">{{hours.open.hour}}:00</output>
+          <button type="button" data-gb-step="open" data-gb-by="30" aria-label="{{localize 'GRAND-BAZAAR.Dials.OpenLater'}}">+</button>
+        </div>
+        <div class="gb-stepper">
+          <span>{{localize "GRAND-BAZAAR.Dials.Closes"}}</span>
+          <button type="button" data-gb-step="close" data-gb-by="-30" aria-label="{{localize 'GRAND-BAZAAR.Dials.CloseEarlier'}}">&minus;</button>
+          <output data-gb-show="close">{{hours.close.hour}}:00</output>
+          <button type="button" data-gb-step="close" data-gb-by="30" aria-label="{{localize 'GRAND-BAZAAR.Dials.CloseLater'}}">+</button>
+        </div>
+      </div>
+      <input type="hidden" name="openHour" value="{{hours.open.hour}}">
+      <input type="hidden" name="openMinute" value="{{hours.open.minute}}">
+      <input type="hidden" name="closeHour" value="{{hours.close.hour}}">
+      <input type="hidden" name="closeMinute" value="{{hours.close.minute}}">
+
+      <div class="gb-day-pills" role="group" aria-label="{{localize 'GRAND-BAZAAR.Shop.Field.ClosedOn'}}">
+        {{#each weekdays}}
+          <label class="gb-day" data-tooltip="{{label}}">
+            <input type="checkbox" name="closedWeekdays" value="{{index}}" {{#if selected}}checked{{/if}} aria-label="{{label}}">
+            <span>{{short}}</span>
+          </label>
+        {{/each}}
+      </div>
+      <p class="hint">{{localize "GRAND-BAZAAR.Dials.DaysHint"}}</p>
+      <label class="gb-dial-switch gb-keeps-holidays">
+        <input type="checkbox" name="keepsHolidays" {{#unless (eq hours.keepsHolidays false)}}checked{{/unless}}>
+        <span class="gb-switch" aria-hidden="true"></span>
+        <span>{{localize "GRAND-BAZAAR.Daily.Field.KeepsHolidays"}}</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="gb-dial-card">
+    <legend>{{localize "GRAND-BAZAAR.Schedule.Legend.Restock"}}</legend>
+    <div class="gb-seg" role="radiogroup" aria-label="{{localize 'GRAND-BAZAAR.Shop.Field.Restock'}}">
+      <label><input type="radio" name="restockMode" value="manual" {{#unless (eq restock.mode "interval")}}checked{{/unless}}><span>{{localize "GRAND-BAZAAR.Dials.ByHand"}}</span></label>
+      <label><input type="radio" name="restockMode" value="interval" {{#if (eq restock.mode "interval")}}checked{{/if}}><span>{{localize "GRAND-BAZAAR.Dials.OnSchedule"}}</span></label>
+    </div>
+    <div class="gb-restock-every">
+      <span>{{localize "GRAND-BAZAAR.Dials.Every"}}</span>
+      <button type="button" data-gb-days="-1" aria-label="{{localize 'GRAND-BAZAAR.Dials.FewerDays'}}">&minus;</button>
+      <input type="number" name="restockDays" min="1" value="{{restockDays}}" aria-label="{{localize 'GRAND-BAZAAR.Shop.Field.RestockDays'}}">
+      <button type="button" data-gb-days="1" aria-label="{{localize 'GRAND-BAZAAR.Dials.MoreDays'}}">+</button>
+      <span>{{localize "GRAND-BAZAAR.Shop.Restock.Days"}}</span>
+    </div>
+    <p class="hint gb-restock-every">{{localize "GRAND-BAZAAR.Schedule.Hint.Restock"}}</p>
+  </fieldset>
+</div>

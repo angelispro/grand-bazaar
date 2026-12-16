@@ -1,0 +1,45 @@
+{{!-- Find recipes: grouped by where each item came from, each with the sentence it was read from. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+    {{#if loading}}
+      <p class="gb-note"><i class="fas fa-spinner fa-spin" inert></i> {{localize "GRAND-BAZAAR.RecipeFinder.Reading"}}</p>
+    {{else if failed}}
+      <p class="gb-note">{{localize "GRAND-BAZAAR.RecipeFinder.Failed"}}</p>
+    {{else if total}}
+      <p class="gb-note">{{localize "GRAND-BAZAAR.RecipeFinder.Intro"}}</p>
+      {{#each groups}}
+      <section class="gb-rf-group" data-gb-group="{{index}}">
+        <header class="gb-rf-source">
+          <span>{{source}} ({{count}})</span>
+          <button type="button" data-action="all" data-group="{{index}}">{{localize "GRAND-BAZAAR.RecipeFinder.TickAll"}}</button>
+        </header>
+        {{#each rows}}
+        <div class="gb-rf-row">
+          <input type="checkbox" name="pick" value="{{index}}" aria-label="{{name}}">
+          <div class="gb-rf-what">
+            <div class="gb-rf-name">
+              <strong>{{name}}</strong>
+              {{#if creature}}<span class="gb-pill gb-pill-ok">{{localize "GRAND-BAZAAR.Craft.OnlyFrom" creature=creature}}</span>{{/if}}
+              {{#if noYield}}<span class="gb-pill gb-pill-warn">{{noYield}}</span>{{/if}}
+              {{#if inJournal}}<span class="gb-pill gb-pill-warn">{{localize "GRAND-BAZAAR.RecipeFinder.InJournal"}}</span>{{/if}}
+            </div>
+            <div class="gb-rf-recipe">
+              <input type="number" name="count-{{index}}" value="{{count}}" min="1" max="99" step="1" aria-label="{{localize "GRAND-BAZAAR.RecipeFinder.CountLabel"}}">
+              {{gbSay "GRAND-BAZAAR.RecipeFinder.Makes" parts=partsText tool=toolLabel grade=grade worth=worth}}
+            </div>
+            <blockquote class="gb-rf-quote">{{sentence}}</blockquote>
+          </div>
+        </div>
+        {{/each}}
+      </section>
+      {{/each}}
+    {{else}}
+      <p class="gb-note gb-empty">{{localize "GRAND-BAZAAR.RecipeFinder.Empty"}}</p>
+    {{/if}}
+  </div>
+
+  <footer class="form-footer gb-rf-footer">
+    <span class="gb-report-meta">{{whereTo}}</span>
+    {{#if total}}<button type="button" data-action="add"><i class="fas fa-plus" inert></i> {{addLabel}}</button>{{/if}}
+  </footer>
+</div>

@@ -1,0 +1,71 @@
+{{!-- Discovery wording (layout C): each skill beside the creatures that roll
+      it, and the chosen skill's six lines with a preview that follows the
+      typing. Nothing is written until Save. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-dw">
+    <p class="hint gb-dw-intro">{{localize "GRAND-BAZAAR.DiscoveryWording.Intro"}}</p>
+    <div class="gb-dw-body">
+
+      <nav class="gb-dw-skills">
+        {{#each skills}}
+          <button type="button" class="gb-dw-skill{{#if active}} active{{/if}}" data-action="pick" data-skill="{{id}}">
+            <span class="gb-dw-skill-name">{{label}}</span>
+            <small>{{rolledBy}}</small>
+          </button>
+        {{/each}}
+        {{#if addable.length}}
+          <select class="gb-dw-add" name="addSkill">
+            <option value="">{{localize "GRAND-BAZAAR.DiscoveryWording.AddSkill"}}</option>
+            {{#each addable}}<option value="{{id}}">{{label}}</option>{{/each}}
+          </select>
+        {{/if}}
+      </nav>
+
+      <section class="gb-dw-editor">
+        <h3>{{activeLabel}}</h3>
+        {{#if isDefault}}
+          <p class="hint">{{localize "GRAND-BAZAAR.DiscoveryWording.AnySkillHint"}}</p>
+        {{else}}
+          <fieldset class="gb-dw-types">
+            <legend>{{localize "GRAND-BAZAAR.DiscoveryWording.RolledBy"}}</legend>
+            {{#each types}}
+              <label class="gb-dw-type"><input type="checkbox" data-type="{{id}}" {{#if checked}}checked{{/if}} {{#if locked}}disabled{{/if}}> {{label}}</label>
+            {{/each}}
+            <p class="hint">{{localize "GRAND-BAZAAR.DiscoveryWording.RolledByHint"}}</p>
+          </fieldset>
+        {{/if}}
+
+        {{#each lines}}
+          <div class="form-group stacked gb-dw-line">
+            <label for="gb-dw-{{line}}">{{label}}</label>
+            {{#if long}}
+              <textarea id="gb-dw-{{line}}" name="line.{{line}}" rows="2">{{value}}</textarea>
+            {{else}}
+              <input id="gb-dw-{{line}}" type="text" name="line.{{line}}" value="{{value}}">
+            {{/if}}
+          </div>
+        {{/each}}
+        <p class="hint">{{fillIns}}</p>
+
+        <div class="gb-dw-preview">
+          <p class="gb-dw-preview-label">{{localize "GRAND-BAZAAR.DiscoveryWording.Preview"}}</p>
+          <p class="gb-dw-preview-page" data-preview="page">{{preview.page}}</p>
+          <div class="gb-dw-preview-card">
+            <p><strong data-preview="title">{{preview.title}}</strong></p>
+            <p data-preview="text">{{preview.text}}</p>
+            <p><span class="gb-dw-preview-button" data-preview="button">{{preview.button}}</span></p>
+            <p class="hint"><span data-preview="met">{{preview.met}}</span></p>
+            <p class="hint"><span data-preview="missed">{{preview.missed}}</span></p>
+          </div>
+        </div>
+
+        <button type="button" class="gb-dw-reset" data-action="reset"><i class="fas fa-rotate-left"></i> {{resetLabel}}</button>
+      </section>
+    </div>
+  </div>
+
+  <footer class="form-footer">
+    <button type="button" data-action="restore"><i class="fas fa-rotate-left"></i> {{localize "GRAND-BAZAAR.DiscoveryWording.Restore"}}</button>
+    <button type="submit"><i class="fas fa-floppy-disk"></i> {{localize "GRAND-BAZAAR.Button.Save"}}</button>
+  </footer>
+</div>

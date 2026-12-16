@@ -1,0 +1,62 @@
+<div class="gb-shell">
+  <div class="gb-body">
+    <p class="gb-note">{{localize "GRAND-BAZAAR.JournalLoot.Intro" chapter=chapter}}</p>
+
+    {{#each pages}}
+    {{#if group}}<h3 class="gb-jl-group">{{group}}</h3>{{/if}}
+    <section class="gb-jl-page {{#unless anything}}gb-row-quiet{{/unless}}">
+      <label class="gb-jl-head">
+        <input type="checkbox" data-gb-page="{{id}}" {{#if ticked}}checked{{/if}} {{#unless anything}}disabled{{/unless}}>
+        <strong>{{name}}</strong>
+        <span class="gb-report-meta">{{summary}}</span>
+      </label>
+
+      {{#if built}}
+      <div class="gb-report-meta gb-jl-built"><i class="fas fa-clone" inert></i> {{built}}</div>
+      {{/if}}
+
+      {{#if coins}}
+      <div class="gb-report-meta">{{gbMarks coins}}</div>
+      {{/if}}
+
+      {{#if rolls.length}}
+      <div class="gb-report-meta">{{localize "GRAND-BAZAAR.JournalLoot.ToRoll"}} {{#each rolls}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>
+      {{/if}}
+
+      {{#if gems.length}}
+      <div class="gb-report-meta">{{#each gems}}{{this}}{{#unless @last}}; {{/unless}}{{/each}}</div>
+      {{/if}}
+
+      {{#if matched.length}}
+      <div class="gb-report-meta">{{localize "GRAND-BAZAAR.JournalLoot.Certain"}} {{#each matched}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>
+      {{/if}}
+
+      {{#each fuzzy}}
+      <div class="gb-jl-choice">
+        <span>&ldquo;{{asWritten}}&rdquo;</span>
+        <select data-gb-choice="{{key}}">
+          <option value="">{{localize "GRAND-BAZAAR.JournalLoot.Skip"}}</option>
+          {{#each candidates}}
+          <option value="{{uuid}}" {{#if chosen}}selected{{/if}}>{{name}}</option>
+          {{/each}}
+        </select>
+      </div>
+      {{/each}}
+
+      {{#if invented.length}}
+      <div class="gb-report-meta">{{localize "GRAND-BAZAAR.JournalLoot.Invented"}} {{#each invented}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>
+      {{/if}}
+
+      {{#if unmatched.length}}
+      <div class="gb-report-meta gb-jl-unmatched">{{localize "GRAND-BAZAAR.JournalLoot.Unmatched"}} {{#each unmatched}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>
+      {{/if}}
+    </section>
+    {{/each}}
+  </div>
+
+  <footer class="form-footer">
+    <button type="button" data-action="build">
+      <i class="fas fa-box-open"></i> {{gbCount "JournalLoot.Build" tickedCount}}
+    </button>
+  </footer>
+</div>

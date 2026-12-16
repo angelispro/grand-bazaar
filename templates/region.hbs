@@ -1,0 +1,82 @@
+{{!-- A region: several settlements at once, arranged around one seat. Every
+      shop still goes through the ordinary generator. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    <fieldset>
+      <legend>{{localize "GRAND-BAZAAR.Region.Legend.Place"}}</legend>
+
+      <div class="form-group">
+        <label for="gb-region-name">{{localize "GRAND-BAZAAR.Field.Name"}}</label>
+        <div class="gb-name-row">
+          <input id="gb-region-name" type="text" name="name" value="{{name}}"
+                 placeholder="{{localize 'GRAND-BAZAAR.Region.Placeholder.Name'}}">
+          <button type="button" data-action="rollName"
+                  aria-label="{{localize 'GRAND-BAZAAR.Tooltip.RollName'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Tooltip.RollName'}}"><i class="fas fa-dice"></i></button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="gb-region-img">{{localize "GRAND-BAZAAR.Art.Field"}}</label>
+        <div class="gb-name-row">
+          <img class="gb-art-preview" src="{{imgPreview}}" alt="">
+          <input id="gb-region-img" type="text" name="img" value="{{img}}"
+                 placeholder="{{localize 'GRAND-BAZAAR.Art.PlacePlaceholder'}}">
+          <button type="button" data-action="pickImage"
+                  aria-label="{{localize 'GRAND-BAZAAR.Art.Browse'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Art.Browse'}}"><i class="fas fa-image"></i></button>
+        </div>
+        <p class="hint">{{localize "GRAND-BAZAAR.Art.PlaceHint"}}</p>
+      </div>
+
+      <div class="form-group">
+        <label for="gb-region-scale">{{localize "GRAND-BAZAAR.Region.Field.Scale"}}</label>
+        <select id="gb-region-scale" name="scale">
+          {{#each scales}}
+            <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}} &middot; {{hint}}</option>
+          {{/each}}
+        </select>
+        <p class="hint">{{countHint}}</p>
+      </div>
+
+      <div class="form-group">
+        <label for="gb-region-pack">{{localize "GRAND-BAZAAR.Field.Setting"}}</label>
+        <select id="gb-region-pack" name="settingPack">
+          {{#each packs}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <p class="hint">{{localize "GRAND-BAZAAR.Region.Hint.Pack"}}</p>
+      </div>
+
+      <div class="form-group">
+        <label for="gb-region-level">{{localize "GRAND-BAZAAR.Field.PartyLevel"}}</label>
+        <input id="gb-region-level" type="number" name="level" min="1" max="20" value="{{level}}">
+        <p class="hint">{{localize "GRAND-BAZAAR.Region.Hint.Level"}}</p>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{localize "GRAND-BAZAAR.Legend.Repeatability"}}</legend>
+
+      <div class="form-group">
+        <label for="gb-region-seed">{{localize "GRAND-BAZAAR.Field.Seed"}}</label>
+        <input id="gb-region-seed" type="text" name="seed"
+               placeholder="{{localize 'GRAND-BAZAAR.Region.Placeholder.Seed'}}">
+        <p class="hint">{{localize "GRAND-BAZAAR.Region.Hint.Seed"}}</p>
+      </div>
+
+      <label class="gb-toggle">
+        <input type="checkbox" name="journal" checked>
+        <span>{{localize "GRAND-BAZAAR.Region.Toggle.Journal"}}</span>
+      </label>
+    </fieldset>
+
+    <p class="hint">{{localize "GRAND-BAZAAR.Region.Example" name=exampleName}}</p>
+
+  </div>
+
+  <footer class="form-footer">
+    <button type="button" data-action="example">
+      <i class="fas fa-book-atlas"></i> {{localize "GRAND-BAZAAR.Region.Button.Example"}}
+    </button>
+    <button type="submit"><i class="fas fa-map"></i> {{localize "GRAND-BAZAAR.Region.Button.Build"}}</button>
+  </footer>
+</div>

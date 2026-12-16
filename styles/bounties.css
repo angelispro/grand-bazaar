@@ -1,0 +1,114 @@
+/* ---- Trader bounties (the owner's picks A, A of 2026-11-23): the strip in a shop's window, the bounty's own window,
+   the form that posts one, the token HUD button and the kill's chat card. Paper under the plate: the display face for
+   headings and buttons, the reading face for lines, four sizes (12.8, 16, 20 and 25px), a dotted rule between rows. ---- */
+
+/* "Bounties this shop pays": above the wares, on the shop's paper. */
+.gb-bounty-strip {
+  --gb-b1: 0.8rem; --gb-b4: 1rem; --gb-b5: 1.25rem;
+  flex: 0 0 auto; padding: 4px 14px 8px; font-family: var(--gb-read); color: var(--gb-paper-ink);
+  border-bottom: 1px solid color-mix(in srgb, var(--gb-paper-ink) 30%, transparent);
+}
+/* Item Piles lets every child of the pane grow; the strip is as tall as its lines, and scrolls when a shop pays for many. */
+.item-piles-merchant-sheet .merchant-right-pane > .gb-bounty-strip { flex: 0 0 auto; max-height: 45%; overflow-y: auto; }
+.gb-bounty-strip .gb-bounty-strip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.gb-bounty-strip h4 {
+  margin: 8px 0 2px; padding: 0; border: 0; font-family: var(--gb-display); font-weight: 400; font-size: var(--gb-b1); line-height: 1.3;
+  letter-spacing: 0.1em; text-transform: none; color: var(--gb-rubric);
+}
+.gb-bounty-strip .gb-bounty-ledger {
+  flex: none; width: auto; height: auto; min-height: 44px; padding: 0 4px; border: 0; background: none; box-shadow: none;
+  font-family: var(--gb-read); font-size: var(--gb-b4); font-style: italic; text-decoration: underline; text-underline-offset: 2px;
+  color: var(--gb-paper-ink); --button-text-color: var(--gb-paper-ink); cursor: pointer;
+}
+:is(.gb-bounty-strip, .application.grand-bazaar .window-content) .gb-bounty-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; align-items: center;
+  padding: 8px 0; border-bottom: 1px dotted var(--gb-paper-rule);
+}
+.gb-bounty-strip .gb-bounty-row:last-child { border-bottom: 0; }
+:is(.gb-bounty-strip, .application.grand-bazaar .window-content) .gb-bounty-words { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+:is(.gb-bounty-strip, .application.grand-bazaar .window-content) .gb-bounty-words > strong { font-size: var(--gb-b5, var(--gb-t5)); font-weight: 600; line-height: 1.2; color: var(--gb-paper-ink); overflow-wrap: anywhere; }
+:is(.gb-bounty-strip, .application.grand-bazaar .window-content) :is(.gb-bounty-line, .gb-bounty-note, .gb-bounty-who) {
+  font-size: var(--gb-b4, var(--gb-t4)); font-style: italic; line-height: 1.3; color: var(--gb-paper-dim);
+}
+:is(.gb-bounty-strip, .application.grand-bazaar .window-content) .gb-bounty-who { font-style: normal; }
+/* The one main action of a row: pay what is waiting. */
+:is(.gb-bounty-strip, .application.grand-bazaar .window-content) .gb-bounty-turnin {
+  flex: none; width: auto; height: auto; min-height: 44px; padding: 0 16px; border-radius: 3px; box-shadow: none; white-space: nowrap; cursor: pointer;
+  background: var(--gb-plate); border: 1px solid var(--gb-trim); color: var(--gb-on-plate); --button-text-color: var(--gb-on-plate);
+  font-family: var(--gb-display); font-size: var(--gb-b4, var(--gb-t4)); letter-spacing: 0.02em; line-height: 1;
+}
+:is(.gb-bounty-strip, .application.grand-bazaar .window-content) .gb-bounty-turnin:hover {
+  background: color-mix(in srgb, var(--gb-plate) 86%, var(--gb-on-plate)); border-color: var(--gb-trim); color: var(--gb-on-plate);
+}
+.gb-bounty-strip button:focus-visible, .application.grand-bazaar .window-content :is(.gb-bounty-turnin, .gb-bounty-step):focus-visible {
+  outline: 2px solid var(--gb-rubric); outline-offset: 2px;
+}
+
+/* The bounty's own window: the same rows, and under each the GM's hand on the count. */
+.application.grand-bazaar.gb-bounty-window .gb-bounty-gm { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.application.grand-bazaar.gb-bounty-window .gb-bounty-step {
+  flex: none; width: 44px; height: 44px; padding: 0; border-radius: 3px; background: none; box-shadow: none; cursor: pointer;
+  border: 1px solid var(--gb-paper-ink); color: var(--gb-paper-ink); --button-text-color: var(--gb-paper-ink);
+  font-family: var(--gb-read); font-size: var(--gb-t5); line-height: 1;
+}
+.application.grand-bazaar.gb-bounty-window .gb-bounty-step:disabled { border-style: dashed; border-color: var(--gb-paper-dim); color: var(--gb-paper-dim); cursor: default; }
+.application.grand-bazaar.gb-bounty-window .gb-bounty-count { min-width: 5.5em; text-align: center; font-size: var(--gb-t4); font-variant-numeric: tabular-nums; color: var(--gb-paper-ink); }
+.application.grand-bazaar.gb-bounty-window .gb-bounty-gm .gb-linkish { min-height: 44px; margin-left: 6px; }
+.application.grand-bazaar.gb-bounty-window .form-footer:empty { display: none; }
+
+/* The form: which creatures, as two choices with a line each. */
+.application.grand-bazaar.gb-bounty-form .gb-bounty-how { display: flex; gap: 12px; align-items: flex-start; min-height: 44px; padding: 7px 0; border-bottom: 1px dotted var(--gb-paper-rule); cursor: pointer; }
+.application.grand-bazaar.gb-bounty-form .gb-bounty-how > span { display: flex; flex-direction: column; }
+.application.grand-bazaar.gb-bounty-form .gb-bounty-how b { font-size: var(--gb-t5); font-weight: 600; line-height: 1.2; }
+.application.grand-bazaar.gb-bounty-form .gb-bounty-how small { font-style: italic; line-height: 1.3; }
+.application.grand-bazaar.gb-bounty-form [hidden] { display: none; }
+
+/* The button on a token's HUD: ringed in gold, as the coin over the token is. */
+#token-hud .control-icon.grand-bazaar-bounty { border: 2px solid #d3ae5e; color: #d3ae5e; }
+#token-hud .control-icon.grand-bazaar-bounty > i { color: #d3ae5e; }
+#token-hud .control-icon.grand-bazaar-bounty.gb-off { border-style: dashed; opacity: 0.7; }
+#token-hud .control-icon.grand-bazaar-bounty:focus-visible { outline: 2px solid #f3ecd8; outline-offset: 2px; }
+
+/* ---- Shops post their own bounties (idea 3, the owner's pick A of 2026-11-27). The GM's whispered card is the poster
+   itself, small and marked Draft, with the reasons pencilled under it and three outline buttons, Post it in the rubric.
+   On paper whatever Foundry's light or dark setting is. ---- */
+.grand-bazaar-report.gb-shop-bounty-card {
+  background: var(--gb-paper); color: var(--gb-paper-ink); border: 1px solid var(--gb-paper-rule); border-radius: 3px;
+  --gb-b1: 0.8rem; --gb-b4: 1rem; --gb-b5: 1.25rem;
+  padding: 8px 10px; font-family: var(--gb-read); font-size: var(--gb-b4); line-height: 1.35;
+}
+.gb-shop-bounty-card .gb-sb-poster {
+  position: relative; text-align: center; padding: 10px 10px 8px; border: 1px solid #b7a98a; background: #e8dcc0; color: var(--gb-paper-ink);
+}
+.gb-shop-bounty-card .gb-sb-w { font-family: var(--gb-display); font-size: var(--gb-b5); letter-spacing: 0.16em; line-height: 1.1; color: var(--gb-rubric); text-transform: uppercase; }
+.gb-shop-bounty-card .gb-sb-name { font-family: var(--gb-display); font-size: var(--gb-b5); line-height: 1.15; }
+.gb-shop-bounty-card .gb-sb-pay { font-size: var(--gb-b4); }
+.gb-shop-bounty-card .gb-sb-danger { font-family: var(--gb-display); font-size: var(--gb-b1); letter-spacing: 0.1em; color: var(--gb-rubric); }
+.gb-shop-bounty-card .gb-sb-stamp {
+  position: absolute; bottom: 6px; right: 6px; transform: rotate(8deg); pointer-events: none;
+  font-family: var(--gb-display); font-size: var(--gb-b1); letter-spacing: 0.1em; text-transform: uppercase;
+  color: #6b6355; border: 1.5px dashed #6b6355; padding: 0 6px;
+}
+.gb-shop-bounty-card:not(.is-open) .gb-sb-stamp { color: var(--gb-rubric); border: 2px solid currentColor; transform: rotate(-8deg); }
+.gb-shop-bounty-card .gb-sb-lead { margin: 8px 0 0; }
+.gb-shop-bounty-card .gb-sb-lead b { font-weight: 600; }
+.gb-shop-bounty-card .gb-sb-why { margin: 6px 0 0; padding: 0; list-style: none; font-size: var(--gb-b4); }
+.gb-shop-bounty-card .gb-sb-why li { position: relative; padding: 2px 0 2px 14px; color: var(--gb-paper-ink); }
+.gb-shop-bounty-card .gb-sb-why li::before { content: ""; position: absolute; left: 2px; top: 0.7em; width: 5px; height: 5px; border-radius: 50%; background: var(--gb-rubric); }
+.gb-shop-bounty-card .gb-sb-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.gb-shop-bounty-card .gb-shop-bounty-btn {
+  flex: 0 0 auto; width: auto; min-height: 32px; padding: 0 10px; border-radius: 3px; box-shadow: none; cursor: pointer;
+  background: none; border: 1px solid var(--gb-paper-ink); color: var(--gb-paper-ink); --button-text-color: var(--gb-paper-ink);
+  font-family: var(--gb-display); font-size: var(--gb-b4); letter-spacing: 0.02em; line-height: 1;
+}
+.gb-shop-bounty-card .gb-shop-bounty-btn.gb-act { border-color: var(--gb-rubric); color: var(--gb-rubric); --button-text-color: var(--gb-rubric); }
+.gb-shop-bounty-card .gb-shop-bounty-btn:hover { background: color-mix(in srgb, var(--gb-paper-ink) 8%, transparent); }
+.gb-shop-bounty-card .gb-shop-bounty-btn.gb-act:hover { background: color-mix(in srgb, var(--gb-rubric) 10%, transparent); }
+.gb-shop-bounty-card .gb-shop-bounty-btn:focus-visible { outline: 2px solid var(--gb-rubric); outline-offset: 2px; }
+.gb-shop-bounty-card .gb-shop-bounty-btn:disabled { opacity: 0.6; cursor: default; }
+.gb-shop-bounty-card .gb-sb-foot { margin-top: 8px; font-size: var(--gb-b1); font-style: italic; color: var(--gb-paper-dim); }
+
+/* The four campaign themes, from the world's theme on <body>, as the other posters wear them. */
+body[class*="gb-look-"] .gb-shop-bounty-card .gb-sb-poster { background: #e8dcc0 var(--gb-look-paper) 0 0 / 360px; }
+body[class*="gb-look-"] .gb-shop-bounty-card :is(.gb-sb-w, .gb-sb-danger) { color: var(--gb-look-accent); }
+body.gb-look-gothic .gb-shop-bounty-card .gb-sb-poster { box-shadow: inset 0 0 0 4px #141414; }

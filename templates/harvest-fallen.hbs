@@ -1,0 +1,42 @@
+{{!-- The window for the one who took the job: a roll per body. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-fallen">
+    <p class="gb-note">{{localize "GRAND-BAZAAR.Harvest.Fallen.Intro"}}</p>
+
+    <div class="form-group">
+      <label for="gb-fallen-butcher">{{localize "GRAND-BAZAAR.Harvest.Field.Who"}}</label>
+      <select id="gb-fallen-butcher" name="butcher">
+        {{gbPeopleOptions butchers}}
+      </select>
+      <select name="skill">
+        {{#each skills}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+
+    {{#if helpers.length}}
+      <div class="form-group">
+        <label for="gb-fallen-helper">{{localize "GRAND-BAZAAR.Harvest.Field.Helper"}}</label>
+        <select id="gb-fallen-helper" name="helper">
+          <option value="">{{localize "GRAND-BAZAAR.Harvest.Field.Nobody"}}</option>
+          {{gbPeopleOptions helpers}}
+        </select>
+      </div>
+    {{/if}}
+
+    <div class="gb-fallen-rows">
+      {{#each rows}}
+        <div class="gb-fallen-row{{#if done}} gb-fallen-done{{/if}}">
+          <div class="gb-fallen-names">
+            <strong>{{name}}</strong>
+            {{#if felled}}<small>{{felled}}</small>{{/if}}
+            <small class="gb-fallen-status">{{status}}</small>
+          </div>
+          {{#if canRoll}}
+            <button type="button" data-action="pick" data-uuid="{{uuid}}">{{localize "GRAND-BAZAAR.Harvest.Fallen.Pick"}}</button>
+            <button type="button" data-action="roll" data-uuid="{{uuid}}"><i class="fas fa-dice-d20"></i> {{localize "GRAND-BAZAAR.Harvest.Fallen.Roll"}}</button>
+          {{/if}}
+        </div>
+      {{/each}}
+    </div>
+  </div>
+</div>

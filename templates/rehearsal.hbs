@@ -1,0 +1,71 @@
+{{!-- The rehearsal: every step in the order it runs, filled in as it goes. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    {{!-- One line, and the rest on asking (audit, 2026-11-26: it opened on a wall of text). --}}
+    <p class="gb-hint">{{localize "GRAND-BAZAAR.Rehearse.Lead"}}</p>
+    <details class="gb-page-all"><summary>{{localize "GRAND-BAZAAR.Rehearse.What"}}</summary><p class="gb-hint">{{localize intro}}</p></details>
+
+    {{#if summary}}
+      <h3 class="gb-rehearsal-run">{{localize "GRAND-BAZAAR.Rehearse.Summary.Title"}}</h3>
+      {{#each summary}}
+        <div class="gb-diag-row">
+          <span class="gb-pill gb-pill-{{tone}}">{{statusLabel}}</span>
+          <div class="gb-diag-text">
+            <b>{{label}}</b>
+            {{#each failing}}<small class="gb-diag-why">{{title}}{{#if why}}: {{why}}{{/if}}</small>{{/each}}
+          </div>
+        </div>
+      {{/each}}
+    {{/if}}
+
+    {{#if started}}<h3 class="gb-rehearsal-run">{{runLabel}}</h3>{{/if}}
+
+    {{!-- One run's verdict, not under Run them all's summary, which says every run's (review, 0.129.0). --}}
+    {{#if finished}}{{#unless summary}}
+      <div class="gb-diag-summary">
+        {{#if counts.fail}}<span class="gb-pill gb-pill-bad">{{gbCount "Diag.Summary.Problems" counts.fail}}</span>{{/if}}
+        {{#if counts.look}}<span class="gb-pill gb-pill-warn">{{gbCount "Diag.Summary.Look" counts.look}}</span>{{/if}}
+        {{#if clear}}<span class="gb-pill gb-pill-ok">{{localize "GRAND-BAZAAR.Rehearse.Clear"}}</span>{{/if}}
+      </div>
+    {{/unless}}{{/if}}
+
+    {{#if started}}
+      {{#each rows}}
+        <div class="gb-diag-row{{#if failed}} gb-row-bad{{/if}}">
+          <span class="gb-pill gb-pill-{{tone}}">{{statusLabel}}</span>
+          <div class="gb-diag-text">
+            <b>{{title}}</b>
+            <small>{{detail}}</small>
+            {{#if why}}<small class="gb-diag-why">{{why}}</small>{{/if}}
+          </div>
+        </div>
+      {{/each}}
+    {{/if}}
+
+    {{#if leftovers}}
+      <div class="gb-diag-row">
+        <span class="gb-pill gb-pill-warn">{{localize "GRAND-BAZAAR.Diag.Status.Look"}}</span>
+        <div class="gb-diag-text">
+          <b>{{localize "GRAND-BAZAAR.Rehearse.Leftovers.Title"}}</b>
+          <small>{{gbCount "Rehearse.Leftovers.Found" leftovers}}</small>
+        </div>
+        <button type="button" class="gb-diag-fix" data-action="clear">{{localize "GRAND-BAZAAR.Rehearse.Leftovers.Clear"}}</button>
+      </div>
+    {{/if}}
+
+  </div>
+
+  {{!-- One button per run. While one runs, all wait: two runs at once would
+       share nothing but the chance to confuse each other's cards. --}}
+  <footer class="form-footer gb-run-buttons">
+    <button type="button" data-action="runAll" {{#if running}}disabled{{/if}}>
+      <i class="fas {{#if running}}fa-hourglass-half{{else}}fa-forward{{/if}}"></i> {{localize "GRAND-BAZAAR.Rehearse.RunAll"}}
+    </button>
+    {{#each runs}}
+      <button type="button" data-action="run" data-run="{{key}}" {{#if ../running}}disabled{{/if}}>
+        <i class="fas {{#if ../running}}fa-hourglass-half{{else}}fa-play{{/if}}"></i> {{label}}
+      </button>
+    {{/each}}
+  </footer>
+</div>

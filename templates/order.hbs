@@ -1,0 +1,68 @@
+{{!-- Asking a shop to send for something. Nothing is written until Place. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    <p class="gb-note">{{localize "GRAND-BAZAAR.Order.Intro" shop=shopName actor=actorName}}</p>
+    <p class="hint">{{localize "GRAND-BAZAAR.Order.Reach" place=wealth ceiling=ceiling}}</p>
+
+    <fieldset class="gb-slip-what">
+      <legend>{{localize "GRAND-BAZAAR.Order.Legend.What"}}</legend>
+      <div class="form-group">
+        <label for="gb-order-find">{{localize "GRAND-BAZAAR.Order.Field.Find"}}</label>
+        <input type="search" name="filter" id="gb-order-find" value="{{filter}}" placeholder="{{localize 'GRAND-BAZAAR.Order.Find'}}" autocomplete="off">
+      </div>
+      {{#if noMatch}}<p class="hint">{{localize "GRAND-BAZAAR.Order.NoMatch"}}</p>{{/if}}
+      <div class="form-group">
+        <label for="gb-order-item">{{localize "GRAND-BAZAAR.Order.Field.Item"}}</label>
+        <select id="gb-order-item" name="item">
+          <option value="">{{localize "GRAND-BAZAAR.Order.Choose"}}</option>
+          {{#each rows}}
+            <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} &middot; {{gbMoney priceGp}}</option>
+          {{/each}}
+        </select>
+      </div>
+      {{#if tooMany}}
+        <p class="hint">{{gbCount "Order.TooMany" tooMany}}</p>
+      {{/if}}
+    </fieldset>
+
+    {{#if quote}}
+      {{!-- The order slip (V, owner's pick A, 2026-11-26): the quote on a slip, the money in a tear-off stub. --}}
+      <div class="gb-slip">
+        <div class="gb-slip-head">{{localize "GRAND-BAZAAR.Order.Legend.Quote"}}</div>
+        <dl class="gb-page-facts">
+          <dt>{{localize "GRAND-BAZAAR.Slip.Arrives"}}</dt><dd>{{gbCount "Order.Days" quote.days}}</dd>
+          <dt>{{localize "GRAND-BAZAAR.Order.Deposit"}}</dt><dd>{{gbMoney quote.depositGp}}</dd>
+          <dt>{{localize "GRAND-BAZAAR.Order.Balance"}}</dt><dd>{{gbMoney quote.balanceGp}}</dd>
+        </dl>
+        <p class="hint">{{localize "GRAND-BAZAAR.Order.Hint.Balance"}}</p>
+        {{#unless canAfford}}
+          <p class="gb-report-warn">{{gbSay "GRAND-BAZAAR.Order.Short" purse=purseGp deposit=quote.depositGp}}</p>
+        {{/unless}}
+        <div class="gb-slip-stub">
+          <span class="gb-bounty-steps">
+            <span class="gb-bounty-step-done">{{localize "GRAND-BAZAAR.Slip.Step.What"}}</span>
+            <span class="gb-bounty-step-now">{{localize "GRAND-BAZAAR.Slip.Step.Quote"}}</span>
+            <span class="gb-bounty-step-todo">{{localize "GRAND-BAZAAR.Slip.Step.Placed"}}</span>
+            <span class="gb-bounty-step-todo">{{localize "GRAND-BAZAAR.Slip.Step.Arrived"}}</span>
+          </span>
+          <span class="gb-slip-total">{{gbSay "GRAND-BAZAAR.Order.Total" price=quote.priceGp}}</span>
+        </div>
+      </div>
+    {{/if}}
+
+  </div>
+
+  <footer class="form-footer">
+    {{#if asking}}
+      {{!-- A player names it; the GM answers from a chat card (E11, pick A). --}}
+      <button type="button" data-action="place" {{#unless picked}}{{#unless askBare}}disabled{{/unless}}{{/unless}}>
+        <i class="fas fa-paper-plane"></i> {{#if askBare}}{{localize "GRAND-BAZAAR.Order.Ask.Bare"}}{{else}}{{askLabel}}{{/if}}
+      </button>
+    {{else}}
+    <button type="button" data-action="place" {{#unless canAfford}}disabled{{/unless}}>
+      <i class="fas fa-scroll"></i> {{localize "GRAND-BAZAAR.Order.Place"}}
+    </button>
+    {{/if}}
+  </footer>
+</div>

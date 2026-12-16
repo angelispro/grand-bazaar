@@ -1,0 +1,91 @@
+{{!-- Describe a material in your own words, see exactly what was understood,
+      then save. Nothing is written until the GM presses Add. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    <p class="gb-note">{{localize "GRAND-BAZAAR.Material.Intro"}}</p>
+
+    <fieldset>
+      <legend>{{localize "GRAND-BAZAAR.Material.Legend.Describe"}}</legend>
+      <textarea name="text" rows="7"
+                placeholder="{{localize 'GRAND-BAZAAR.Material.Placeholder'}}">{{text}}</textarea>
+      <footer class="gb-material-actions">
+        <button type="button" data-action="read"><i class="fas fa-feather"></i> {{localize "GRAND-BAZAAR.Material.Read"}}</button>
+        <button type="button" data-action="example"><i class="fas fa-book-atlas"></i> {{localize "GRAND-BAZAAR.Material.Example"}}</button>
+      </footer>
+    </fieldset>
+
+    {{#if read}}
+      <fieldset class="gb-material-read">
+        <legend>{{localize "GRAND-BAZAAR.Material.Legend.Understood"}}</legend>
+
+        <div class="form-group">
+          <label for="gb-mat-label">{{localize "GRAND-BAZAAR.Field.Name"}}</label>
+          <input id="gb-mat-label" type="text" name="label" value="{{read.label}}">
+        </div>
+
+        <div class="form-group">
+          <label for="gb-mat-mult">{{localize "GRAND-BAZAAR.Material.Field.Multiplier"}}</label>
+          <input id="gb-mat-mult" type="number" name="multiplier" min="1" max="100" step="0.5" value="{{read.multiplier}}">
+          <p class="hint">{{localize "GRAND-BAZAAR.Material.Hint.Multiplier"}}</p>
+        </div>
+
+        <div class="form-group">
+          <label for="gb-mat-rarity">{{localize "GRAND-BAZAAR.Material.Field.Rarity"}}</label>
+          <select id="gb-mat-rarity" name="rarity">
+            {{#each rarities}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="gb-mat-bases">{{localize "GRAND-BAZAAR.Material.Field.Bases"}}</label>
+          <input id="gb-mat-bases" type="text" name="bases" value="{{read.basesText}}">
+          <p class="hint">{{localize "GRAND-BAZAAR.Material.Hint.Bases" found=read.basesFound named=read.basesNamed}}</p>
+          {{#if read.basesMissing.length}}
+            <p class="gb-report-warn">{{localize "GRAND-BAZAAR.Material.MissingBases" list=read.basesMissingText}}</p>
+          {{/if}}
+        </div>
+
+        <div class="form-group">
+          <label>{{localize "GRAND-BAZAAR.Material.Field.Mechanics"}}</label>
+          <p class="hint">
+            {{#if read.properties.length}}{{localize "GRAND-BAZAAR.Material.Properties" list=read.propertiesText}}{{/if}}
+            {{#if read.effectText}}{{read.effectText}}{{/if}}
+            {{#unless read.anyMechanics}}{{localize "GRAND-BAZAAR.Material.NoMechanics"}}{{/unless}}
+          </p>
+        </div>
+
+        {{#if read.unbuilt.length}}
+          <p class="gb-report-warn">{{localize "GRAND-BAZAAR.Material.Unbuilt" list=read.unbuiltText}}</p>
+        {{/if}}
+      </fieldset>
+    {{/if}}
+
+    {{#if materials.length}}
+      <fieldset>
+        <legend>{{localize "GRAND-BAZAAR.Material.Legend.Existing"}}</legend>
+        <div class="gb-art-rows">
+          {{#each materials}}
+            <div class="gb-art-row">
+              <div class="gb-art-names">
+                <strong>{{label}}</strong>
+                <small>{{summary}}</small>
+              </div>
+              <div class="gb-art-actions">
+                <button type="button" data-action="forget" data-material="{{id}}"
+                        aria-label="{{localize 'GRAND-BAZAAR.Material.ForgetHint'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Material.ForgetHint'}}"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          {{/each}}
+        </div>
+      </fieldset>
+    {{/if}}
+
+  </div>
+
+  <footer class="form-footer">
+    <button type="button" data-action="add" {{#unless canAdd}}disabled{{/unless}}>
+      <i class="fas fa-plus"></i> {{localize "GRAND-BAZAAR.Material.Add"}}
+    </button>
+  </footer>
+</div>

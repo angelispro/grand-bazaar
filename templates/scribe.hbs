@@ -1,0 +1,26 @@
+{{!-- Scribe a scroll: a spell, an ink, what it takes. A div, so Enter submits nothing. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-scribe-pick">
+    {{#if none}}
+      <p class="gb-note gb-empty">{{none}}</p>
+    {{else}}
+      <label class="gb-scribe-field">{{localize "GRAND-BAZAAR.Scribe.Spell"}}
+        <select name="spell">
+          {{#each spells}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+      <label class="gb-scribe-field">{{localize "GRAND-BAZAAR.Scribe.Ink"}}
+        <select name="ink">
+          {{#if plainInk}}<option value="">{{localize "GRAND-BAZAAR.Scribe.PlainInk"}}</option>{{/if}}
+          {{#each inks}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+      <p class="gb-scribe-line">{{line}}</p>
+      {{#if risk}}<p class="gb-note gb-craft-risk">{{risk}}</p>{{/if}}
+      <footer class="gb-scribe-foot">
+        {{#if reason}}<span class="gb-warn">{{reason}}</span>{{/if}}
+        <button type="button" data-action="scribe" {{#unless canScribe}}disabled{{/unless}}>{{localize "GRAND-BAZAAR.Scribe.Do"}}</button>
+      </footer>
+    {{/if}}
+  </div>
+</div>

@@ -1,0 +1,49 @@
+{{!-- A board made by hand: a name, any shops, posters of your own, and the
+     board as it will read. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-new-board-body">
+    <div class="gb-new-board-form">
+      <div class="form-group">
+        <label>{{localize "GRAND-BAZAAR.Board.New.Name"}}</label>
+        <input type="text" name="name" value="{{name}}" placeholder="{{localize 'GRAND-BAZAAR.Board.New.NamePlaceholder'}}">
+      </div>
+
+      <h4>{{localize "GRAND-BAZAAR.Board.New.Shops"}}</h4>
+      {{#each groups}}
+        <div class="gb-new-board-group">
+          <div class="gb-report-meta">{{town}}</div>
+          {{#each shops}}
+            <label class="gb-new-board-shop">
+              <input type="checkbox" name="shop" value="{{uuid}}" {{#if picked}}checked{{/if}}>
+              <span>{{name}}</span>
+              <span class="gb-report-meta">{{gbCount "Board.New.Wanted" open}}</span>
+            </label>
+          {{/each}}
+        </div>
+      {{/each}}
+
+      <h4>{{localize "GRAND-BAZAAR.Board.New.Posters"}}</h4>
+      {{#each hand}}
+        <div class="gb-new-board-hand" data-poster="{{id}}">
+          <span><strong>{{what}}</strong> ({{kindLabel}})</span>
+          <button type="button" data-action="dropPoster">{{localize "GRAND-BAZAAR.Board.Hand.TakeDown"}}</button>
+        </div>
+      {{/each}}
+      <fieldset class="gb-board-write" data-kind="notice">
+        <legend>{{localize "GRAND-BAZAAR.Board.Hand.Legend"}}</legend>
+        {{> posterFields}}
+        <div class="gb-board-write-go">
+          <button type="button" data-action="addPoster"><i class="fas fa-plus" inert></i> {{localize "GRAND-BAZAAR.Board.New.AddPoster"}}</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="gb-new-board-preview">
+      <div class="gb-report-meta">{{localize "GRAND-BAZAAR.Board.New.Preview"}}</div>
+      <div class="gb-new-board-page">{{{preview}}}</div>
+    </div>
+  </div>
+  <footer class="form-footer">
+    <button type="button" data-action="create"><i class="fas fa-thumbtack"></i> {{localize "GRAND-BAZAAR.Board.New.Create"}}</button>
+  </footer>
+</div>

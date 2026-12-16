@@ -1,0 +1,150 @@
+/* ---- Campaign themes (2026-11-26; the owner's picks Norse A painted board, Gothic B cast iron, Lich A painted slate,
+   Scholar B brass plate). The campaign dresses the shop, not the table: the sign and price list of a shop window (its
+   own theme, class gb-look-<id> on the window), and, from the world's theme on <body>, receipts and their seals,
+   bounty posters and board notes, the account book's rules and the haggle counter. The plate, tabs and trim stay the
+   table colour. Materials copied from Bestiary's books into assets/looks/. Its own file: the look's colours are
+   materials, not tokens, and the main stylesheet's token rules do not apply to them. ---- */
+
+/* ── Norse: serpent hide, ochre paint, smoked hide paper (pick A, painted board) ── */
+.gb-shop-sign.gb-look-norse .gb-sign {
+  background: #1c2a3a url(../assets/looks/norse/cover.jpg) center / 320px;
+  box-shadow: inset 0 0 0 4px rgb(0 0 0 / 35%), inset 0 0 0 6px #b5482a, inset 0 0 0 8px rgb(0 0 0 / 35%);
+}
+.gb-shop-sign.gb-look-norse .gb-sign::after { background: #8e3a20; }
+.gb-shop-sign.gb-look-norse .gb-sign-name { color: #e0874a; text-shadow: 0 1px 0 rgb(0 0 0 / 70%), 0 0 1px rgb(0 0 0 / 60%); }
+.gb-shop-sign.gb-look-norse .gb-sign-keeper { color: #efd9b0; }
+.gb-shop-sign.gb-look-norse .gb-sign-arch { border-color: #b5482a; }
+.gb-shop-sign.gb-look-norse .merchant-right-pane { background: #d9ccb0 url(../assets/looks/norse/paper.jpg) 0 0 / 420px; --gb-rubric: #9a3b1e; }
+.gb-shop-sign.gb-look-norse .merchant-right-pane :is(h3, .item-piles-item-list-header) { color: #9a3b1e; border-color: #9a3b1e; }
+
+/* ── Gothic: cast black iron with raised letters and rivets, ash paper with a red double margin (pick B) ── */
+.gb-shop-sign.gb-look-gothic .gb-sign {
+  background:
+    radial-gradient(circle at 10px 10px, #9a9aa0 0 3px, #2a2a2e 3.5px, transparent 4.5px),
+    radial-gradient(circle at calc(100% - 10px) 10px, #9a9aa0 0 3px, #2a2a2e 3.5px, transparent 4.5px),
+    radial-gradient(circle at 10px calc(100% - 20px), #9a9aa0 0 3px, #2a2a2e 3.5px, transparent 4.5px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 20px), #9a9aa0 0 3px, #2a2a2e 3.5px, transparent 4.5px),
+    linear-gradient(160deg, #3a3a3f, #141417 55%, #2b2b30);
+  border-bottom: 1px solid #55555c;
+}
+.gb-shop-sign.gb-look-gothic .gb-sign::after { background: linear-gradient(#56565c, #1b1b1f); }
+.gb-shop-sign.gb-look-gothic .gb-sign-name { color: #dcdad6; text-shadow: 0 -1px 0 rgb(0 0 0 / 90%), 0 1px 0 rgb(255 255 255 / 35%); }
+.gb-shop-sign.gb-look-gothic .gb-sign-keeper { color: #b9b6b0; }
+.gb-shop-sign.gb-look-gothic .gb-sign-arch { border-color: #8a8a90; }
+.gb-shop-sign.gb-look-gothic .merchant-right-pane {
+  background: #d8d6d0 url(../assets/looks/gothic/paper.jpg) 0 0 / 420px;
+  box-shadow: inset 3px 0 0 #8f1a1f, inset 6px 0 0 transparent, inset 8px 0 0 #8f1a1f; --gb-rubric: #8f1a1f;
+}
+.gb-shop-sign.gb-look-gothic .merchant-right-pane :is(h3, .item-piles-item-list-header) { color: #8f1a1f; border-color: #8f1a1f; }
+
+/* ── Lich: painted slate with the cracked silver orrery, night paper with light ink and violet wax (pick A) ── */
+.gb-shop-sign.gb-look-lich .gb-sign {
+  background: linear-gradient(90deg, rgb(10 9 18 / 25%) 0 90px, rgb(10 9 18 / 82%) 140px 60%, rgb(10 9 18 / 25%) 100%), #1a1a2c url(../assets/looks/lich/board.webp) 85% 40% / cover;
+  box-shadow: inset 0 0 0 3px rgb(0 0 0 / 45%), inset 0 0 0 5px #c9c6d6, inset 0 0 0 7px rgb(0 0 0 / 45%);
+}
+.gb-shop-sign.gb-look-lich .gb-sign::after { background: #6b3fa8; }
+.gb-shop-sign.gb-look-lich .gb-sign-name { color: #e4dcf6; text-shadow: 0 1px 2px rgb(0 0 0 / 80%); }
+.gb-shop-sign.gb-look-lich .gb-sign-keeper { color: #c9c6d6; }
+.gb-shop-sign.gb-look-lich .gb-sign-arch { border-color: #c9c6d6; }
+.gb-shop-sign.gb-look-lich .merchant-right-pane {
+  --gb-paper-ink: #e7e1f2; --gb-paper-dim: #c3b8dc; --color-text-primary: #e7e1f2; --gb-rubric: #b39bea;
+  color: #e7e1f2; background: #15121f url(../assets/looks/lich/paper.jpg) 0 0 / 420px;
+}
+.gb-shop-sign.gb-look-lich .merchant-right-pane :is(h3, .item-piles-item-list-header) { color: #b39bea; border-color: #6b3fa8; }
+.item-piles-merchant-sheet.gb-shop-sign.gb-look-lich .merchant-right-pane .item-piles-item-row:is(.item-piles-child-even-color, .item-piles-child-odd-color, *) { border-bottom-color: rgb(200 190 230 / 22%); }
+.gb-shop-sign.gb-look-lich .merchant-right-pane :is(input, select) { color: #e7e1f2; background: rgb(255 255 255 / 8%); border-color: rgb(200 190 230 / 30%); }
+
+/* ── Scholar: waxed canvas with a cast brass plate, white wove paper, library blue (pick B) ── */
+.gb-shop-sign.gb-look-scholar .gb-sign { background: #6c6a46 url(../assets/looks/scholar/cover.jpg) center / 320px; }
+.gb-shop-sign.gb-look-scholar .gb-sign::after { background: #7a5a22; }
+.gb-shop-sign.gb-look-scholar .gb-sign-words {
+  padding: 8px 14px 8px; border: 1px solid #7a5a22; border-radius: 3px;
+  background:
+    radial-gradient(circle at 7px 7px, #6b4c18 0 2px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 7px) 7px, #6b4c18 0 2px, transparent 2.5px),
+    radial-gradient(circle at 7px calc(100% - 7px), #6b4c18 0 2px, transparent 2.5px),
+    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), #6b4c18 0 2px, transparent 2.5px),
+    linear-gradient(170deg, #e5c27a, #b98a3e 45%, #d9b265 70%, #a77a33);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 45%);
+}
+.gb-shop-sign.gb-look-scholar .gb-sign-name { color: #3b2a10; text-shadow: 0 1px 0 rgb(255 240 200 / 60%), 0 -1px 0 rgb(60 40 10 / 50%); }
+.gb-shop-sign.gb-look-scholar .gb-sign-keeper { color: #4a3612; }
+.gb-shop-sign.gb-look-scholar .gb-sign-line { color: #3b2a10; }
+.gb-shop-sign.gb-look-scholar .gb-sign-arch { border-color: #b98a3e; }
+.gb-shop-sign.gb-look-scholar .merchant-right-pane { background: #f3ede0 url(../assets/looks/scholar/paper.jpg) 0 0 / 420px; --gb-paper-ink: #1f2a36; color: #1f2a36; --gb-rubric: #2f4f8f; }
+.gb-shop-sign.gb-look-scholar .merchant-right-pane :is(h3, .item-piles-item-list-header) { color: #2f4f8f; border-color: #2f4f8f; }
+
+/* ── Shops with a daily life in each theme (the owner's look A, 2026-11-27): the night's glow and lantern, the
+   shutters and their notice in the theme's own materials ── */
+/* Norse: ochre letters warm in the lamplight, oak shutters, the notice on smoked hide paper */
+.gb-shop-sign.gb-look-norse.gb-sign-lit .gb-sign-name { color: #f0a066; text-shadow: 0 0 10px rgb(255 170 90 / 45%), 0 1px 0 rgb(0 0 0 / 80%); }
+.gb-shop-sign.gb-look-norse .gb-shutters-notice { background: #f0e4c6 url(../assets/looks/norse/paper.jpg) 0 0 / 300px; color: #2b2215; }
+.gb-shop-sign.gb-look-norse .gb-shutters-title { color: #9a3b1e; }
+/* Gothic: iron shutters riveted like the board, the notice on ash paper edged in mourning black */
+.gb-shop-sign.gb-look-gothic .gb-shutters { background: repeating-linear-gradient(180deg, #3a3a3f 0 14px, #1b1b1f 14px 16px, #2e2e33 16px 26px, #141417 26px 28px); }
+.gb-shop-sign.gb-look-gothic .gb-shutters-bar { background: #0e0e10; }
+.gb-shop-sign.gb-look-gothic .gb-shutters-notice { background: #e4e1da url(../assets/looks/gothic/paper.jpg) 0 0 / 300px; color: #1d1d1f; box-shadow: inset 0 0 0 3px #141414, 0 3px 6px rgb(0 0 0 / 55%); }
+.gb-shop-sign.gb-look-gothic .gb-shutters-title { color: #8f1a1f; }
+.gb-shop-sign.gb-look-gothic.gb-sign-lit .gb-sign-name { color: #ece6dc; }
+/* Lich: a violet witch-light, slate shutters, the notice on night paper; its price list is night paper already */
+.gb-shop-sign.gb-look-lich.gb-sign-lit .gb-sign-dark { --lantern-glow: rgb(190 170 255 / 45%); --lantern-glow-soft: rgb(150 120 240 / 15%); }
+.gb-shop-sign.gb-look-lich.gb-sign-lit .gb-lantern-box { background: radial-gradient(circle at 50% 55%, #f2eaff, #b39bea 45%, #6b3fa8 100%); box-shadow: 0 0 18px 6px rgb(179 155 234 / 55%); }
+.gb-shop-sign.gb-look-lich.gb-sign-lit .gb-sign-name { text-shadow: 0 0 10px rgb(190 170 255 / 50%), 0 1px 2px rgb(0 0 0 / 80%); }
+.gb-shop-sign.gb-look-lich.gb-sign-night .merchant-right-pane::after { content: none; }
+.gb-shop-sign.gb-look-lich .gb-shutters { background: repeating-linear-gradient(180deg, #2a2540 0 14px, #120f1c 14px 16px, #221e35 16px 26px, #0c0a14 26px 28px); }
+.gb-shop-sign.gb-look-lich .gb-shutters-notice { background: #15121f url(../assets/looks/lich/paper.jpg) 0 0 / 300px; color: #e7e1f2; box-shadow: 0 0 0 1px #6b3fa8, 0 3px 6px rgb(0 0 0 / 60%); }
+.gb-shop-sign.gb-look-lich .gb-shutters-title { color: #b39bea; }
+.gb-shop-sign.gb-look-lich .gb-shutters-lift { color: #e7e1f2; border-color: #c3b8dc; }
+.gb-shop-sign.gb-look-lich .gb-shutters-lift:focus-visible { outline-color: #b39bea; }
+/* Scholar: the brass plate catches the lamp, walnut shutters, the notice on white wove paper in library blue */
+.gb-shop-sign.gb-look-scholar.gb-day-dressed .gb-sign { padding-right: 60px; }
+.gb-shop-sign.gb-look-scholar.gb-sign-lit .gb-sign-words { box-shadow: 0 3px 8px rgb(0 0 0 / 45%), 0 0 16px rgb(255 190 100 / 35%); }
+.gb-shop-sign.gb-look-scholar .gb-shutters { background: repeating-linear-gradient(180deg, #5b4126 0 14px, #3f2c18 14px 16px, #694c2d 16px 26px, #35240f 26px 28px); }
+.gb-shop-sign.gb-look-scholar .gb-shutters-notice { background: #f6f1e4 url(../assets/looks/scholar/paper.jpg) 0 0 / 300px; color: #1f2a36; }
+.gb-shop-sign.gb-look-scholar .gb-shutters-title { color: #2f4f8f; }
+.gb-shop-sign.gb-look-scholar .gb-shutters-lift { color: #1f2a36; border-color: #1f2a36; }
+
+/* ── The keeper's word under the sign in each theme (word travels, look A, 2026-11-27): the theme's own paper, the mood
+   line in its accent ── */
+.gb-shop-sign.gb-look-norse .gb-sign-heard { background: #f0e4c6 url(../assets/looks/norse/paper.jpg) 0 0 / 360px; color: #2b2215; border-bottom-color: #b5482a; }
+.gb-shop-sign.gb-look-norse .gb-sign-heard-mood, .gb-shop-sign.gb-look-norse .gb-sign-heard[data-tone="bad"] .gb-sign-heard-mood { color: #9a3b1e; }
+.gb-shop-sign.gb-look-gothic .gb-sign-heard { background: #e4e1da url(../assets/looks/gothic/paper.jpg) 0 0 / 360px; color: #1d1d1f; box-shadow: inset 3px 0 0 #8f1a1f, inset 8px 0 0 transparent; border-bottom-color: #55555c; }
+.gb-shop-sign.gb-look-gothic .gb-sign-heard-mood, .gb-shop-sign.gb-look-gothic .gb-sign-heard[data-tone="bad"] .gb-sign-heard-mood { color: #8f1a1f; }
+.gb-shop-sign.gb-look-lich .gb-sign-heard { background: #15121f url(../assets/looks/lich/paper.jpg) 0 0 / 360px; color: #e7e1f2; border-bottom-color: #6b3fa8; }
+.gb-shop-sign.gb-look-lich .gb-sign-heard-mood, .gb-shop-sign.gb-look-lich .gb-sign-heard[data-tone="bad"] .gb-sign-heard-mood { color: #c3b8dc; }
+.gb-shop-sign.gb-look-scholar .gb-sign-heard { background: #f6f1e4 url(../assets/looks/scholar/paper.jpg) 0 0 / 360px; color: #1f2a36; border-bottom-color: #7a5a22; }
+.gb-shop-sign.gb-look-scholar .gb-sign-heard-mood, .gb-shop-sign.gb-look-scholar .gb-sign-heard[data-tone="bad"] .gb-sign-heard-mood { color: #2f4f8f; }
+
+/* ── The rest, from the world's theme on <body>: receipts' wax, posters, notes, the account book, the counter ── */
+body.gb-look-norse { --gb-look-wax: #a8432a; --gb-look-accent: #9a3b1e; --gb-look-paper: url(../assets/looks/norse/paper.jpg); }
+body.gb-look-gothic { --gb-look-wax: #8f1a1f; --gb-look-accent: #8f1a1f; --gb-look-paper: url(../assets/looks/gothic/paper.jpg); }
+body.gb-look-lich { --gb-look-wax: #6b3fa8; --gb-look-accent: #6b3fa8; --gb-look-paper: linear-gradient(#e6dcc4, #ddd0b4); }
+body.gb-look-scholar { --gb-look-wax: #2f4f8f; --gb-look-accent: #2f4f8f; --gb-look-paper: url(../assets/looks/scholar/paper.jpg); }
+
+/* receipts and haggle cards: the seal in the theme's wax; Scholar's is a blue library stamp, not wax */
+body[class*="gb-look-"] .gb-ink .gb-ink-seal-wax { background: var(--gb-look-wax); }
+body.gb-look-scholar .gb-ink .gb-ink-seal-wax { background: none; color: var(--gb-look-wax); border: 3px double var(--gb-look-wax); box-shadow: none; }
+
+/* bounty posters and their chat cards; Gothic's notices are edged in mourning black */
+body[class*="gb-look-"] .grand-bazaar .gb-poster { background: #e8dcc0 var(--gb-look-paper) 0 0 / 360px; }
+body[class*="gb-look-"] .grand-bazaar .gb-poster-w, body[class*="gb-look-"] .gb-poster-card-w, body[class*="gb-look-"] .gb-poster-card-stamp { color: var(--gb-look-accent); }
+body.gb-look-gothic .grand-bazaar .gb-poster { box-shadow: inset 0 0 0 6px #141414, 0 2px 8px rgb(0 0 0 / 30%); }
+body.gb-look-gothic .grand-bazaar .gb-cork > li { box-shadow: inset 0 0 0 3px #141414, 0 2px 4px rgb(0 0 0 / 35%); }
+body[class*="gb-look-"] .grand-bazaar .gb-cork > li::before { background: var(--gb-look-wax); }
+
+/* the account book's rules and the day column's margin */
+body[class*="gb-look-"] .grand-bazaar .gb-book-table th { color: var(--gb-look-accent); border-bottom-color: var(--gb-look-accent); }
+body[class*="gb-look-"] .grand-bazaar .gb-book-table td:first-child, body[class*="gb-look-"] .grand-bazaar .gb-book-table th:first-child { border-right-color: color-mix(in srgb, var(--gb-look-accent) 50%, transparent); }
+
+/* the haggle counter: the shop's own wood, iron, slate or brass */
+body.gb-look-norse .grand-bazaar .gb-counter-top { background: repeating-linear-gradient(178deg, #6e4a2a 0 3px, #7a5532 3px 7px, #5f3f23 7px 9px, #835c37 9px 14px); }
+body.gb-look-gothic .grand-bazaar .gb-counter-top { background: linear-gradient(160deg, #3a3a3f, #141417 55%, #2b2b30); }
+body.gb-look-lich .grand-bazaar .gb-counter-top { background: #1a1a2c url(../assets/looks/lich/cover.jpg) center / 280px; }
+body.gb-look-scholar .grand-bazaar .gb-counter-top { background: #6c6a46 url(../assets/looks/scholar/cover.jpg) center / 280px; }
+
+/* the Table colour window's swatches for each theme */
+.grand-bazaar .gb-look-swatch { width: 54px; height: 34px; border-radius: 3px; flex: none; border: 1px solid rgb(0 0 0 / 30%); background: #efe5cf; }
+.grand-bazaar .gb-look-swatch.gb-look-norse { background: url(../assets/looks/norse/cover.jpg) center / 120px; box-shadow: inset 0 0 0 3px #b5482a; }
+.grand-bazaar .gb-look-swatch.gb-look-gothic { background: linear-gradient(160deg, #3a3a3f, #141417 55%, #2b2b30); box-shadow: inset 0 -6px 0 #8f1a1f; }
+.grand-bazaar .gb-look-swatch.gb-look-lich { background: url(../assets/looks/lich/board.webp) 30% 38% / 160px; box-shadow: inset 0 -6px 0 #6b3fa8; }
+.grand-bazaar .gb-look-swatch.gb-look-scholar { background: linear-gradient(170deg, #e5c27a, #b98a3e 45%, #d9b265 70%, #a77a33); box-shadow: inset 0 -6px 0 #2f4f8f; }

@@ -1,0 +1,82 @@
+{{!-- Extra sources. The readiness column is the point: whether a source tiers
+      correctly is a property of its data, so it is shown before you commit. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    <p class="gb-note">{{{localize "GRAND-BAZAAR.Packs.Note.Added" ruleset=ruleset}}}</p>
+
+    <fieldset>
+      <legend>{{localize "GRAND-BAZAAR.Packs.Legend.Compendiums"}}</legend>
+      {{#each packs}}
+        <div class="gb-pack-row {{#if alreadyIncluded}}gb-pack-included{{/if}}">
+          <label class="gb-pack-main">
+            <input type="checkbox" name="enabled.{{id}}" {{#if enabled}}checked{{/if}}
+                   {{#if alreadyIncluded}}disabled{{/if}}>
+            <span class="gb-pack-label">{{label}}</span>
+          </label>
+
+          <span class="gb-pack-stats">{{{gbCount "Packs.Stats" count rated=ratedPct priced=pricedPct}}}</span>
+
+          <span class="gb-pill gb-pill-{{verdictTone}}">
+            {{#if alreadyIncluded}}{{localize "GRAND-BAZAAR.Packs.AlreadyInUse"}}{{else}}{{verdictText}}{{/if}}
+          </span>
+
+          {{#unless alreadyIncluded}}
+            <select name="floor.{{id}}" class="gb-pack-floor" title="{{localize 'GRAND-BAZAAR.Packs.Tooltip.Floor'}}">
+              <option value="">{{localize "GRAND-BAZAAR.Packs.Unrated.Common"}}</option>
+              {{#each rarities}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{localize "GRAND-BAZAAR.Packs.Unrated.As" rarity=label}}</option>
+              {{/each}}
+            </select>
+          {{/unless}}
+
+          {{#if hasFolders}}
+            <details class="gb-folder-narrow" {{#if narrowed}}open{{/if}}>
+              <summary>{{#if narrowed}}{{gbCount "Packs.FolderCount" narrowed}}{{else}}{{localize "GRAND-BAZAAR.Packs.WholePack"}}{{/if}}</summary>
+              <select name="folders.{{id}}" multiple size="5">
+                {{#each folders}}
+                  <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+                {{/each}}
+              </select>
+              <p class="hint">{{localize "GRAND-BAZAAR.Packs.Hint.Folders"}}</p>
+            </details>
+          {{/if}}
+        </div>
+      {{/each}}
+    </fieldset>
+
+    <fieldset>
+      <legend>{{localize "GRAND-BAZAAR.Packs.Legend.WorldFolders"}}</legend>
+      {{#if worldFolders.length}}
+        {{#each worldFolders}}
+          <div class="gb-pack-row">
+            <label class="gb-pack-main">
+              <input type="checkbox" name="folderEnabled.{{id}}" {{#if enabled}}checked{{/if}}>
+              <span class="gb-pack-label">{{label}}</span>
+            </label>
+
+            <span class="gb-pack-stats">{{{gbCount "Packs.Stats" count rated=ratedPct priced=pricedPct}}}</span>
+            <span class="gb-pill gb-pill-{{verdictTone}}">{{verdictText}}</span>
+
+            <select name="folderFloor.{{id}}" class="gb-pack-floor" title="{{localize 'GRAND-BAZAAR.Packs.Tooltip.Floor'}}">
+              <option value="">{{localize "GRAND-BAZAAR.Packs.Unrated.Common"}}</option>
+              {{#each rarities}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{localize "GRAND-BAZAAR.Packs.Unrated.As" rarity=label}}</option>
+              {{/each}}
+            </select>
+          </div>
+        {{/each}}
+        <p class="hint">{{localize "GRAND-BAZAAR.Packs.Hint.WorldFolders"}}</p>
+      {{else}}
+        <p class="hint">{{localize "GRAND-BAZAAR.Packs.Hint.NoFolders"}}</p>
+      {{/if}}
+    </fieldset>
+
+    <p class="hint">{{localize "GRAND-BAZAAR.Packs.Hint.Floor"}}</p>
+
+  </div>
+
+  <footer class="form-footer">
+    <button type="submit"><i class="fas fa-floppy-disk"></i> {{localize "GRAND-BAZAAR.Button.Save"}}</button>
+  </footer>
+</div>

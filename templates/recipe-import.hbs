@@ -1,0 +1,22 @@
+{{!-- Import recipes: a file of parts, items and recipes, and what the last import said. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-recipe-import">
+    <p class="gb-note">{{localize "GRAND-BAZAAR.RecipeFile.Intro"}}</p>
+    <label class="gb-recipe-import-file">{{localize "GRAND-BAZAAR.RecipeFile.Choose"}}
+      <input type="file" accept=".txt,.md,text/plain,text/markdown">
+    </label>
+    <label class="gb-recipe-import-paste">{{localize "GRAND-BAZAAR.RecipeFile.Paste"}}
+      <textarea name="pasted" rows="6" spellcheck="false">{{pasted}}</textarea>
+    </label>
+    {{#if report}}
+      <div class="gb-recipe-import-report {{#if report.ok}}gb-ok{{else}}gb-bad{{/if}}">
+        {{#unless report.ok}}<p>{{localize "GRAND-BAZAAR.RecipeFile.Problems"}}</p>{{/unless}}
+        <ul>{{#each report.lines}}<li>{{this}}</li>{{/each}}</ul>
+      </div>
+    {{/if}}
+    <footer class="gb-recipe-import-foot">
+      <button type="button" data-action="import">{{localize "GRAND-BAZAAR.RecipeFile.Import"}}</button>
+      <button type="button" data-action="paste">{{localize "GRAND-BAZAAR.RecipeFile.ImportPasted"}}</button>
+    </footer>
+  </div>
+</div>

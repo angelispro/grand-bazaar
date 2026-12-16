@@ -1,0 +1,31 @@
+<div class="gb-shell">
+  <div class="gb-body">
+    <p class="gb-note">{{#if held}}{{localize "GRAND-BAZAAR.PileFinder.IntroHeld"}}{{else}}{{localize "GRAND-BAZAAR.PileFinder.Intro"}}{{/if}}</p>
+    <input type="search" name="gb-pf-query" placeholder="{{localize "GRAND-BAZAAR.PileFinder.Placeholder"}}" aria-label="{{localize "GRAND-BAZAAR.PileFinder.Placeholder"}}">
+
+    {{#if total}}
+    <ul class="gb-pf-list">
+      {{#each rows}}
+      <li class="gb-pf-row" data-gb-pile="{{index}}" data-search="{{search}}">
+        <div class="gb-pf-what">
+          <strong>{{name}}</strong>
+          <span class="gb-report-meta">{{#if folder}}{{folder}}{{/if}}{{#if from}} · {{from}}{{/if}}</span>
+        </div>
+        <div class="gb-pf-actions">
+          {{#each placements}}
+          <button type="button" data-action="go" data-placement="{{index}}" data-tooltip="{{localize "GRAND-BAZAAR.PileFinder.GoHint"}}"><i class="fas fa-location-crosshairs" inert></i> {{sceneName}}</button>
+          {{/each}}
+          {{#if unplaced}}<span class="gb-report-meta">{{localize "GRAND-BAZAAR.PileFinder.Unplaced"}}</span>{{/if}}
+          <button type="button" data-action="open"><i class="fas fa-box-open" inert></i> {{localize "GRAND-BAZAAR.PileFinder.Open"}}</button>
+          {{#if hasJournal}}<button type="button" data-action="journal"><i class="fas fa-book-open" inert></i> {{localize "GRAND-BAZAAR.PileFinder.Journal"}}</button>{{/if}}
+          <button type="button" data-action="delete" data-tooltip="{{localize "GRAND-BAZAAR.PileFinder.DeleteHint"}}" aria-label="{{localize "GRAND-BAZAAR.PileFinder.DeleteHint"}}"><i class="fas fa-trash" inert></i></button>
+        </div>
+      </li>
+      {{/each}}
+    </ul>
+    <p class="gb-note gb-pf-none" hidden>{{localize "GRAND-BAZAAR.PileFinder.NoMatch"}}</p>
+    {{else}}
+    <p class="gb-note gb-empty">{{localize "GRAND-BAZAAR.PileFinder.Empty"}}</p>
+    {{/if}}
+  </div>
+</div>

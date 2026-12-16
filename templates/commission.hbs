@@ -1,0 +1,125 @@
+{{!-- Commissioning. Every number here was worked out by the module and every
+      one of them is editable, because the module is guessing and the GM is not. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    {{#if impossible}}
+      {{#if beyondShop}}
+        <p class="hint">{{{localize "GRAND-BAZAAR.Commission.BeyondShop" shop=merchantName item=itemName ceiling=ceilingLabel}}}</p>
+        <label class="gb-toggle">
+          <input type="checkbox" name="beyond" {{#if beyond}}checked{{/if}}>
+          <span>{{localize "GRAND-BAZAAR.Commission.Beyond.Offer"}}</span>
+        </label>
+      {{else}}
+        <p class="hint">{{{localize "GRAND-BAZAAR.Commission.Impossible" shop=merchantName item=itemName}}}</p>
+      {{/if}}
+    {{else}}
+
+      <fieldset>
+        <legend>{{localize "GRAND-BAZAAR.Commission.Legend.Work"}}</legend>
+        <p class="hint">{{#if keeperName}}{{{localize "GRAND-BAZAAR.Commission.AskingKeeper" actor=actorName shop=merchantName keeper=keeperName item=itemName}}}{{else}}{{{localize "GRAND-BAZAAR.Commission.Asking" actor=actorName shop=merchantName item=itemName}}}{{/if}}</p>
+
+        <div class="form-group">
+          <label for="gb-com-target">{{localize "GRAND-BAZAAR.Commission.Field.Target"}}</label>
+          <select id="gb-com-target" name="target">
+            {{#each options}}
+              {{!-- A locked option is listed, not hidden, so a player can see what
+                    they would need to go and get: the same reasoning as the
+                    withheld count above. It is only unselectable. --}}
+              <option value="{{key}}" {{#if selected}}selected{{/if}} {{#if locked}}disabled{{/if}}>{{label}}{{#if locked}} ({{lockReason}}){{/if}}</option>
+            {{/each}}
+          </select>
+        </div>
+
+        {{#if attunement}}
+          <p class="hint {{#if attunement.tight}}gb-no{{/if}}">
+            {{#if (eq attunement.mode "required")}}{{#if attunement.tight}}{{localize "GRAND-BAZAAR.Commission.Attunement.Tight" actor=actorName used=attunement.used max=attunement.max}}{{else}}{{localize "GRAND-BAZAAR.Commission.Attunement.Free" actor=actorName free=attunement.free max=attunement.max}}{{/if}}{{else}}{{localize "GRAND-BAZAAR.Commission.Attunement.Optional"}}{{/if}}
+          </p>
+        {{/if}}
+
+        {{#if ceilingLabel}}{{#if beyondToggle}}
+          {{!-- Says what ticking it shows, and is only there when it would show
+               something or already does (0.150.0). --}}
+          <label class="gb-toggle">
+            <input type="checkbox" name="beyond" {{#if beyond}}checked{{/if}}>
+            <span>{{#if withheld}}{{localize "GRAND-BAZAAR.Commission.Beyond.Withheld" ceiling=ceilingLabel count=withheld}}{{else}}{{localize "GRAND-BAZAAR.Commission.Beyond.Plain" ceiling=ceilingLabel}}{{/if}}</span>
+          </label>
+        {{/if}}{{/if}}
+      </fieldset>
+
+      <fieldset>
+        <legend>{{localize "GRAND-BAZAAR.Commission.Legend.Terms"}}</legend>
+
+        <div class="gb-brief-grid">
+          <div class="form-group">
+            <label for="gb-com-fee">{{localize "GRAND-BAZAAR.Commission.Field.Fee"}}</label>
+            <input id="gb-com-fee" type="number" name="fee" min="0" step="0.01" value="{{fee}}">
+          </div>
+          <div class="form-group">
+            <label for="gb-com-days">{{localize "GRAND-BAZAAR.Commission.Field.Days"}}</label>
+            <input id="gb-com-days" type="number" name="days" min="{{floorDays}}" value="{{days}}">
+          </div>
+          <div class="form-group">
+            <label for="gb-com-dc">{{localize "GRAND-BAZAAR.Commission.Field.DC"}}</label>
+            <input id="gb-com-dc" type="number" name="dc" min="1" max="30" value="{{dc}}">
+          </div>
+          <div class="form-group">
+            <label for="gb-com-skill">{{localize "GRAND-BAZAAR.Commission.Field.Skill"}}</label>
+            <select id="gb-com-skill" name="skill">
+              {{#each skills}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select>
+          </div>
+        </div>
+
+        <p class="hint">{{gbCount "Commission.Hint.Days" baseDays floor=floorDays}}</p>
+        <p class="hint gb-rush-note" data-rush hidden></p>
+
+        <label class="gb-toggle">
+          <input type="checkbox" name="help">
+          <span>{{localize "GRAND-BAZAAR.Commission.Toggle.Help" actor=actorName}}</span>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>{{localize "GRAND-BAZAAR.Commission.Legend.Materials"}}</legend>
+        {{#if materials}}
+          <div class="gb-scroll-list">
+            {{#each materials}}
+              <div class="gb-row" data-gb-material>
+                <input class="gb-qty" type="number" name="mat{{@index}}.qty" min="1" value="{{qty}}">
+                <input class="gb-name" type="text" name="mat{{@index}}.name" value="{{name}}">
+                <span class="{{#if has}}gb-ok{{else}}gb-no{{/if}}">
+                  {{#if has}}{{localize "GRAND-BAZAAR.Commission.InHand"}}{{else}}{{localize "GRAND-BAZAAR.Commission.Missing"}}{{/if}}
+                </span>
+                {{#if onSale}}
+                  <span class="gb-stocked">{{gbSay "GRAND-BAZAAR.Commission.OnShelf" price=onSale.priceGp}}</span>
+                {{/if}}
+              </div>
+            {{/each}}
+            <div class="gb-row" data-gb-material>
+              <input class="gb-qty" type="number" name="matNew.qty" min="1" value="1">
+              <input class="gb-name" type="text" name="matNew.name" placeholder="{{localize 'GRAND-BAZAAR.Commission.Placeholder.Material'}}">
+              <span></span>
+            </div>
+          </div>
+          <p class="hint">{{localize "GRAND-BAZAAR.Commission.Hint.Materials"}}</p>
+          <label class="gb-toggle">
+            <input type="checkbox" name="waive">
+            <span>{{localize "GRAND-BAZAAR.Commission.Toggle.Waive"}}</span>
+          </label>
+        {{else}}
+          <p class="hint">{{localize "GRAND-BAZAAR.Commission.Hint.NoMaterials"}}</p>
+        {{/if}}
+        <p class="hint">{{gbSay "GRAND-BAZAAR.Commission.Purse" actor=actorName purse=purseGp}}</p>
+      </fieldset>
+
+    {{/if}}
+  </div>
+
+  {{#unless impossible}}
+    <footer class="form-footer">
+      <span class="gb-footer-note">{{localize "GRAND-BAZAAR.Commission.Footer"}}</span>
+      <button type="button" data-action="commit"><i class="fas fa-hammer"></i> {{localize "GRAND-BAZAAR.Commission.Button.Commit"}}</button>
+    </footer>
+  {{/unless}}
+</div>

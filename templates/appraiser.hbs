@@ -1,0 +1,75 @@
+{{!-- The Appraiser: the ledger of unpriced things, and the appraisals written. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-appraise">
+    <nav class="gb-appraise-views" role="tablist" aria-label="{{localize 'GRAND-BAZAAR.Appraiser.Window'}}">
+      <button type="button" id="gb-appraise-tab-ledger" role="tab" aria-controls="gb-appraise-panel" aria-selected="{{#if ledger}}true{{else}}false{{/if}}" tabindex="{{#if ledger}}0{{else}}-1{{/if}}" data-action="view" data-view="ledger" {{#if ledger}}class="active"{{/if}}>{{localize "GRAND-BAZAAR.Appraiser.ToPrice"}}</button>
+      <button type="button" id="gb-appraise-tab-recent" role="tab" aria-controls="gb-appraise-panel" aria-selected="{{#if ledger}}false{{else}}true{{/if}}" tabindex="{{#if ledger}}-1{{else}}0{{/if}}" data-action="view" data-view="recent" {{#unless ledger}}class="active"{{/unless}}>{{localize "GRAND-BAZAAR.Appraiser.Recent"}}</button>
+    </nav>
+
+    <div class="gb-appraise-panel" id="gb-appraise-panel" role="tabpanel" aria-labelledby="gb-appraise-tab-{{#if ledger}}ledger{{else}}recent{{/if}}">
+
+    {{#if ledger}}
+      {{#if empty}}
+        <p class="gb-note gb-empty">{{localize "GRAND-BAZAAR.Appraiser.Empty"}}</p>
+      {{else}}
+        {{#if ready.length}}
+          <h3 class="gb-appraise-sec">{{localize "GRAND-BAZAAR.Appraiser.Ready"}} · {{numberFormat ready.length}}</h3>
+          {{#each ready}}
+            <div class="gb-appraise-row" data-row>
+              <input type="checkbox" data-action="toggle" data-uuid="{{uuid}}" {{#if ticked}}checked{{/if}} aria-label="{{name}}">
+              <span class="gb-appraise-item">{{name}}</span>
+              <span class="gb-appraise-who">{{holder}}</span>
+              <span class="gb-appraise-gp">{{gbMarks gpText}}</span>
+              <span class="gb-appraise-from">{{sourceText}}</span>
+            </div>
+          {{/each}}
+        {{/if}}
+        {{#if needs.length}}
+          <h3 class="gb-appraise-sec">{{localize "GRAND-BAZAAR.Appraiser.Needs"}} · {{numberFormat needs.length}}</h3>
+          {{#each needs}}
+            <div class="gb-appraise-row gb-appraise-needs" data-row>
+              <span class="gb-appraise-item">{{name}}</span>
+              <span class="gb-appraise-who">{{holder}}</span>
+              <input type="number" name="price" min="0" step="0.01" placeholder="{{localize "GRAND-BAZAAR.Appraiser.Gp"}}" aria-label="{{name}}">
+              <button type="button" data-action="setPrice" data-uuid="{{uuid}}">{{localize "GRAND-BAZAAR.Appraiser.Set"}}</button>
+              <button type="button" data-action="leave" data-uuid="{{uuid}}">{{localize "GRAND-BAZAAR.Appraiser.Leave"}}</button>
+            </div>
+          {{/each}}
+        {{/if}}
+        {{#if wait.length}}
+          <h3 class="gb-appraise-sec">{{localize "GRAND-BAZAAR.Appraiser.Wait"}} · {{numberFormat wait.length}}</h3>
+          {{#each wait}}
+            <div class="gb-appraise-row gb-appraise-wait" data-row>
+              <span class="gb-appraise-item">{{name}}</span>
+              <span class="gb-appraise-who">{{holder}}</span>
+              <span class="gb-appraise-from">{{localize "GRAND-BAZAAR.Appraiser.WhenIdentified"}}</span>
+            </div>
+          {{/each}}
+        {{/if}}
+      {{/if}}
+      <footer class="gb-appraise-foot">
+        <span class="gb-note">{{footer}}</span>
+        {{#if count}}<button type="button" data-action="price">{{priceLabel}}</button>{{/if}}
+      </footer>
+    {{else}}
+      {{#if recent.length}}
+        {{#each recent}}
+          <div class="gb-appraise-row gb-appraise-recent" data-row>
+            <span class="gb-appraise-item gb-appraise-pictured">{{#if img}}<img class="gb-appraise-pic{{#if wash}} gb-wash{{/if}}" src="{{img}}" alt="">{{/if}}<span>{{name}}<small>{{whenText}}</small></span></span>
+            <span class="gb-appraise-who">{{holder}}</span>
+            <span class="gb-appraise-gp">{{gbMarks gpText}}</span>
+            <span class="gb-appraise-from">{{sourceText}}</span>
+            {{#if statusText}}<span class="gb-note">{{statusText}}</span>
+            {{else}}<button type="button" data-action="undo" data-uuid="{{uuid}}" data-at="{{at}}">{{localize "GRAND-BAZAAR.Appraiser.Undo"}}</button>{{/if}}
+          </div>
+        {{/each}}
+        {{#if hasPress}}
+          <footer class="gb-appraise-foot"><span></span><button type="button" data-action="undoPress">{{localize "GRAND-BAZAAR.Appraiser.UndoPress"}}</button></footer>
+        {{/if}}
+      {{else}}
+        <p class="gb-note">{{localize "GRAND-BAZAAR.Appraiser.NoRecent"}}</p>
+      {{/if}}
+    {{/if}}
+    </div>
+  </div>
+</div>

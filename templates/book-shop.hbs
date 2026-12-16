@@ -1,0 +1,42 @@
+<div class="gb-shell">
+  <div class="gb-body">
+    <p class="gb-note">{{intro}}</p>
+
+    <div class="gb-jl-choice">
+      <span>{{localize "GRAND-BAZAAR.BookShop.Name"}}</span>
+      <input type="text" name="gb-bs-name" value="{{name}}" aria-label="{{localize "GRAND-BAZAAR.BookShop.Name"}}">
+    </div>
+
+    {{#if already}}<p class="gb-report-meta">{{already}}</p>{{/if}}
+
+    {{#if matched.length}}
+    <div class="gb-report-meta">{{localize "GRAND-BAZAAR.JournalLoot.Certain"}} {{#each matched}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>
+    {{/if}}
+
+    {{#each fuzzy}}
+    <div class="gb-jl-choice">
+      <span>&ldquo;{{asWritten}}&rdquo;</span>
+      <select data-gb-choice="{{key}}" aria-label="{{asWritten}}">
+        <option value="">{{localize "GRAND-BAZAAR.BookShop.AsWritten"}}</option>
+        {{#each candidates}}
+        <option value="{{uuid}}" {{#if chosen}}selected{{/if}}>{{name}}</option>
+        {{/each}}
+      </select>
+    </div>
+    {{/each}}
+
+    {{#if invented.length}}
+    <div class="gb-report-meta">{{localize "GRAND-BAZAAR.JournalLoot.Invented"}} {{#each invented}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>
+    {{/if}}
+
+    {{#if unpriced.length}}
+    <div class="gb-report-meta gb-jl-unmatched">{{localize "GRAND-BAZAAR.BookShop.Unpriced"}} {{#each unpriced}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</div>
+    {{/if}}
+  </div>
+
+  <footer class="form-footer">
+    <button type="button" data-action="build">
+      <i class="fas fa-store"></i> {{localize "GRAND-BAZAAR.BookShop.Build"}}
+    </button>
+  </footer>
+</div>

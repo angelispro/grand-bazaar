@@ -1,0 +1,68 @@
+{{!-- Make your own (0.138.0, look C): say what you want, copy the prompt, paste the LLM's answer, check, save.
+     The tutorial (0.139.0, look C): five steps with Next, a bubble under the control to press. --}}
+<div class="gb-shell">
+  <header class="gb-ws-top">
+    <span class="gb-ws-make">{{localize "GRAND-BAZAAR.Workshop.Make"}}</span>
+    <div class="gb-ws-kinds" role="group">
+      {{#each kinds}}
+        <button type="button" data-action="kind" data-kind="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}" class="{{#if on}}gb-on{{/if}}">{{label}}</button>
+      {{/each}}
+    </div>
+    <button type="button" class="gb-ws-tour" data-action="tour" data-tooltip="{{localize "GRAND-BAZAAR.Workshop.Tour.StartHint"}}"><i class="fas fa-graduation-cap"></i> {{localize "GRAND-BAZAAR.Workshop.Tour.Start"}}</button>
+  </header>
+  <div class="gb-ws-body">
+    <ol class="gb-ws-steps">
+      {{#each steps}}
+        <li class="{{#if done}}gb-done{{/if}} {{#if on}}gb-on{{/if}}"><span class="gb-ws-n">{{#if done}}<i class="fas fa-check"></i>{{else}}{{n}}{{/if}}</span>{{label}}</li>
+      {{/each}}
+    </ol>
+    <div class="gb-ws-main">
+      {{#if tour}}
+        <div class="gb-tour-bubble" role="status" aria-live="polite">
+          <p><b class="gb-tour-of">{{tour.of}}</b> {{tour.text}}</p>
+          <div class="gb-tour-row">
+            <button type="button" class="gb-tour-skip" data-action="tourLeave" data-tooltip="{{localize "GRAND-BAZAAR.Workshop.Tour.SkipHint"}}">{{localize "GRAND-BAZAAR.Workshop.Tour.Skip"}}</button>
+            <span>
+              {{#if tour.canBack}}<button type="button" data-action="tourBack">{{localize "GRAND-BAZAAR.Workshop.Tour.Back"}}</button>{{/if}}
+              <button type="button" class="gb-tour-next" data-action="tourNext">{{tour.next}}</button>
+            </span>
+          </div>
+        </div>
+      {{/if}}
+      <section class="gb-ws-section">
+        <h4>{{#unless tour}}1. {{/unless}}{{localize "GRAND-BAZAAR.Workshop.Step.Want"}}</h4>
+        <p class="hint">{{wantHint}}</p>
+        <textarea name="want" rows="3" spellcheck="true">{{want}}</textarea>
+      </section>
+      <section class="gb-ws-section">
+        <h4>{{#unless tour}}2. {{/unless}}{{localize "GRAND-BAZAAR.Workshop.Step.Prompt"}}</h4>
+        <p class="hint">{{localize "GRAND-BAZAAR.Workshop.Prompt.Hint"}}</p>
+        <textarea name="prompt" rows="8" readonly>{{prompt}}</textarea>
+        <div class="gb-ws-buttons"><button type="button" data-action="copy"><i class="fas fa-copy"></i> {{localize "GRAND-BAZAAR.Workshop.Copy"}}</button></div>
+      </section>
+      <section class="gb-ws-section">
+        <h4>{{#unless tour}}3. {{/unless}}{{localize "GRAND-BAZAAR.Workshop.Step.Reply"}}</h4>
+        <p class="hint">{{localize "GRAND-BAZAAR.Workshop.Reply.Hint"}}</p>
+        <textarea name="reply" rows="9" spellcheck="false">{{reply}}</textarea>
+        <div class="gb-ws-buttons"><button type="button" data-action="check"><i class="fas fa-magnifying-glass"></i> {{localize "GRAND-BAZAAR.Workshop.Check"}}</button></div>
+        {{#if report}}
+          <ul class="gb-ws-report">
+            {{#each report.lines}}<li class="gb-ws-{{tone}}">{{text}}</li>{{/each}}
+          </ul>
+          {{#if canOptional}}<div class="gb-ws-buttons"><button type="button" data-action="optional"><i class="fas fa-wand-magic"></i> {{localize "GRAND-BAZAAR.Workshop.Optional"}}</button></div>{{/if}}
+        {{/if}}
+      </section>
+      <section class="gb-ws-section">
+        <h4>{{#unless tour}}4. {{/unless}}{{localize "GRAND-BAZAAR.Workshop.Step.Save"}}</h4>
+        <div class="gb-ws-buttons">
+          <button type="button" data-action="save" {{#unless canSave}}disabled{{/unless}}><i class="fas fa-floppy-disk"></i> {{saveLabel}}</button>
+          {{#if savedTheme}}
+            <button type="button" data-action="openThemes"><i class="fas fa-store"></i> {{localize "GRAND-BAZAAR.Workshop.OpenThemes"}}</button>
+            <button type="button" data-action="generate"><i class="fas fa-dice"></i> {{localize "GRAND-BAZAAR.Workshop.Generate"}}</button>
+          {{/if}}
+        </div>
+        {{#unless saved}}<p class="hint">{{localize "GRAND-BAZAAR.Workshop.Save.Hint"}}</p>{{/unless}}
+      </section>
+    </div>
+  </div>
+</div>

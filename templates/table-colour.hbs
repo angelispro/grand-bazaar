@@ -1,0 +1,47 @@
+{{!-- Table colour (the shared look): five choices, and four colours for a table of the GM's own. Saved as it is picked. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+    <p class="hint">{{localize "GRAND-BAZAAR.Table.Intro"}}</p>
+
+    <h3 id="gb-table-heading">{{localize "GRAND-BAZAAR.Table.Heading"}}</h3>
+    <div class="gb-table-list" role="radiogroup" aria-labelledby="gb-table-heading">
+      {{#each choices}}
+        <label class="gb-table-choice">
+          <input type="radio" name="gb-table" value="{{id}}" {{#if checked}}checked{{/if}}>
+          <span class="gb-table-words">
+            <strong>{{name}}</strong>
+            <span class="hint">{{line}}</span>
+          </span>
+          <span class="gb-table-swatch" style="{{swatch}}" aria-hidden="true"><i></i></span>
+        </label>
+      {{/each}}
+    </div>
+
+    {{!-- Campaign themes (2026-11-26): how the shops themselves are dressed. The colours above stay the table's. --}}
+    <h3 id="gb-look-heading">{{localize "GRAND-BAZAAR.Look.Heading"}}</h3>
+    <p class="hint">{{localize "GRAND-BAZAAR.Look.Intro"}}</p>
+    <div class="gb-table-list" role="radiogroup" aria-labelledby="gb-look-heading">
+      {{#each looks}}
+        <label class="gb-table-choice">
+          <input type="radio" name="gb-look" value="{{id}}" {{#if checked}}checked{{/if}}>
+          <span class="gb-table-words"><strong>{{name}}</strong><span class="hint">{{line}}</span></span>
+          <span class="gb-look-swatch gb-look-{{look}}" aria-hidden="true"></span>
+        </label>
+      {{/each}}
+    </div>
+
+    {{#if own}}
+      <h3>{{localize "GRAND-BAZAAR.Table.OwnHeading"}}</h3>
+      {{#each parts}}
+        <div class="gb-table-part">
+          <label class="gb-table-words" for="gb-table-{{part}}">
+            <strong>{{name}}</strong>
+            <span class="hint">{{hint}}</span>
+          </label>
+          <input type="color" id="gb-table-{{part}}" data-part="{{part}}" value="{{value}}">
+        </div>
+      {{/each}}
+      {{#if warning}}<p class="gb-note">{{warning}}</p>{{/if}}
+    {{/if}}
+  </div>
+</div>

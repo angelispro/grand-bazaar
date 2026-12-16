@@ -1,0 +1,166 @@
+{{!-- Merchant art: what you have, where it goes, and what it would change.
+      The counts are the point. "6 pictures, 6 shops, 6 waiting" answers the
+      question a GM actually has, which is why nothing happened. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    <p class="gb-note">{{localize "GRAND-BAZAAR.Art.Intro" root=worldFolder extensions=extensions}}</p>
+    <p class="hint">{{localize "GRAND-BAZAAR.Art.SharedNote" shared=root}}</p>
+
+    <div class="gb-art-summary">
+      <span><strong>{{totalPictures}}</strong> {{localize "GRAND-BAZAAR.Art.Pictures"}}</span>
+      <span><strong>{{totalShops}}</strong> {{localize "GRAND-BAZAAR.Art.Shops"}}</span>
+      <span><strong>{{totalWaiting}}</strong> {{localize "GRAND-BAZAAR.Art.Waiting"}}</span>
+    </div>
+
+    <div class="gb-art-rows">
+      {{#each rows}}
+        <div class="gb-art-row {{#unless hasArt}}gb-art-empty{{/unless}}">
+          <img class="gb-art-preview" src="{{img}}" alt="">
+          <div class="gb-art-names">
+            <strong>{{label}}</strong>
+            <small>{{folder}}</small>
+          </div>
+          <div class="gb-art-counts">
+            {{#if hasArt}}
+              <span class="gb-art-has" data-tooltip="{{localize 'GRAND-BAZAAR.Art.Split' own=ownPictures shared=sharedPictures}}">{{pictures}}</span>
+            {{else}}
+              <span class="gb-art-none">{{localize "GRAND-BAZAAR.Art.Empty"}}</span>
+            {{/if}}
+            <span class="gb-art-shops">{{shops}}</span>
+          </div>
+          <div class="gb-art-actions">
+            <button type="button" data-action="browse" data-folder="{{folder}}"
+                    aria-label="{{localize 'GRAND-BAZAAR.Art.BrowseHint'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Art.BrowseHint'}}"><i class="fas fa-folder-open"></i></button>
+            <button type="button" data-action="reart" data-theme="{{id}}" {{#unless waiting}}disabled{{/unless}}
+                    data-tooltip="{{localize 'GRAND-BAZAAR.Art.ApplyHint'}}">
+              {{#if waiting}}{{localize "GRAND-BAZAAR.Art.Apply" count=waiting}}{{else}}{{localize "GRAND-BAZAAR.Art.NothingToApply"}}{{/if}}
+            </button>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+
+    {{#if looked}}
+      <fieldset class="gb-inert">
+        <legend>{{localize "GRAND-BAZAAR.Twins.Legend"}}</legend>
+        <p class="hint">{{localize "GRAND-BAZAAR.Twins.Intro"}}</p>
+        {{#if twinCount}}
+          <div class="gb-art-rows">
+            {{#each twins}}
+              <div class="gb-art-row">
+                <div class="gb-art-names">
+                  <strong>{{item}}</strong>
+                  <small>{{shop}} &middot; {{from}}, {{gains}}</small>
+                </div>
+              </div>
+            {{/each}}
+          </div>
+        {{else}}
+          <p class="gb-note">{{localize "GRAND-BAZAAR.Twins.None"}}</p>
+        {{/if}}
+      </fieldset>
+    {{/if}}
+
+    {{#if remembered}}
+      <fieldset class="gb-inert">
+        <legend>{{localize "GRAND-BAZAAR.Twins.RememberedLegend"}}</legend>
+        <p class="hint">{{gbCount "Twins.Remembered" remembered}}</p>
+        <div class="gb-art-actions">
+          <button type="button" data-action="forgetSources">
+            <i class="fas fa-eraser"></i> {{localize "GRAND-BAZAAR.Twins.Forget"}}
+          </button>
+        </div>
+      </fieldset>
+    {{/if}}
+
+    {{#if mispricedShops}}
+      <fieldset class="gb-inert">
+        <legend>{{localize "GRAND-BAZAAR.Art.MispricedLegend"}}</legend>
+        <p class="hint">{{localize "GRAND-BAZAAR.Art.MispricedIntro" shops=mispricedShops items=mispricedItems}}</p>
+        <div class="gb-art-rows">
+          {{#each mispriced}}
+            <div class="gb-art-row">
+              <div class="gb-art-names">
+                <strong>{{shop}}</strong>
+                <small>{{{items}}}</small>
+              </div>
+            </div>
+          {{/each}}
+        </div>
+      </fieldset>
+    {{/if}}
+
+    {{#if watchedCount}}
+      <fieldset class="gb-inert">
+        <legend>{{localize "GRAND-BAZAAR.Art.WatchedLegend"}}</legend>
+        <p class="hint">{{localize "GRAND-BAZAAR.Art.WatchedIntro"}}</p>
+        <div class="gb-art-rows">
+          {{#each watched}}
+            <div class="gb-art-row">
+              <div class="gb-art-names">
+                <strong>{{settlement}}</strong>
+                <small>{{#each who}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} &middot; {{gbCount "Art.WatchedRow" days}}</small>
+              </div>
+              <div class="gb-art-actions">
+                <button type="button" data-action="forgive" data-settlement="{{settlement}}"
+                        aria-label="{{localize 'GRAND-BAZAAR.Art.Forgive'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Art.Forgive'}}"><i class="fas fa-dove"></i></button>
+              </div>
+            </div>
+          {{/each}}
+        </div>
+      </fieldset>
+    {{/if}}
+
+    {{#if inertAny}}
+      <fieldset class="gb-inert">
+        <legend>{{localize "GRAND-BAZAAR.Art.InertLegend"}}</legend>
+        <div class="gb-diag-summary">
+          <span>{{gbCount "Art.Settled.Total" inertAny}}</span>
+          {{#if inertOpen}}<span class="gb-pill gb-pill-warn">{{gbCount "Art.Settled.Count" inertOpen}}</span>{{/if}}
+          {{#if inertSettled}}<span class="gb-pill gb-pill-ok">{{gbCount "Art.Settled.Done" inertSettled}}</span>{{/if}}
+        </div>
+        <p class="hint">{{localize "GRAND-BAZAAR.Art.InertIntro"}}</p>
+        <div class="gb-art-rows">
+          {{#each inert}}
+            <div class="gb-art-row">
+              <span class="gb-pill gb-pill-{{tone}}">{{label}}</span>
+              <div class="gb-art-names">
+                <strong>{{name}}</strong>
+                <small>{{where}}{{#if more}} {{localize "GRAND-BAZAAR.Art.AndMore" count=more}}{{/if}}</small>
+              </div>
+              <button type="button" data-action="settle" data-item="{{name}}">{{action}}</button>
+            </div>
+          {{/each}}
+        </div>
+      </fieldset>
+    {{/if}}
+
+  </div>
+
+  <footer class="form-footer">
+    <button type="button" data-action="createFolders">
+      <i class="fas fa-folder-plus"></i> {{localize "GRAND-BAZAAR.Art.CreateFolders"}}
+    </button>
+    <button type="button" data-action="rescan">
+      <i class="fas fa-rotate"></i> {{localize "GRAND-BAZAAR.Art.Rescan"}}
+    </button>
+    {{#if twinCount}}
+      <button type="button" data-action="adoptTwins">
+        <i class="fas fa-wand-sparkles"></i> {{localize "GRAND-BAZAAR.Twins.Adopt" count=twinCount}}
+      </button>
+    {{else}}
+      <button type="button" data-action="findTwins" {{#unless inertItems}}disabled{{/unless}}>
+        <i class="fas fa-magnifying-glass"></i> {{localize "GRAND-BAZAAR.Twins.Look"}}
+      </button>
+    {{/if}}
+    <button type="button" data-action="reprice" {{#unless mispricedItems}}disabled{{/unless}}>
+      <i class="fas fa-scale-unbalanced"></i>
+      {{#if mispricedItems}}{{localize "GRAND-BAZAAR.Art.Reprice" count=mispricedItems}}{{else}}{{localize "GRAND-BAZAAR.Art.NothingToReprice"}}{{/if}}
+    </button>
+    <button type="button" data-action="reart" {{#unless totalWaiting}}disabled{{/unless}}>
+      <i class="fas fa-wand-magic-sparkles"></i>
+      {{#if totalWaiting}}{{localize "GRAND-BAZAAR.Art.ApplyAll" count=totalWaiting}}{{else}}{{localize "GRAND-BAZAAR.Art.NothingToApply"}}{{/if}}
+    </button>
+  </footer>
+</div>

@@ -1,0 +1,20 @@
+{{!-- Every player's question when a harvest call arrives. The first to say
+      yes takes the job; after that it says who did. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-ask">
+    {{#if claimed}}
+      <p class="gb-ask-claimed">{{claimed}}</p>
+    {{else}}
+      <p class="gb-ask-question">{{question}}</p>
+      <ul class="gb-ask-bodies">
+        {{#each bodies}}<li>{{label}}</li>{{/each}}
+      </ul>
+    {{/if}}
+  </div>
+  {{#unless claimed}}
+    <footer class="form-footer">
+      <button type="button" data-action="leave">{{leave}}</button>
+      <button type="button" data-action="take" {{#if asked}}disabled{{/if}}><i class="fas fa-box-open"></i> {{take}}</button>
+    </footer>
+  {{/unless}}
+</div>

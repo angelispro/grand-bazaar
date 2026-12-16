@@ -1,0 +1,181 @@
+{{!-- Generate dialog. Price dials are labelled by direction, never by flag name:
+      Item Piles calls them buyPriceModifier and sellPriceModifier, which read
+      backwards from the GM's point of view. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    {{#if isRebuild}}
+      <p class="gb-note">{{{localize "GRAND-BAZAAR.Shop.Hint.Rebuild" actor=actorName}}}</p>
+    {{else if isExisting}}
+      <p class="gb-note">{{{localize "GRAND-BAZAAR.Shop.Restocking" actor=actorName}}}</p>
+    {{/if}}
+
+    <fieldset>
+      <legend>{{#if isLoot}}{{localize "GRAND-BAZAAR.Shop.Legend.Pile"}}{{else}}{{localize "GRAND-BAZAAR.Shop.Legend.Shop"}}{{/if}}</legend>
+
+      {{#unless isExisting}}
+        <div class="form-group">
+          <label>{{localize "GRAND-BAZAAR.Shop.Field.Kind"}}</label>
+          <div class="gb-kinds">
+            {{#each kinds}}
+              <label class="gb-kind">
+                <input type="radio" name="pileKind" value="{{id}}" data-action="kind" {{#if selected}}checked{{/if}}>
+                <span><strong>{{label}}</strong><br><small>{{hint}}</small></span>
+              </label>
+            {{/each}}
+          </div>
+        </div>
+      {{/unless}}
+
+      {{#if isContainer}}
+        <div class="form-group">
+          <label for="gb-locked">{{localize "GRAND-BAZAAR.Shop.Field.Locked"}}</label>
+          <input id="gb-locked" type="checkbox" name="locked" {{#if locked}}checked{{/if}}>
+          <p class="hint">{{localize "GRAND-BAZAAR.Shop.Hint.Locked"}}</p>
+        </div>
+      {{/if}}
+
+      <div class="form-group">
+        <label for="gb-name">{{localize "GRAND-BAZAAR.Field.Name"}}</label>
+        <div class="gb-name-row">
+          <input id="gb-name" type="text" name="shopName" placeholder="{{#if isExisting}}{{actorName}}{{else}}{{localize 'GRAND-BAZAAR.Shop.Placeholder.Name'}}{{/if}}" value="{{shopName}}">
+          <button type="button" data-action="rollName" aria-label="{{localize 'GRAND-BAZAAR.Tooltip.RollName'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Tooltip.RollName'}}"><i class="fas fa-dice"></i></button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>{{localize "GRAND-BAZAAR.Art.Field"}}</label>
+        <div class="gb-picture-strip">
+          {{#each pictures}}
+            <button type="button" class="gb-picture {{#if selected}}gb-picture-on{{/if}}"
+                    data-action="pickTile" data-path="{{path}}"
+                    data-tooltip="{{#if own}}{{localize 'GRAND-BAZAAR.Art.Yours'}}{{else}}{{localize 'GRAND-BAZAAR.Art.Supplied'}}{{/if}}">
+              <img src="{{path}}" alt="{{name}}">
+            </button>
+          {{/each}}
+          <button type="button" class="gb-picture gb-picture-browse" data-action="pickImage"
+                  data-tooltip="{{localize 'GRAND-BAZAAR.Art.Browse'}}">
+            <i class="fas fa-folder-open"></i><span>{{localize "GRAND-BAZAAR.Art.Mine"}}</span>
+          </button>
+          <button type="button" class="gb-picture gb-picture-browse" data-action="rescanArt"
+                  data-tooltip="{{localize 'GRAND-BAZAAR.Art.Rescan'}}">
+            <i class="fas fa-rotate"></i><span>{{localize "GRAND-BAZAAR.Art.RescanShort"}}</span>
+          </button>
+        </div>
+        <input type="hidden" name="img" value="{{img}}">
+        <p class="hint">{{localize "GRAND-BAZAAR.Art.StripHint" folder=artFolder}}</p>
+      </div>
+
+      <div class="form-group">
+        <label for="gb-theme">{{localize "GRAND-BAZAAR.Themes.Field.Theme"}}</label>
+        <select id="gb-theme" name="theme">
+          {{#each themes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="gb-pack">{{localize "GRAND-BAZAAR.Field.Setting"}}</label>
+        <select id="gb-pack" name="settingPack">
+          {{#each packs}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <p class="hint">{{localize "GRAND-BAZAAR.Shop.Hint.Pack"}}</p>
+      </div>
+
+      {{#if filing}}
+      {{!-- Where the new one is filed in the Actors tab (0.164.0): one line, Change for the list. --}}
+      <div class="form-group gb-files">
+        <label for="gb-folder">{{localize "GRAND-BAZAAR.Files.Field"}}</label>
+        <div class="gb-files-row">
+          <strong class="gb-files-path">{{filing.shown}}</strong>
+          <button type="button" data-action="changeFolder" {{#if filing.open}}hidden{{/if}}>{{localize "GRAND-BAZAAR.Files.Change"}}</button>
+        </div>
+        <select id="gb-folder" name="folderChoice" {{#unless filing.open}}hidden{{/unless}}>
+          {{#each filing.options}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <p class="hint">{{filing.hint}}</p>
+      </div>
+      {{/if}}
+    </fieldset>
+
+    <fieldset>
+      <legend>{{#if isLoot}}{{localize "GRAND-BAZAAR.Shop.Legend.WhoFinds"}}{{else}}{{localize "GRAND-BAZAAR.Shop.Legend.WhoServes"}}{{/if}}</legend>
+
+      <div class="form-group">
+        <label for="gb-level">{{localize "GRAND-BAZAAR.Field.PartyLevel"}}</label>
+        <input id="gb-level" type="number" name="level" min="1" max="20" value="{{level}}">
+        <p class="hint">{{#if isLoot}}{{localize "GRAND-BAZAAR.Shop.Hint.LevelLoot"}}{{else}}{{localize "GRAND-BAZAAR.Shop.Hint.LevelShop"}}{{/if}}</p>
+      </div>
+
+      <div class="form-group">
+        <label for="gb-wealth">{{#if isLoot}}{{localize "GRAND-BAZAAR.Shop.Field.HowMuch"}}{{else}}{{localize "GRAND-BAZAAR.Shop.Field.Settlement"}}{{/if}}</label>
+        <select id="gb-wealth" name="wealth">
+          {{#each wealths}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}} &middot; {{hint}}</option>{{/each}}
+        </select>
+        <p class="hint">{{localize "GRAND-BAZAAR.Shop.Hint.Wealth"}}</p>
+      </div>
+
+      <div class="form-group">
+        <label for="gb-count">{{localize "GRAND-BAZAAR.Shop.Field.Count"}}</label>
+        <input id="gb-count" type="number" name="count" min="1" placeholder="{{localize 'GRAND-BAZAAR.Shop.Placeholder.Count'}}" value="{{count}}">
+        <p class="hint">{{localize "GRAND-BAZAAR.Shop.Hint.Count"}}</p>
+      </div>
+    </fieldset>
+
+    <div class="gb-advanced-toggle">
+      <button type="button" data-action="advanced">
+        <i class="fas fa-chevron-{{#if showAdvanced}}up{{else}}down{{/if}}"></i>
+        {{#if showAdvanced}}{{localize "GRAND-BAZAAR.Shop.FewerOptions"}}{{else}}{{localize "GRAND-BAZAAR.Shop.MoreOptions"}}{{/if}}
+      </button>
+    </div>
+
+    {{!-- Prices, hours and restocking as dials (0.156.0): the same partials as the Hours windows. --}}
+    <div class="gb-advanced {{#if isLoot}}gb-hidden{{/if}}" {{#unless showAdvanced}}hidden{{/unless}}>
+      {{> priceDials}}
+      {{> scheduleFields}}
+    </div>
+
+    <fieldset class="gb-advanced {{#if isLoot}}gb-hidden{{/if}}" {{#unless showAdvanced}}hidden{{/unless}}>
+      <legend>{{localize "GRAND-BAZAAR.Shop.Legend.Reputation"}}</legend>
+
+      <div class="form-group">
+        <label for="gb-launders">{{localize "GRAND-BAZAAR.Shop.Field.Launders"}}</label>
+        <input id="gb-launders" type="checkbox" name="launders" {{#if launders}}checked{{/if}}>
+        <p class="hint">{{{localize "GRAND-BAZAAR.Shop.Hint.Launders"}}}</p>
+      </div>
+    </fieldset>
+
+    <fieldset class="gb-advanced" {{#unless showAdvanced}}hidden{{/unless}}>
+      <legend>{{localize "GRAND-BAZAAR.Legend.Repeatability"}}</legend>
+
+      <div class="form-group">
+        <label for="gb-seed">{{localize "GRAND-BAZAAR.Field.Seed"}}</label>
+        <input id="gb-seed" type="text" name="seed" placeholder="{{localize 'GRAND-BAZAAR.Shop.Placeholder.Seed'}}" value="{{seed}}">
+        <p class="hint">{{#if isLoot}}{{localize "GRAND-BAZAAR.Shop.Hint.SeedLoot"}}{{else}}{{localize "GRAND-BAZAAR.Shop.Hint.SeedShop"}}{{/if}}</p>
+      </div>
+
+      {{#unless isExisting}}
+        <div class="form-group">
+          <label for="gb-place">{{localize "GRAND-BAZAAR.Shop.Field.Place"}}</label>
+          <input id="gb-place" type="checkbox" name="placeToken" {{#if placeToken}}checked{{/if}}>
+          <p class="hint">{{localize "GRAND-BAZAAR.Shop.Hint.Place"}}</p>
+        </div>
+      {{/unless}}
+    </fieldset>
+
+  </div>
+
+  <footer class="form-footer">
+    {{!-- What you will get, roughly (VI, owner's pick A): drawn on asking, then made exactly. In the footer, so it stays in view. --}}
+    <section class="gb-sample" data-gb-sample>
+      <div class="gb-sample-head">{{localize "GRAND-BAZAAR.Sample.Head"}}</div>
+      <div class="gb-sample-body"><p class="hint">{{localize "GRAND-BAZAAR.Sample.Prompt"}}</p></div>
+      <button type="button" class="gb-linkish" data-action="sample">{{localize "GRAND-BAZAAR.Sample.Show"}}</button>
+    </section>
+      {{#unless isExisting}}
+        <button type="button" class="gb-linkish" data-action="describe">
+          {{localize "GRAND-BAZAAR.Shop.Button.Describe"}}
+        </button>
+      {{/unless}}
+      <button type="submit"><i class="fas {{#if isLoot}}fa-sack-dollar{{else}}fa-store{{/if}}"></i> {{#if isRebuild}}{{localize "GRAND-BAZAAR.Shop.Button.Rebuild"}}{{else if isExisting}}{{localize "GRAND-BAZAAR.Shop.Button.Stock"}}{{else}}{{#if isLoot}}{{localize "GRAND-BAZAAR.Shop.Button.CreatePile"}}{{else}}{{localize "GRAND-BAZAAR.Shop.Button.CreateShop"}}{{/if}}{{/if}}</button>
+  </footer>
+</div>

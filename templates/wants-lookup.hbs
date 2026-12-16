@@ -1,0 +1,40 @@
+{{!-- Who wants this. Every shop's want list, asked as one question. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    <div class="form-group">
+      <label for="gb-wants-query">{{localize "GRAND-BAZAAR.Wants.Field.Query"}}</label>
+      <input id="gb-wants-query" type="text" name="query" value="{{query}}"
+             placeholder="{{localize 'GRAND-BAZAAR.Wants.Placeholder'}}">
+    </div>
+
+    {{#unless shopCount}}
+      <p class="hint gb-empty">{{#if isGM}}{{localize "GRAND-BAZAAR.Wants.None"}}{{else}}{{localize "GRAND-BAZAAR.Wants.NoneKnown"}}{{/if}}</p>
+    {{/unless}}
+
+    {{!-- Only once there is someone to ask: with no shops known, the line
+         above already said so, and "none of them names it" would say it twice. --}}
+    {{#if asked}}{{#if shopCount}}
+      {{#if rows}}
+        <ol class="gb-ledger-rows">
+          {{#each rows}}
+            <li class="gb-ledger-row" data-uuid="{{uuid}}">
+              <div class="gb-ledger-head">
+                <strong>{{shop}}</strong>
+                <span class="gb-ledger-becoming">{{localize "GRAND-BAZAAR.Wants.Terms" label=label percent=percent}}</span>
+              </div>
+              {{#if reason}}<div class="gb-report-meta">{{reason}}</div>{{/if}}
+              {{#if heldFor}}<div class="gb-report-meta gb-held-for">{{heldFor}}</div>{{/if}}
+              <div class="gb-ledger-actions">
+                <button type="button" data-action="reveal">{{#if ../isGM}}{{localize "GRAND-BAZAAR.Wants.Button.Open"}}{{else}}{{localize "GRAND-BAZAAR.Wants.Button.Where"}}{{/if}}</button>
+              </div>
+            </li>
+          {{/each}}
+        </ol>
+      {{else}}
+        <p class="hint">{{#if isGM}}{{gbCount "Wants.NoMatch" shopCount}}{{else}}{{localize "GRAND-BAZAAR.Wants.NoMatchKnown"}}{{/if}}</p>
+      {{/if}}
+    {{/if}}{{/if}}
+
+  </div>
+</div>

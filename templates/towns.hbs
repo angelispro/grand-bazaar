@@ -1,0 +1,44 @@
+{{!-- The Towns page (0.173.0, the owner's pick B): the shops in no town first, each with Put in; then every town
+     with its shops as chips (press one to move it) and Rename. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+    <p class="gb-note">{{localize "GRAND-BAZAAR.Towns.Intro"}}</p>
+    <p class="gb-note">{{localize "GRAND-BAZAAR.Towns.Foot"}}</p>
+    {{#if none}}
+      <p class="gb-note">{{localize "GRAND-BAZAAR.Towns.None"}}</p>
+    {{/if}}
+    {{#if loose.length}}
+      <div class="gb-towns-loose">
+        <h4>{{localize "GRAND-BAZAAR.Towns.Loose"}} · {{loose.length}}</h4>
+        <ul>
+          {{#each loose}}
+            <li data-shop="{{id}}">
+              <span class="gb-towns-shop">{{name}}<span class="gb-towns-was">{{where}}</span></span>
+              <select data-put="{{id}}" aria-label="{{localize "GRAND-BAZAAR.Towns.PutIn"}}: {{name}}">
+                <option value="">{{localize "GRAND-BAZAAR.Towns.PutIn"}}</option>
+                {{#each ../options}}<option value="{{this}}">{{this}}</option>{{/each}}
+                <option value="__new">{{localize "GRAND-BAZAAR.Towns.PutNew"}}</option>
+              </select>
+            </li>
+          {{/each}}
+        </ul>
+      </div>
+    {{/if}}
+    <ul class="gb-towns-list">
+      {{#each towns}}
+        <li class="gb-towns-town" data-town="{{name}}">
+          <div class="gb-towns-head">
+            <strong>{{name}}</strong><span class="gb-report-meta">{{count}}</span>
+            <button type="button" class="gb-towns-rename" data-action="rename">{{localize "GRAND-BAZAAR.Towns.Rename"}}</button>
+          </div>
+          <div class="gb-towns-chips">
+            {{#each shops}}<button type="button" class="gb-towns-chip" data-shop="{{id}}" data-action="move" data-tooltip="GRAND-BAZAAR.Towns.MoveHint">{{name}}</button>{{/each}}
+          </div>
+        </li>
+      {{/each}}
+    </ul>
+  </div>
+  <footer class="form-footer">
+    <button type="button" data-action="done"><i class="fas fa-check" inert></i> {{localize "GRAND-BAZAAR.Towns.Done"}}</button>
+  </footer>
+</div>

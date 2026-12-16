@@ -1,0 +1,77 @@
+{{!-- The workshop ledger. Every job in flight, what needs attention first, and
+      the two ways out of one: finish it now, or call it off and refund. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    {{#unless any}}
+      {{!-- What will land here, in grey (III, owner's pick A): a job as the ledger will write it. --}}
+      {{#if isGM}}<ol class="gb-ledger-rows gb-book-ghost" aria-hidden="true">
+        <li class="gb-ledger-row"><div class="gb-ledger-head"><strong>{{localize "GRAND-BAZAAR.Book.Ghost.Job"}}</strong></div>
+          <div class="gb-report-meta">{{localize "GRAND-BAZAAR.Book.Ghost.JobMeta"}}</div></li>
+      </ol>{{/if}}
+      <p class="hint gb-empty">
+        {{#if isGM}}{{localize "GRAND-BAZAAR.Ledger.Empty.GM"}}{{else}}{{localize "GRAND-BAZAAR.Ledger.Empty.Player"}}{{/if}}
+      </p>
+    {{/unless}}
+
+    {{#if any}}
+      <p class="hint">{{localize "GRAND-BAZAAR.Ledger.Summary" working=working settled=settled}}</p>
+
+      <ol class="gb-ledger-rows">
+        {{#each rows}}
+          <li class="gb-ledger-row gb-is-{{status}}" data-id="{{id}}">
+
+            {{#if trail}}<div class="gb-bounty-steps gb-job-row">{{{trail}}}</div>{{/if}}
+            <div class="gb-ledger-head">
+              <strong>{{itemName}}</strong>
+              <span class="gb-ledger-becoming">{{headNote}}</span>
+            </div>
+
+            <div class="gb-report-meta">
+              {{#if actorName}}{{actorName}}{{else}}<em>{{localize "GRAND-BAZAAR.Ledger.CharacterGone"}}</em>{{/if}}
+              {{#if where}}&middot; {{where}}{{/if}}
+              {{#if feeText}}&middot; {{gbMarks feeText}}{{/if}}
+              {{#if metaMaterials}}&middot; {{metaMaterials}}{{/if}}
+            </div>
+
+            <div class="gb-ledger-state">
+              <span class="gb-pill gb-pill-{{tone}}">{{tag}}</span>
+              {{#if (eq status "waiting")}}{{gbCount "Ledger.State.Ready" daysLeft}}{{/if}}
+              {{!-- A player has no Finish now and no clock: tell them who does (0.131.0). --}}
+              {{#if (eq status "overdue")}}{{#if @root.isGM}}{{gbCount "Ledger.State.Overdue" daysOver}}{{else}}{{gbCount "Ledger.State.OverduePlayer" daysOver}}{{/if}}{{/if}}
+              {{#if (eq status "orphaned")}}{{localize "GRAND-BAZAAR.Ledger.State.Orphaned"}}{{/if}}
+              {{#if (eq status "finished")}}{{localize "GRAND-BAZAAR.Ledger.State.Finished"}}{{/if}}
+            </div>
+
+            {{#if ../isGM}}
+            <div class="gb-ledger-actions">
+              {{#unless (eq status "finished")}}
+                {{#unless (eq status "orphaned")}}
+                  <button type="button" data-action="finish">{{localize "GRAND-BAZAAR.Ledger.Button.Finish"}}</button>
+                  <button type="button" data-action="sooner">{{localize "GRAND-BAZAAR.Ledger.Button.Sooner"}}</button>
+                  <button type="button" data-action="later">{{localize "GRAND-BAZAAR.Ledger.Button.Later"}}</button>
+                {{/unless}}
+                <button type="button" data-action="cancel">{{localize "GRAND-BAZAAR.Ledger.Button.Cancel"}}</button>
+              {{/unless}}
+              {{#if canUndo}}
+                <button type="button" data-action="undo">{{localize "GRAND-BAZAAR.Ledger.Button.Undo"}}</button>
+              {{/if}}
+              {{#if itemId}}<button type="button" data-action="reveal" data-what="item">{{localize "GRAND-BAZAAR.Ledger.Button.Item"}}</button>{{/if}}
+              <button type="button" data-action="reveal" data-what="actor">{{localize "GRAND-BAZAAR.Ledger.Button.Actor"}}</button>
+              {{#if merchantUuid}}<button type="button" data-action="reveal" data-what="shop">{{localize "GRAND-BAZAAR.Ledger.Button.Shop"}}</button>{{/if}}
+            </div>
+            {{/if}}
+
+          </li>
+        {{/each}}
+      </ol>
+
+      {{#if isGM}}{{#if settled}}
+        <p class="hint">
+          {{localize "GRAND-BAZAAR.Ledger.Settled"}} <button type="button" data-action="prune">{{localize "GRAND-BAZAAR.Ledger.Button.Clear"}}</button>
+        </p>
+      {{/if}}{{/if}}
+    {{/if}}
+
+  </div>
+</div>

@@ -1,0 +1,107 @@
+{{!-- What the party did at the markets since the ledger was last cleared.
+      Read-only except for the two buttons in the footer. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    {{#if any}}
+      {{#if grouped}}
+      <fieldset>
+        <legend>{{localize "GRAND-BAZAAR.Journal.Legend.Totals"}}</legend>
+        <div class="gb-journal-totals">
+          <div class="gb-journal-figure gb-no">
+            <strong>{{gbMoney totals.spent}}</strong>
+            <small>{{localize "GRAND-BAZAAR.Journal.Spent"}}</small>
+          </div>
+          <div class="gb-journal-figure gb-ok">
+            <strong>{{gbMoney totals.earned}}</strong>
+            <small>{{localize "GRAND-BAZAAR.Journal.Earned"}}</small>
+          </div>
+          <div class="gb-journal-figure">
+            <strong>{{gbMoney totals.net}}</strong>
+            <small>{{localize "GRAND-BAZAAR.Journal.Net"}}</small>
+          </div>
+        </div>
+        <p class="hint">
+          {{#each kinds}}{{count}} {{label}}{{#unless @last}} &middot; {{/unless}}{{/each}}
+        </p>
+      </fieldset>
+      {{/if}}
+
+      {{#if grouped}}
+        {{#each shops}}
+          <fieldset>
+            <legend>{{#if shopName}}{{shopName}}{{else}}{{localize "GRAND-BAZAAR.Journal.NoShop"}}{{/if}}</legend>
+            <p class="hint">{{gbSay "GRAND-BAZAAR.Journal.ShopTotals" spent=spent earned=earned}}</p>
+            <div class="gb-art-rows">
+              {{#each entries}}
+                <div class="gb-art-row{{#if undone}} gb-book-undone{{/if}}">
+                  <div class="gb-art-names">
+                    <strong>{{{line}}}</strong>
+                    {{#if detail}}<small>{{detail}}</small>{{/if}}
+                  </div>
+                </div>
+              {{/each}}
+            </div>
+          </fieldset>
+        {{/each}}
+      {{else}}
+        {{!-- The account book (III, owner's pick A, 2026-11-26): ruled columns, money in and out, newest first. --}}
+        <table class="gb-book-table">
+          <thead><tr>
+            <th scope="col">{{localize "GRAND-BAZAAR.Book.Col.Day"}}</th>
+            <th scope="col">{{localize "GRAND-BAZAAR.Book.Col.Entry"}}</th>
+            <th scope="col" class="gb-book-num">{{localize "GRAND-BAZAAR.Book.Col.In"}}</th>
+            <th scope="col" class="gb-book-num">{{localize "GRAND-BAZAAR.Book.Col.Out"}}</th>
+            <th scope="col" aria-label="{{localize 'GRAND-BAZAAR.Book.Col.Open'}}"></th>
+          </tr></thead>
+          <tbody>
+            {{#each rows}}
+              <tr{{#if undone}} class="gb-book-undone"{{/if}}>
+                <td class="gb-book-day">{{day}}</td>
+                <td><span class="gb-book-line">{{{line}}}</span>{{#if detail}}<small>{{detail}}</small>{{/if}}{{#if undone}}<small class="gb-book-undone-tag">{{localize "GRAND-BAZAAR.Journal.Undo.Undone"}}</small>{{/if}}</td>
+                <td class="gb-book-num">{{#if earned}}{{gbMoney money}}{{/if}}</td>
+                <td class="gb-book-num">{{#if paid}}{{gbMoney money}}{{/if}}</td>
+                <td class="gb-book-open"><span class="gb-book-open-row">
+                  {{#if canUndo}}<button type="button" data-action="undo" data-trade="{{trade}}"
+                          aria-label="{{localize 'GRAND-BAZAAR.Journal.Undo.Button'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Journal.Undo.Button'}}"><i class="fas fa-rotate-left"></i></button>{{/if}}
+                  {{#if shopUuid}}<button type="button" data-action="reveal" data-uuid="{{shopUuid}}"
+                          aria-label="{{localize 'GRAND-BAZAAR.Journal.OpenShop'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Journal.OpenShop'}}"><i class="fas fa-store"></i></button>{{/if}}
+                  {{#if actorUuid}}<button type="button" data-action="reveal" data-uuid="{{actorUuid}}"
+                          aria-label="{{localize 'GRAND-BAZAAR.Journal.OpenActor'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Journal.OpenActor'}}"><i class="fas fa-user"></i></button>{{/if}}
+                </span></td>
+              </tr>
+            {{/each}}
+          </tbody>
+          <tfoot><tr>
+            <td colspan="2">{{localize "GRAND-BAZAAR.Book.Totals"}}</td>
+            <td class="gb-book-num">{{gbMoney totals.earned}}</td>
+            <td class="gb-book-num">{{gbMoney totals.spent}}</td>
+            <td></td>
+          </tr></tfoot>
+        </table>
+        <p class="hint">{{#each kinds}}{{count}} {{label}}{{#unless @last}} &middot; {{/unless}}{{/each}}</p>
+      {{/if}}
+    {{else}}
+      <table class="gb-book-table gb-book-ghost" aria-hidden="true">
+        <thead><tr><th>{{localize "GRAND-BAZAAR.Book.Col.Day"}}</th><th>{{localize "GRAND-BAZAAR.Book.Col.Entry"}}</th><th class="gb-book-num">{{localize "GRAND-BAZAAR.Book.Col.In"}}</th><th class="gb-book-num">{{localize "GRAND-BAZAAR.Book.Col.Out"}}</th></tr></thead>
+        <tbody><tr><td>{{localize "GRAND-BAZAAR.Book.Ghost.Day"}}</td><td>{{localize "GRAND-BAZAAR.Book.Ghost.Buy"}}</td><td></td><td class="gb-book-num">{{gbMoney 12}}</td></tr>
+        <tr><td>{{localize "GRAND-BAZAAR.Book.Ghost.Day"}}</td><td>{{localize "GRAND-BAZAAR.Book.Ghost.Sell"}}</td><td class="gb-book-num">{{gbMoney 5}}</td><td></td></tr></tbody>
+      </table>
+      <p class="gb-note gb-empty">{{localize "GRAND-BAZAAR.Journal.Empty"}}</p>
+    {{/if}}
+
+  </div>
+
+  {{!-- Nothing to gather or clear in an empty ledger (0.150.0). --}}
+  {{#if any}}
+  <footer class="form-footer">
+    <button type="button" data-action="group">
+      <i class="fas fa-layer-group"></i>
+      {{#if grouped}}{{localize "GRAND-BAZAAR.Journal.ByTime"}}{{else}}{{localize "GRAND-BAZAAR.Journal.ByShop"}}{{/if}}
+    </button>
+    <button type="button" data-action="clear">
+      <i class="fas fa-broom"></i> {{localize "GRAND-BAZAAR.Journal.Clear"}}
+    </button>
+  </footer>
+  {{/if}}
+</div>

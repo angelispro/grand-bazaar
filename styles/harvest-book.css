@@ -1,0 +1,212 @@
+/*
+ * A harvest book: every page of a journal flagged as a harvest book
+ * reads as a saga page (the sheet carries .gb-saga-book, harvest-book-ui.js).
+ * A knotwork band, parchment, green small-caps headings and each table in a
+ * scroll panel between two rods, all drawn here: no image from any book.
+ */
+.gb-saga-book .journal-entry-page {
+  color: #3b2a17;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='22'%3E%3Crect width='28' height='22' fill='%235d564b'/%3E%3Cpath d='M0 11 C7 0,21 22,28 11 M0 11 C7 22,21 0,28 11' stroke='%23c9c2b4' stroke-width='2.5' fill='none'/%3E%3C/svg%3E") top left / 28px 22px repeat-x,
+    #efe2c4;
+  padding: 36px 24px 20px;
+  border-radius: 4px;
+}
+
+.gb-saga-book .journal-entry-page h1,
+.gb-saga-book .journal-entry-page h3 {
+  color: #2f5a2a;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+  border-bottom: none;
+}
+
+/* The saga's verse for each hero (0.134.0): the hero's numbers in a quiet
+   line under their name, before the skald tells their night. */
+.gb-saga-book .journal-entry-page .gb-saga-strip {
+  margin-top: -0.35em;
+  font-size: 0.85em;
+  color: #6b5236;
+  font-variant-numeric: tabular-nums;
+}
+
+.gb-saga-book .journal-entry-page table {
+  /* Foundry colours every table from these; a dark theme sets them near black
+     behind the page's dark ink. */
+  --table-background-color: #f8f0dc;
+  --table-row-color-odd: rgba(122, 85, 48, 0.09);
+  --table-row-color-even: transparent;
+  --table-header-bg-color: transparent;
+  --table-header-border-color: transparent;
+  --table-header-text-color: #2f5a2a;
+  background: #f8f0dc;
+  border: none;
+  border-top: 5px solid #7a5530;
+  border-bottom: 5px solid #7a5530;
+  border-collapse: collapse;
+  margin: 6px 0 14px;
+}
+
+.gb-saga-book .journal-entry-page th,
+.gb-saga-book .journal-entry-page td {
+  color: #3b2a17;
+  background: transparent;
+  border: none;
+  padding: 4px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* The rows and header too: a theme can colour them by other means than
+   Foundry's table variables (a dark theme did). */
+.gb-saga-book .journal-entry-page table thead,
+.gb-saga-book .journal-entry-page table thead tr,
+.gb-saga-book .journal-entry-page table tbody tr:nth-child(even) { background: transparent; }
+.gb-saga-book .journal-entry-page table tbody tr:nth-child(odd) { background: rgba(122, 85, 48, 0.09); }
+
+.gb-saga-book .journal-entry-page th { color: #2f5a2a; }
+.gb-saga-book .journal-entry-page td p { margin: 0; }
+
+.gb-saga-book .journal-entry-page em {
+  color: #6b4f2c;
+  font-size: 0.92em;
+}
+
+.gb-saga-book .journal-entry-page .gb-saga-what,
+.gb-saga-book .journal-entry-page .gb-saga-cause {
+  color: #6b4f2c;
+  font-style: italic;
+}
+
+.gb-saga-book .journal-entry-page a.content-link {
+  color: #2f5a2a;
+  background: #f8f0dc;
+  border-color: #7a5530;
+}
+
+/* In the dark theme the frame darkens; the page stays a page of parchment. */
+.theme-dark .gb-saga-book .journal-entry-pages,
+body.theme-dark .gb-saga-book .journal-entry-pages {
+  background: #2b2620;
+}
+
+/* The page as a player reads it (harvest-book-ui.js gbShowPlayerPage): each
+   list a scroll panel between two rods, as the tables are, its entries
+   parted by a fine rule. */
+.gb-saga-book .journal-entry-page ul.gb-saga-list {
+  list-style: none;
+  margin: 6px 0 14px;
+  padding: 0;
+  background: #f8f0dc;
+  border-top: 5px solid #7a5530;
+  border-bottom: 5px solid #7a5530;
+}
+.gb-saga-book .journal-entry-page ul.gb-saga-list li {
+  padding: 7px 10px;
+  margin: 0;
+  line-height: 1.45;
+}
+.gb-saga-book .journal-entry-page ul.gb-saga-list li + li { border-top: 1px solid rgba(122, 85, 48, 0.28); }
+.gb-saga-book .journal-entry-page ul.gb-saga-list b { color: #2f5a2a; font-weight: 700; }
+.gb-saga-book .journal-entry-page .gb-saga-facts { color: #6b4f2c; font-size: 0.92em; }
+.gb-saga-book .journal-entry-page .gb-saga-tag,
+.gb-saga-book .journal-entry-page .gb-saga-own {
+  color: #2f5a2a;
+  border: 1px solid #2f5a2a;
+  border-radius: 3px;
+  font-size: 0.72em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0 4px;
+  margin-left: 6px;
+  vertical-align: 1px;
+  /* Whole on one line, moved under the name if the column is narrow. */
+  white-space: nowrap;
+  display: inline-block;
+}
+.gb-saga-book .journal-entry-page .gb-saga-note { color: #6b4f2c; font-style: italic; }
+/* What the reader's character has still to learn, said once under the list:
+   set off as a skald's aside, a rule above it rather than a box. */
+.gb-saga-book .journal-entry-page .gb-saga-unlearned { border-top: 1px solid rgba(107, 79, 44, 0.35); padding-top: 0.35em; margin-top: 0.6em; }
+
+/* The GM's button between the tables and the player's page. */
+.gb-saga-book .journal-entry-page button.gb-book-view {
+  float: right;
+  width: auto;
+  margin: 0 0 6px 10px;
+  padding: 2px 10px;
+  font-size: 0.85em;
+  color: #2f5a2a;
+  background: #f8f0dc;
+  border: 1px solid #7a5530;
+  border-radius: 4px;
+}
+
+/* What a GM wrote around the tables, below the written-out page. */
+.gb-saga-book .journal-entry-page .gb-saga-extra { margin-top: 14px; }
+
+/* Under a GM's tables: what the parts make, worked out from them. */
+.gb-saga-book .journal-entry-page .gb-saga-worked { margin-top: 14px; }
+
+/* Bazaar Recipes and Bazaar Harvest, read out (harvest-book-ui.js gbShowLinesPage):
+   the line a GM typed, small under its entry, and a line the module cannot read. */
+.gb-saga-book .journal-entry-page code.gb-saga-line {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 5px;
+  font-size: 0.8em;
+  color: #6b4f2c;
+  background: rgba(122, 85, 48, 0.08);
+  border: none;
+  border-radius: 3px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.gb-saga-book .journal-entry-page li.gb-saga-problem b,
+.gb-saga-book .journal-entry-page li.gb-saga-problem .gb-saga-facts,
+.gb-saga-book .journal-entry-page tr.gb-saga-problem td:first-child > p:first-child,
+.gb-saga-book .journal-entry-page tr.gb-saga-problem td:first-child em { color: #8a2a1a; }
+.gb-saga-book .journal-entry-page h4 {
+  color: #2f5a2a;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+  margin: 10px 0 2px;
+}
+.gb-saga-book .journal-entry-page pre {
+  color: #3b2a17;
+  background: #f8f0dc;
+  border-top: 3px solid #7a5530;
+  border-bottom: 3px solid #7a5530;
+  padding: 6px 10px;
+  white-space: pre-wrap;
+}
+/* Tables drawn one under another (a GM's recipes, each kind of creature's
+   parts) keep their columns in line, as one ledger. */
+.gb-saga-book .journal-entry-page table.gb-saga-recipes,
+.gb-saga-book .journal-entry-page table.gb-saga-yields,
+.gb-saga-book .journal-entry-page table.gb-saga-parts { table-layout: fixed; width: 100%; }
+/* A word too long for its column, in a narrow window, wraps in its own cell. */
+.gb-saga-book .journal-entry-page table.gb-saga-recipes td,
+.gb-saga-book .journal-entry-page table.gb-saga-yields td,
+.gb-saga-book .journal-entry-page table.gb-saga-parts td { overflow-wrap: break-word; }
+.gb-saga-book .journal-entry-page table.gb-saga-recipes th:nth-child(1) { width: 26%; }
+.gb-saga-book .journal-entry-page table.gb-saga-recipes th:nth-child(2) { width: 23%; }
+.gb-saga-book .journal-entry-page table.gb-saga-recipes th:nth-child(3) { width: 20%; }
+.gb-saga-book .journal-entry-page table.gb-saga-recipes th:nth-child(4) { width: 17%; }
+.gb-saga-book .journal-entry-page table.gb-saga-recipes th:nth-child(5) { width: 14%; }
+.gb-saga-book .journal-entry-page table.gb-saga-yields th:nth-child(1) { width: 60%; }
+.gb-saga-book .journal-entry-page table.gb-saga-yields th:nth-child(2) { width: 20%; }
+.gb-saga-book .journal-entry-page table.gb-saga-yields th:nth-child(3) { width: 20%; }
+/* Bazaar Harvest's tables, a creature page's own parts columns (Part, Counts as, Qty, DC, Price). */
+.gb-saga-book .journal-entry-page table.gb-saga-parts th:nth-child(1) { width: 40%; }
+.gb-saga-book .journal-entry-page table.gb-saga-parts th:nth-child(2) { width: 20%; }
+.gb-saga-book .journal-entry-page table.gb-saga-parts th:nth-child(3) { width: 10%; }
+.gb-saga-book .journal-entry-page table.gb-saga-parts th:nth-child(4) { width: 12%; }
+.gb-saga-book .journal-entry-page table.gb-saga-parts th:nth-child(5) { width: 18%; }
+.gb-saga-book .journal-entry-page code.gb-saga-line { overflow-wrap: anywhere; }
+.gb-saga-book .journal-entry-page p.gb-saga-comment {
+  margin: 8px 0 2px;
+  color: #6b4f2c;
+  font-style: italic;
+  font-size: 0.9em;
+}

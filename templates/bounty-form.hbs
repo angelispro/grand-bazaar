@@ -1,0 +1,58 @@
+{{!-- Post a bounty at a shop, or change one: the WANTED poster itself (IV, owner's pick A, 2026-11-26). The blanks are
+     the fields; nothing is written until the last button. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+    <div class="gb-poster">
+      <div class="gb-poster-w">{{localize "GRAND-BAZAAR.Poster.Wanted"}}</div>
+      <div class="gb-poster-which" role="radiogroup" aria-label="{{localize 'GRAND-BAZAAR.Bounty.Form.Legend.Which'}}">
+        <label class="gb-poster-chip" data-tooltip="{{localize 'GRAND-BAZAAR.Bounty.Form.OneCreatureHint'}}"><input type="radio" name="kind" value="creature" {{#if isCreature}}checked{{/if}}><span>{{localize "GRAND-BAZAAR.Bounty.Form.OneCreature"}}</span></label>
+        <label class="gb-poster-chip" data-tooltip="{{localize 'GRAND-BAZAAR.Bounty.Form.WholeKindHint'}}"><input type="radio" name="kind" value="type" {{#if isType}}checked{{/if}}><span>{{localize "GRAND-BAZAAR.Bounty.Form.WholeKind"}}</span></label>
+      </div>
+      <div class="gb-poster-line" data-gb-for="creature">
+        <span>{{localize "GRAND-BAZAAR.Poster.The"}}</span>
+        <label class="gb-poster-blank gb-poster-wide"><span class="gb-poster-label">{{localize "GRAND-BAZAAR.Bounty.Form.Creature"}}</span>
+          <input id="gb-bounty-creature-{{uid}}" type="text" name="creature" value="{{creature}}" list="gb-bounty-names-{{uid}}" autocomplete="off" placeholder="{{localize 'GRAND-BAZAAR.Bounty.Form.CreaturePlaceholder'}}"></label>
+        <input type="hidden" name="creatureUuid" value="{{creatureUuid}}">
+        <datalist id="gb-bounty-names-{{uid}}">{{#each names}}<option value="{{this}}"></option>{{/each}}</datalist>
+      </div>
+      <div class="gb-poster-line" data-gb-for="type">
+        <span>{{localize "GRAND-BAZAAR.Poster.Every"}}</span>
+        <label class="gb-poster-blank gb-poster-wide"><span class="gb-poster-label">{{localize "GRAND-BAZAAR.Bounty.Form.Kind"}}</span>
+          <select id="gb-bounty-type-{{uid}}" name="type">{{#each kinds}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      </div>
+      <div class="gb-poster-line">
+        <label class="gb-poster-blank"><span class="gb-poster-label">{{localize "GRAND-BAZAAR.Bounty.Form.PerGp"}}</span>
+          <input id="gb-bounty-gp-{{uid}}" type="number" name="perGp" min="0" step="0.01" value="{{perGp}}"></label>
+        <span>{{localize "GRAND-BAZAAR.Poster.AHead"}}</span>
+        <label class="gb-poster-blank"><span class="gb-poster-label">{{localize "GRAND-BAZAAR.Bounty.Form.Limit"}}</span>
+          <input id="gb-bounty-limit-{{uid}}" type="number" name="limit" min="0" step="1" value="{{limit}}" placeholder="{{localize 'GRAND-BAZAAR.Poster.Any'}}"></label>
+      </div>
+      <div class="gb-poster-line">
+        <label class="gb-poster-blank"><span class="gb-poster-label">{{localize "GRAND-BAZAAR.Bounty.Form.Proof"}}</span>
+          <select id="gb-bounty-proof-{{uid}}" name="proof">
+            <option value="kill" {{#if proofKill}}selected{{/if}}>{{localize "GRAND-BAZAAR.Bounty.Form.ProofKill"}}</option>
+            <option value="part" {{#if proofPart}}selected{{/if}}>{{localize "GRAND-BAZAAR.Bounty.Form.ProofPart"}}</option>
+          </select></label>
+        <label class="gb-poster-blank" data-gb-proof="part"><span class="gb-poster-label">{{localize "GRAND-BAZAAR.Bounty.Form.Part"}}</span>
+          <select id="gb-bounty-part-{{uid}}" name="part">{{#each parts}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}</select></label>
+      </div>
+      <label class="gb-poster-blank gb-poster-note"><span class="gb-poster-label">{{localize "GRAND-BAZAAR.Bounty.Form.Note"}}</span>
+        <input id="gb-bounty-note-{{uid}}" type="text" name="note" maxlength="160" value="{{note}}" placeholder="{{localize 'GRAND-BAZAAR.Bounty.Form.NotePlaceholder'}}"></label>
+      <div class="gb-poster-by">{{localize "GRAND-BAZAAR.Poster.ByOrder" shop=shop}}</div>
+    </div>
+    <p class="hint">{{localize "GRAND-BAZAAR.Bounty.Form.ProofHint"}}</p>
+    <div class="form-group">
+      <label for="gb-bounty-board-{{uid}}">{{localize "GRAND-BAZAAR.Bounty.Form.Board"}}</label>
+      <select id="gb-bounty-board-{{uid}}" name="board">
+        <option value="">{{localize "GRAND-BAZAAR.Bounty.Form.NoBoard"}}</option>
+        {{#each boards}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+      </select>
+      <p class="hint">{{localize "GRAND-BAZAAR.Bounty.Form.BoardHint"}}</p>
+    </div>
+    {{#if editing}}<p class="hint">{{counted}}</p>{{/if}}
+  </div>
+  <footer class="form-footer">
+    {{#if editing}}<button type="button" data-action="down">{{localize "GRAND-BAZAAR.Bounty.Form.TakeDown"}}</button>{{/if}}
+    <button type="submit"><i class="fas fa-hammer"></i> {{#if editing}}{{localize "GRAND-BAZAAR.Bounty.Form.Save"}}{{else}}{{localize "GRAND-BAZAAR.Bounty.Form.Post"}}{{/if}}</button>
+  </footer>
+</div>

@@ -1,0 +1,38 @@
+{{!-- A bounty opened: from a token, the bounties on that creature; from a shop, every bounty it pays. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+    {{#if lead}}<p class="gb-note">{{lead}}</p>{{/if}}
+    {{#if none}}
+      <p class="hint gb-empty">{{noneText}}</p>
+    {{else}}
+      <div class="gb-bounty-list">
+        {{#each rows}}
+          <div class="gb-bounty-row" data-shop="{{shopUuid}}" data-id="{{id}}">
+            <span class="gb-bounty-words">
+              <strong>{{label}}</strong>
+              {{#if showShop}}<span class="gb-bounty-who">{{localize "GRAND-BAZAAR.Bounty.Window.PaidBy" shop=shop}}</span>{{/if}}
+              <span class="gb-bounty-line">{{gbMarks line}}</span>
+              {{#if note}}<span class="gb-bounty-note">{{note}}</span>{{/if}}
+              <span class="gb-bounty-steps">{{#each steps}}<span class="gb-bounty-step-{{state}}">{{label}}</span>{{/each}}</span>
+              {{#if @root.isGM}}
+                <span class="gb-bounty-gm">
+                  <button type="button" class="gb-bounty-step" data-action="less" {{#unless canLess}}disabled{{/unless}} aria-label="{{localize 'GRAND-BAZAAR.Bounty.Window.Less'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Bounty.Window.Less'}}">&minus;</button>
+                  <span class="gb-bounty-count">{{gbCount "Bounty.Window.Slain" slain}}</span>
+                  <button type="button" class="gb-bounty-step" data-action="more" {{#unless canMore}}disabled{{/unless}} aria-label="{{localize 'GRAND-BAZAAR.Bounty.Window.More'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Bounty.Window.More'}}">+</button>
+                  <button type="button" class="gb-linkish" data-action="change">{{localize "GRAND-BAZAAR.Bounty.Window.Change"}}</button>
+                </span>
+              {{/if}}
+            </span>
+            {{#if canTurnIn}}<button type="button" class="gb-bounty-turnin" data-action="turnIn">{{localize "GRAND-BAZAAR.Bounty.TurnIn"}}</button>{{/if}}
+          </div>
+        {{/each}}
+      </div>
+    {{/if}}
+  </div>
+  {{#if isGM}}
+  <footer class="form-footer gb-run-buttons">
+    {{#if token}}<button type="button" data-action="not">{{token.label}}</button>{{/if}}
+    {{#if canPost}}<button type="button" data-action="post"><i class="fas fa-scroll"></i> {{localize "GRAND-BAZAAR.Bounty.Action.Post"}}</button>{{/if}}
+  </footer>
+  {{/if}}
+</div>

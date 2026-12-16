@@ -1,0 +1,33 @@
+{{!-- The Bodies window (0.147.0, look C of three): one compact row each,
+      names only when asked for. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-bodies-lines">
+    {{#if noScene}}
+      <p class="gb-bodies-none gb-empty">{{noScene}}</p>
+    {{else if empty}}
+      <p class="gb-bodies-none gb-empty">{{empty}}</p>
+    {{else}}
+      <div class="gb-bodies-line">
+        <span>{{waiting.line}}</span>
+        {{#if waiting.can}}<button type="button" data-action="decide"><i class="fas fa-box-open"></i> {{waiting.label}}</button>{{/if}}
+      </div>
+      <div class="gb-bodies-line">
+        <span>{{done.line}}</span>
+        {{#if done.can}}<button type="button" data-action="clear"><i class="fas fa-broom"></i> {{done.label}}</button>{{/if}}
+      </div>
+    {{/if}}
+    {{#unless empty}}
+    <div class="gb-bodies-line">
+      <span>{{kinds.line}}</span>
+      {{#if kinds.can}}<button type="button" data-action="kinds">{{kinds.label}}</button>{{/if}}
+    </div>
+    {{/unless}}
+    {{#if kinds.list.length}}
+      <ul class="gb-bodies-kinds">
+        {{#each kinds.list}}
+          <li><span>{{name}}</span><button type="button" data-action="openKind" data-id="{{id}}">{{../kinds.open}}</button></li>
+        {{/each}}
+      </ul>
+    {{/if}}
+  </div>
+</div>

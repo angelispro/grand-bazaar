@@ -1,0 +1,61 @@
+{{!-- The party is back, and further along. Nothing is written until Top up. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    {{#if impossible}}
+      <p class="gb-note">{{localize "GRAND-BAZAAR.Revisit.NotOurs"}}</p>
+    {{else}}
+
+      <p class="gb-note">
+        {{localize "GRAND-BAZAAR.Revisit.Intro" shop=actorName was=was}}
+        {{#if keeperName}} {{localize "GRAND-BAZAAR.Revisit.KeeperStays" keeper=keeperName}}{{/if}}
+      </p>
+
+      <fieldset>
+        <legend>{{localize "GRAND-BAZAAR.Revisit.Legend.Level"}}</legend>
+        <div class="form-group gb-revisit-slider">
+          <label for="gb-revisit-level">{{localize "GRAND-BAZAAR.Field.PartyLevel"}}</label>
+          <input id="gb-revisit-level" type="range" name="level"
+                 min="{{min}}" max="{{max}}" step="1" value="{{level}}">
+          <output data-level-out>{{level}}</output>
+        </div>
+        <p class="hint">{{localize "GRAND-BAZAAR.Revisit.Hint.Level" was=was}}</p>
+      </fieldset>
+
+      {{#if preview}}
+        <fieldset>
+          <legend>{{localize "GRAND-BAZAAR.Revisit.Legend.Arriving"}}</legend>
+          {{#if summary.count}}
+            <p class="hint">{{gbCount "Revisit.Summary" summary.count gp=summary.gp}}</p>
+            <div class="gb-art-rows gb-scroll-list">
+              {{#each preview.arrivals}}
+                <div class="gb-art-row">
+                  <div class="gb-art-names">
+                    <strong>{{name}}</strong>
+                    <small>{{qty}} &times; {{gbMoney priceGp}}</small>
+                  </div>
+                </div>
+              {{/each}}
+            </div>
+          {{else}}
+            <p class="gb-note">{{localize "GRAND-BAZAAR.Revisit.NothingNew"}}</p>
+          {{/if}}
+        </fieldset>
+      {{/if}}
+
+      <p class="hint">{{localize "GRAND-BAZAAR.Revisit.Nothing"}}</p>
+    {{/if}}
+
+  </div>
+
+  {{#unless impossible}}
+    <footer class="form-footer">
+      <button type="button" data-action="preview">
+        <i class="fas fa-eye"></i> {{localize "GRAND-BAZAAR.Revisit.Preview"}}
+      </button>
+      <button type="button" data-action="commit" {{#unless summary.count}}disabled{{/unless}}>
+        <i class="fas fa-box-open"></i> {{localize "GRAND-BAZAAR.Revisit.Commit"}}
+      </button>
+    </footer>
+  {{/unless}}
+</div>

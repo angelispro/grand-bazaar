@@ -1,0 +1,45 @@
+{{!-- A hand-written poster's fields, shared by the Notice boards window and the
+     New board dialog. The fieldset around them carries data-kind, which shows
+     either the notice fields or the bounty fields. --}}
+<div class="form-group">
+  <label>{{localize "GRAND-BAZAAR.Board.Hand.Kind"}}</label>
+  <select name="kind">
+    <option value="notice">{{localize "GRAND-BAZAAR.Board.Hand.KindNotice"}}</option>
+    <option value="bounty">{{localize "GRAND-BAZAAR.Board.Hand.KindBounty"}}</option>
+  </select>
+</div>
+<div class="form-group">
+  <label>{{localize "GRAND-BAZAAR.Board.Hand.What"}}</label>
+  <input type="text" name="what" placeholder="{{localize 'GRAND-BAZAAR.Board.Hand.WhatPlaceholder'}}">
+</div>
+<div class="form-group gb-notice-only">
+  <label>{{localize "GRAND-BAZAAR.Board.Hand.Reward"}}</label>
+  <input type="text" name="reward" placeholder="{{localize 'GRAND-BAZAAR.Board.Hand.RewardPlaceholder'}}">
+</div>
+<div class="form-group gb-bounty-only">
+  <label>{{localize "GRAND-BAZAAR.Board.Hand.Creature"}}</label>
+  <input type="text" name="creature" placeholder="{{localize 'GRAND-BAZAAR.Board.Hand.CreaturePlaceholder'}}">
+</div>
+<div class="form-group gb-bounty-only">
+  <label>{{localize "GRAND-BAZAAR.Board.Hand.Part"}}</label>
+  <select name="part">{{#each parts}}<option value="{{this}}">{{this}}</option>{{/each}}</select>
+</div>
+<div class="form-group gb-bounty-only">
+  <label>{{localize "GRAND-BAZAAR.Board.Hand.PerGp"}}</label>
+  <input type="number" name="perGp" min="0" step="0.01" value="5">
+</div>
+<div class="form-group gb-bounty-only">
+  <label>{{localize "GRAND-BAZAAR.Board.Hand.Payer"}}</label>
+  <select name="payer">
+    <option value="">{{localize "GRAND-BAZAAR.Board.Hand.PayerTown"}}</option>
+    {{#each payers}}<option value="{{uuid}}">{{name}}</option>{{/each}}
+  </select>
+</div>
+<div class="form-group">
+  <label>{{localize "GRAND-BAZAAR.Board.Hand.By"}}</label>
+  <input type="text" name="by" placeholder="{{localize 'GRAND-BAZAAR.Board.Hand.ByPlaceholder'}}">
+</div>
+<div class="form-group">
+  <label>{{localize "GRAND-BAZAAR.Board.Hand.Why"}}</label>
+  <input type="text" name="why" placeholder="{{localize 'GRAND-BAZAAR.Board.Hand.WhyPlaceholder'}}">
+</div>

@@ -1,0 +1,77 @@
+{{!-- What this world plays (0.140.0, the owner's look C): six parts, four with a switch, each part's finer rules under it. --}}
+<div class="gb-shell">
+  {{#*inline "gbPlaysRule"}}
+          <div class="gb-plays-rule">
+            <div class="gb-plays-rule-words">
+              <label for="gb-plays-{{key}}">{{name}}</label>
+              {{#if full}}<button type="button" class="gb-plays-q" data-action="ruleHelp" aria-expanded="false" aria-label="{{helpLabel}}" data-tooltip="{{full}}">?</button>{{/if}}
+              {{#if hint}}<p class="hint">{{hint}}</p>{{/if}}
+              {{#if full}}<p class="hint gb-plays-full" hidden>{{full}}</p>{{/if}}
+            </div>
+            <div class="gb-plays-rule-control">
+              {{#if (eq kind "check")}}
+                <input type="checkbox" id="gb-plays-{{key}}" data-rule="{{key}}" data-kind="check" {{#if checked}}checked{{/if}}>
+              {{else if (eq kind "select")}}
+                <select id="gb-plays-{{key}}" data-rule="{{key}}" data-kind="select">
+                  {{#each choices}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+                </select>
+              {{else if (eq kind "range")}}
+                <input type="range" id="gb-plays-{{key}}" data-rule="{{key}}" data-kind="range" min="{{min}}" max="{{max}}" step="{{step}}" value="{{value}}">
+                <span class="gb-plays-range-value">{{value}}</span>
+              {{else if (eq kind "number")}}
+                <input type="number" id="gb-plays-{{key}}" data-rule="{{key}}" data-kind="number" step="any" value="{{value}}">
+              {{else}}
+                <input type="text" id="gb-plays-{{key}}" data-rule="{{key}}" data-kind="text" value="{{value}}">
+              {{/if}}
+            </div>
+          </div>
+  {{/inline}}
+  <div class="gb-body">
+    <div class="gb-plays-top">
+      <span class="gb-plays-quick-label">{{localize "GRAND-BAZAAR.Plays.Quick"}}</span>
+      {{#each quick}}
+        <button type="button" class="gb-plays-quick" data-action="quick" data-choice="{{id}}">{{label}}</button>
+      {{/each}}
+    </div>
+    <div class="gb-plays-grid">
+      {{#each parts}}
+        <div class="gb-plays-card {{#if on}}gb-on{{/if}} {{#if open}}gb-open{{/if}}">
+          <div class="gb-plays-head">
+            <h4>{{name}}</h4>
+            {{#if switchable}}
+              <button type="button" class="gb-plays-switch {{#if on}}gb-on{{/if}}" role="switch"
+                aria-checked="{{#if on}}true{{else}}false{{/if}}" aria-label="{{name}}"
+                data-action="toggle" data-part="{{id}}"><span></span></button>
+            {{else if locked}}
+              <span class="gb-plays-tag">{{localize "GRAND-BAZAAR.Plays.OffSw5e"}}</span>
+            {{else}}
+              <span class="gb-plays-tag">{{localize "GRAND-BAZAAR.Plays.Always"}}</span>
+            {{/if}}
+          </div>
+          <p class="gb-plays-line">{{line}}</p>
+          <button type="button" class="gb-plays-rules" data-action="rules" data-part="{{id}}" aria-expanded="{{#if open}}true{{else}}false{{/if}}">{{rulesLabel}}</button>
+        </div>
+      {{/each}}
+    </div>
+    {{#if open}}
+      <section class="gb-plays-panel">
+        <h3>{{localize "GRAND-BAZAAR.Plays.FinerRules" part=open.name}}</h3>
+        {{#each open.rules}}{{> gbPlaysRule}}{{/each}}
+        {{#if open.finer.length}}
+          <details class="gb-plays-finer">
+            <summary>{{localize "GRAND-BAZAAR.Plays.More"}}</summary>
+            {{#each open.finer}}{{> gbPlaysRule}}{{/each}}
+          </details>
+        {{/if}}
+        {{#if open.menus.length}}
+          <div class="gb-plays-menus">
+            {{#each open.menus}}
+              <button type="button" data-action="menu" data-menu="{{key}}" data-tooltip="{{hint}}"><i class="{{icon}}"></i> {{name}}</button>
+            {{/each}}
+          </div>
+        {{/if}}
+      </section>
+    {{/if}}
+    <p class="hint">{{localize "GRAND-BAZAAR.Plays.Footer"}}</p>
+  </div>
+</div>

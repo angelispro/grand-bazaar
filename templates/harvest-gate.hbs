@@ -1,0 +1,26 @@
+{{!-- The GM's say on which bodies the party may harvest (0.145.0, look B of
+      three): a tick per body, Never this kind, then call the party. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-gate">
+    <p class="gb-gate-question{{#if empty}} gb-empty{{/if}}">{{question}}</p>
+    <ul class="gb-gate-bodies">
+      {{#each rows}}
+        <li class="gb-gate-row{{#if never}} gb-gate-closed{{/if}}">
+          <label class="gb-gate-take">
+            <input type="checkbox" data-action="take" data-uuid="{{uuid}}" {{#if take}}checked{{/if}}>
+            <span class="gb-gate-name">{{name}}</span>
+            {{#if felled}}<span class="gb-gate-felled">{{felled}}</span>{{/if}}
+          </label>
+          <label class="gb-gate-never">
+            <input type="checkbox" data-action="never" data-uuid="{{uuid}}" {{#if never}}checked{{/if}}>
+            {{../neverLabel}}
+          </label>
+        </li>
+      {{/each}}
+    </ul>
+  </div>
+  <footer class="form-footer">
+    <button type="button" data-action="later">{{later}}</button>
+    {{#unless empty}}<button type="button" data-action="decide"><i class="fas fa-box-open"></i> {{confirm}}</button>{{/unless}}
+  </footer>
+</div>

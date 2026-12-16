@@ -1,0 +1,51 @@
+{{!-- The party is back in town (E10, the owner's pick B): two steps, nothing written until the last button. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+    {{#if none}}
+      <p class="hint gb-empty">{{localize "GRAND-BAZAAR.Town.None"}}</p>
+    {{else}}
+    {{#if step1}}
+      <p class="gb-note">{{localize "GRAND-BAZAAR.Town.Intro"}}</p>
+      <fieldset>
+        <legend>{{localize "GRAND-BAZAAR.Town.Legend.Which"}}</legend>
+        <select name="town" aria-label="{{localize 'GRAND-BAZAAR.Town.Legend.Which'}}">
+          {{#each towns}}<option value="{{folder}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+        <div class="form-group">
+          <label for="gb-town-level">{{localize "GRAND-BAZAAR.Field.PartyLevel"}}</label>
+          <input id="gb-town-level" type="number" name="level" min="1" max="20" step="1" value="{{level}}">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{{localize "GRAND-BAZAAR.Town.Legend.How"}}</legend>
+        <label class="gb-town-how"><input type="radio" name="how" value="topup" {{#if topup}}checked{{/if}}>
+          <span><b>{{localize "GRAND-BAZAAR.Town.HowTopUp"}}</b><small>{{levelHint}}</small></span></label>
+        <label class="gb-town-how"><input type="radio" name="how" value="fresh" {{#if fresh}}checked{{/if}}>
+          <span><b>{{localize "GRAND-BAZAAR.Town.HowFresh"}}</b><small>{{localize "GRAND-BAZAAR.Town.HowFreshHint"}}</small></span></label>
+      </fieldset>
+    {{/if}}
+    {{#if step2}}
+      <p class="hint">{{localize "GRAND-BAZAAR.Town.Preview"}}</p>
+      <div class="gb-art-rows gb-scroll-list">
+        {{#each rows}}
+          <div class="gb-art-row">
+            <input type="checkbox" data-action="pick" data-id="{{id}}" {{#if ticked}}checked{{/if}} aria-label="{{name}}">
+            <div class="gb-art-names"><strong>{{name}}</strong><small>{{line}}</small></div>
+          </div>
+        {{/each}}
+      </div>
+    {{/if}}
+    {{/if}}
+  </div>
+  {{#unless none}}
+  <footer class="form-footer">
+    {{#if step1}}
+      <button type="button" data-action="next" {{#if busy}}disabled{{/if}}><i class="fas fa-arrow-right"></i> {{#if busy}}{{localize "GRAND-BAZAAR.Town.Planning"}}{{else}}{{localize "GRAND-BAZAAR.Town.Next"}}{{/if}}</button>
+    {{/if}}
+    {{#if step2}}
+      <button type="button" data-action="back" {{#if busy}}disabled{{/if}}><i class="fas fa-arrow-left"></i> {{localize "GRAND-BAZAAR.Town.Back"}}</button>
+      <button type="button" data-action="go" {{#unless canGo}}disabled{{/unless}}><i class="fas fa-boxes-stacked"></i> {{goLabel}}</button>
+    {{/if}}
+  </footer>
+  {{/unless}}
+</div>

@@ -1,0 +1,61 @@
+{{!-- Every shop, what it does now, and a form to change the ticked ones. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    <div class="gb-diag-summary">
+      <span>{{gbCount "Schedule.Board.Total" total}}</span>
+      {{#if chosen}}<span class="gb-pill gb-pill-warn">{{gbCount "Schedule.Board.Chosen" chosen}}</span>{{/if}}
+      {{#if keeping}}<span class="gb-pill gb-pill-ok">{{gbCount "Schedule.Board.Keeping" keeping}}</span>{{/if}}
+    </div>
+
+    <fieldset>
+      <legend>{{localize "GRAND-BAZAAR.Schedule.Legend.Which"}}</legend>
+      <div class="gb-read-row">
+        <button type="button" data-action="all">{{localize "GRAND-BAZAAR.Schedule.All"}}</button>
+        <button type="button" data-action="none">{{localize "GRAND-BAZAAR.Schedule.None"}}</button>
+      </div>
+      <div class="gb-art-rows gb-scroll-list">
+        {{#each shops}}
+          <div class="gb-art-row">
+            <input type="checkbox" data-action="pick" data-shop="{{id}}" {{#if picked}}checked{{/if}}>
+            <div class="gb-art-names">
+              <strong>{{name}}</strong>
+              <small>{{#if folder}}{{folder}} &middot; {{/if}}{{line}}</small>
+            </div>
+          </div>
+        {{/each}}
+      </div>
+    </fieldset>
+
+    {{#if towns.length}}
+      {{!-- Shut a whole town at once, or open it again (D-AE2, 0.159.0). --}}
+      <fieldset>
+        <legend>{{localize "GRAND-BAZAAR.Schedule.Legend.Now"}}</legend>
+        <div class="gb-art-rows">
+          {{#each towns}}
+            <div class="gb-art-row gb-town-now">
+              <div class="gb-art-names">
+                <strong>{{#if folder}}{{folder}}{{else}}{{localize "GRAND-BAZAAR.Schedule.Town.NoFolder"}}{{/if}}</strong>
+                <small>{{gbCount "Schedule.Town.Line" count closed=closed}}</small>
+              </div>
+              {{#if allClosed}}
+                <button type="button" data-action="town" data-folder="{{folder}}" data-open="1"><i class="fas fa-door-open"></i> {{localize "GRAND-BAZAAR.Schedule.Town.Open"}}</button>
+              {{else}}
+                <button type="button" data-action="town" data-folder="{{folder}}" data-open="0"><i class="fas fa-door-closed"></i> {{localize "GRAND-BAZAAR.Schedule.Town.Close"}}</button>
+              {{/if}}
+            </div>
+          {{/each}}
+        </div>
+      </fieldset>
+    {{/if}}
+
+    {{> scheduleFields}}
+
+  </div>
+
+  <footer class="form-footer">
+    <button type="button" data-action="save" {{#unless chosen}}disabled{{/unless}}>
+      <i class="fas fa-check"></i> {{saveLabel}}
+    </button>
+  </footer>
+</div>

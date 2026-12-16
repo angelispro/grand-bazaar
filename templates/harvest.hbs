@@ -1,0 +1,128 @@
+{{!-- What can be taken. Nothing is created until the button. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    <p class="gb-note">{{localize "GRAND-BAZAAR.Harvest.Intro" creature=creature kind=kind size=size cr=cr}}</p>
+    {{#if cause}}<p class="gb-note gb-harvest-cause">{{cause}}</p>{{/if}}
+
+    {{#if nothing}}
+      {{#unless burnedAway}}<p class="gb-note">{{#if pickedClean}}{{localize "GRAND-BAZAAR.Harvest.PickedClean" creature=creature}}{{else}}{{localize "GRAND-BAZAAR.Harvest.Nothing" creature=creature}}{{/if}}</p>{{/unless}}
+    {{else}}
+
+      {{#if carried.length}}
+        <fieldset>
+          <legend>{{localize "GRAND-BAZAAR.Harvest.Legend.Carried"}}</legend>
+          <div class="gb-art-rows">
+            {{#each carried}}
+              <div class="gb-art-row">
+                <input type="checkbox" data-action="pick" data-key="{{key}}" {{#if picked}}checked{{/if}}>
+                <div class="gb-art-names"><strong>{{name}}</strong><small>{{detail}}</small></div>
+              </div>
+            {{/each}}
+          </div>
+        </fieldset>
+      {{/if}}
+
+      {{#if harvest.length}}
+        <fieldset>
+          <legend>{{#if salvage}}{{localize "GRAND-BAZAAR.Harvest.Legend.Salvage"}}{{else}}{{localize "GRAND-BAZAAR.Harvest.Legend.Harvest"}}{{/if}}</legend>
+
+          {{!-- One line, "Taken apart by X using Nature" (owner's look A of three,
+               0.148.0): the skill box wrapped onto a row of its own, unnamed. --}}
+          <div class="form-group gb-harvest-who">
+            <label for="gb-butcher">{{localize "GRAND-BAZAAR.Harvest.Field.Who"}}</label>
+            <select id="gb-butcher" name="butcher">
+              {{gbPeopleOptions butchers}}
+            </select>
+            <span class="gb-harvest-using">{{localize "GRAND-BAZAAR.Harvest.Using"}}</span>
+            <select name="skill" aria-label="{{localize "GRAND-BAZAAR.Harvest.Field.Skill"}}">
+              {{#each skills}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select>
+          </div>
+
+          {{#if helpers.length}}
+            <div class="form-group">
+              <label for="gb-helper">{{localize "GRAND-BAZAAR.Harvest.Field.Helper"}}</label>
+              <select id="gb-helper" name="helper">
+                <option value="">{{localize "GRAND-BAZAAR.Harvest.Field.Nobody"}}</option>
+                {{gbPeopleOptions helpers}}
+              </select>
+            </div>
+          {{/if}}
+
+          {{#if paces.length}}
+            <div class="gb-harvest-steps gb-harvest-paces">
+              <span>{{localize "GRAND-BAZAAR.Harvest.Take"}}</span>
+              {{#each paces}}
+                <button type="button" data-action="pace" data-pace="{{key}}" class="{{#if on}}on{{/if}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}">{{label}}<span class="gb-pill gb-pill-{{chanceTone}}">{{chance}}%</span></button>
+              {{/each}}
+            </div>
+          {{/if}}
+
+          {{#if common.length}}
+            {{#if ladder.length}}
+              <div class="gb-harvest-steps">
+                <span>{{localize "GRAND-BAZAAR.Harvest.Reach"}}</span>
+                {{#each ladder}}
+                  <button type="button" data-action="reach" data-count="{{count}}" class="{{#if on}}on{{/if}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}">{{label}} · DC {{dc}}<span class="gb-pill gb-pill-{{chanceTone}}">{{chance}}%</span></button>
+                {{/each}}
+              </div>
+            {{/if}}
+            <p class="gb-harvest-group">
+              {{#if shared}}<span class="gb-pill gb-pill-{{shared.tone}}">DC {{shared.dc}}</span><span class="gb-pill gb-pill-{{shared.chanceTone}}">{{shared.chance}}%</span>
+                {{gbCount "Harvest.Group.Common" shared.count}}
+              {{else}}{{localize "GRAND-BAZAAR.Harvest.Group.CommonNone"}}{{/if}}
+            </p>
+            <div class="gb-art-rows">
+              {{#each common}}
+                <div class="gb-art-row">
+                  <input type="checkbox" data-action="pick" data-key="{{key}}" {{#if picked}}checked{{/if}}>
+                  <div class="gb-art-names"><strong>{{name}}</strong><small>{{detail}}</small></div>
+                  {{#if this.carries}}<div class="gb-note">{{this.carries}}</div>{{/if}}
+                  {{#if this.lore}}<div class="gb-note gb-harvest-lore">{{this.lore}}</div>{{/if}}
+                  {{#if this.eased}}<div class="gb-note">{{this.eased}}</div>{{/if}}
+                </div>
+              {{/each}}
+            </div>
+          {{/if}}
+
+          {{#if rare.length}}
+            <p class="gb-harvest-group">{{localize "GRAND-BAZAAR.Harvest.Group.Rare"}}</p>
+            <div class="gb-art-rows">
+              {{#each rare}}
+                <div class="gb-art-row">
+                  <input type="checkbox" data-action="pick" data-key="{{key}}" {{#if picked}}checked{{/if}}>
+                  <span class="gb-pill gb-pill-{{tone}}">DC {{dc}}</span><span class="gb-pill gb-pill-{{chanceTone}}">{{chance}}%</span>
+                  <div class="gb-art-names"><strong>{{name}}</strong><small>{{detail}}</small></div>
+                  {{#if this.carries}}<div class="gb-note">{{this.carries}}</div>{{/if}}
+                  {{#if this.lore}}<div class="gb-note gb-harvest-lore">{{this.lore}}</div>{{/if}}
+                  {{#if this.eased}}<div class="gb-note">{{this.eased}}</div>{{/if}}
+                </div>
+              {{/each}}
+            </div>
+          {{/if}}
+          {{!-- Folded under one line (look A, 0.148.0): four lines of it sat
+               between the parts and the button. --}}
+          <details class="gb-harvest-how" {{#if howOpen}}open{{/if}}>
+            <summary>{{localize "GRAND-BAZAAR.Harvest.How"}}</summary>
+            <p class="hint">{{localize "GRAND-BAZAAR.Harvest.Hint.OneRoll"}}</p>
+            <p class="hint">{{localize "GRAND-BAZAAR.Harvest.Hint.Materials"}}</p>
+          </details>
+        </fieldset>
+      {{/if}}
+
+      {{#if anatomy}}
+        <p class="hint">{{gbCount "Harvest.Anatomy" anatomy}}</p>
+      {{/if}}
+
+    {{/if}}
+
+  </div>
+
+  <footer class="form-footer">
+    <button type="button" data-action="make" {{#unless chosen}}disabled{{/unless}}>
+      <i class="fas fa-{{#if rolling}}dice-d20{{else}}box-open{{/if}}"></i>
+      {{#if rolling}}{{gbCount "Harvest.Roll" rolling}}{{else}}{{gbCount "Harvest.Make" chosen}}{{/if}}
+    </button>
+  </footer>
+</div>

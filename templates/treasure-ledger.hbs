@@ -1,0 +1,27 @@
+<div class="gb-shell">
+  <div class="gb-body">
+    <p class="gb-note">{{gbSay "GRAND-BAZAAR.TreasureLedger.Intro" total=totalGp}}</p>
+    {{#if empty}}
+    <section class="gb-tl-chapter gb-book-ghost" aria-hidden="true">
+      <header class="gb-tl-head"><strong>{{localize "GRAND-BAZAAR.Book.Ghost.Chapter"}}</strong></header>
+      <div class="gb-report-meta">{{localize "GRAND-BAZAAR.Book.Ghost.ChapterMeta"}}</div>
+    </section>
+    <p class="gb-note gb-empty">{{localize "GRAND-BAZAAR.TreasureLedger.Empty"}}</p>
+    {{else}}
+    {{#each rows}}
+    <section class="gb-tl-chapter">
+      <header class="gb-tl-head">
+        <strong>{{chapter}}</strong>
+        <span class="gb-report-meta">{{gbSay "GRAND-BAZAAR.TreasureLedger.Running" gp=running}}</span>
+      </header>
+      <div class="gb-report-meta">{{gbSay "GRAND-BAZAAR.TreasureLedger.Money" coin=coin valuables=valuables}}</div>
+      {{#if rolls}}<div class="gb-report-meta">{{localize "GRAND-BAZAAR.TreasureLedger.Rolls" rolls=rolls}}</div>{{/if}}
+      {{#each magic}}
+      <div class="gb-report-meta"><strong>{{count}} {{rarity}}:</strong> {{names}}</div>
+      {{/each}}
+      <div class="gb-report-meta gb-tl-status">{{status}}</div>
+    </section>
+    {{/each}}
+    {{/if}}
+  </div>
+</div>

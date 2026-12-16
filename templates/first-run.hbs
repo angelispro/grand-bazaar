@@ -1,0 +1,17 @@
+{{!-- A world's first load (owner's pick 5A, 0.135.0): how much of the Bazaar it wants. Each card only sets switches. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+    <p>{{localize "GRAND-BAZAAR.FirstRun.Ask"}}</p>
+    {{#if sw5e}}<p class="gb-first-run-sw5e">{{localize "GRAND-BAZAAR.FirstRun.Sw5e"}}</p>{{/if}}
+    <div class="gb-choice-grid">
+      {{#each choices}}
+        <div class="gb-choice">
+          <h4>{{name}}</h4>
+          <ul>{{#each lines}}<li>{{this}}</li>{{/each}}</ul>
+          <button type="button" data-action="pick" data-choice="{{id}}">{{localize "GRAND-BAZAAR.FirstRun.Use"}}</button>
+        </div>
+      {{/each}}
+    </div>
+    <p class="hint">{{localize "GRAND-BAZAAR.FirstRun.Later"}}</p>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+{{!-- Haggle rules. Worked examples sit at the top because a table of modifiers
+      is hard to feel, and three familiar shops make a retune legible. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    <fieldset class="gb-examples">
+      <legend>{{localize "GRAND-BAZAAR.HaggleRules.Legend.Haggling"}}</legend>
+      {{#each examples}}
+        <div class="gb-example"><span>{{label}}</span><strong>DC {{dc}}</strong></div>
+      {{/each}}
+    </fieldset>
+
+    <fieldset class="gb-examples">
+      <legend>{{localize "GRAND-BAZAAR.HaggleRules.Legend.Stealing"}}</legend>
+      {{#each stealExamples}}
+        <div class="gb-example"><span>{{label}}</span><strong>DC {{dc}}</strong></div>
+      {{/each}}
+      <p class="hint">{{localize "GRAND-BAZAAR.HaggleRules.Hint.Recomputed"}}</p>
+      <p class="hint">{{localize "GRAND-BAZAAR.HaggleRules.Hint.Adjust"}}</p>
+    </fieldset>
+
+    {{#each groups}}
+      <fieldset>
+        <legend>{{legend}}</legend>
+        {{#each fields}}
+          <div class="form-group">
+            <label for="gb-hag-{{name}}">{{label}}</label>
+            <input id="gb-hag-{{name}}" type="number" name="{{name}}" value="{{value}}" step="{{step}}">
+          </div>
+        {{/each}}
+        <p class="hint">{{hint}}</p>
+      </fieldset>
+    {{/each}}
+
+
+  </div>
+
+  <footer class="form-footer">
+    <button type="button" data-action="reset"><i class="fas fa-rotate-left"></i> {{localize "GRAND-BAZAAR.Button.Defaults"}}</button>
+    <button type="submit"><i class="fas fa-floppy-disk"></i> {{localize "GRAND-BAZAAR.Button.Save"}}</button>
+  </footer>
+</div>

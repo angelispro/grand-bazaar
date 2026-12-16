@@ -1,0 +1,44 @@
+{{!-- The world's holidays (shops with a daily life, 2026-11-27): one list for the world. A shop that keeps hours
+      shuts on each, and its shutters' notice says why. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-holidays-body">
+    <p class="gb-note">{{localize "GRAND-BAZAAR.Daily.Holidays.Intro"}}</p>
+    {{#if empty}}
+      <p class="gb-empty">{{localize "GRAND-BAZAAR.Daily.Holidays.Empty"}}</p>
+    {{else}}
+      <ol class="gb-holiday-list">
+        {{#each rows}}
+          <li class="gb-holiday">
+            <label class="gb-holiday-name">
+              <span>{{localize "GRAND-BAZAAR.Daily.Holidays.Name"}}</span>
+              <input type="text" name="name-{{index}}" value="{{name}}">
+            </label>
+            <label class="gb-holiday-month">
+              <span>{{localize "GRAND-BAZAAR.Daily.Holidays.Month"}}</span>
+              <select name="month-{{index}}">
+                {{#each months}}<option value="{{index}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+              </select>
+            </label>
+            <label class="gb-holiday-day">
+              <span>{{localize "GRAND-BAZAAR.Daily.Holidays.Day"}}</span>
+              <input type="number" name="day-{{index}}" value="{{day}}" min="1" step="1">
+            </label>
+            <label class="gb-holiday-days">
+              <span>{{localize "GRAND-BAZAAR.Daily.Holidays.Days"}}</span>
+              <input type="number" name="days-{{index}}" value="{{days}}" min="1" max="31" step="1">
+            </label>
+            <label class="gb-holiday-notice">
+              <span>{{localize "GRAND-BAZAAR.Daily.Holidays.Notice"}}</span>
+              <input type="text" name="notice-{{index}}" value="{{notice}}" placeholder="{{localize 'GRAND-BAZAAR.Daily.Holidays.NoticeHint'}}">
+            </label>
+            <button type="button" class="gb-holiday-remove" data-action="remove" data-index="{{index}}">{{localize "GRAND-BAZAAR.Daily.Holidays.Remove"}}</button>
+          </li>
+        {{/each}}
+      </ol>
+    {{/if}}
+    <footer class="gb-holidays-foot">
+      <button type="button" data-action="add"><i class="fas fa-plus" aria-hidden="true"></i> {{localize "GRAND-BAZAAR.Daily.Holidays.Add"}}</button>
+      <button type="submit">{{localize "GRAND-BAZAAR.Button.Save"}}</button>
+    </footer>
+  </div>
+</div>

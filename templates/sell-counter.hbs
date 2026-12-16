@@ -1,0 +1,50 @@
+{{!-- The counter: every thing in the pack with what the shop offers for it,
+     ticked to sell together (owner's look A of three, 0.149.0), and the one in
+     front of you with its offer and its haggle. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+    {{!-- Sell from (idea 7, look A, 0.180.0): the hero's pack or the party's stash, for a player of a party hero. --}}
+    {{#if sellFrom}}<div class="gb-sell-from" role="group" aria-label="{{localize 'GRAND-BAZAAR.Stash.SellFrom'}}"><span class="gb-sell-from-k">{{localize "GRAND-BAZAAR.Stash.SellFrom"}}</span><span class="gb-seg"><button type="button" data-action="from" data-from="hero" class="{{#unless sellFrom.onStash}}gb-on{{/unless}}" aria-pressed="{{#if sellFrom.onStash}}false{{else}}true{{/if}}">{{gbSay "GRAND-BAZAAR.Stash.HerosPack" hero=sellFrom.hero}}</button><button type="button" data-action="from" data-from="stash" class="{{#if sellFrom.onStash}}gb-on{{/if}}" aria-pressed="{{#if sellFrom.onStash}}true{{else}}false{{/if}}"><i class="gb-chest" aria-hidden="true"></i>{{sellFrom.stash}}</button></span></div>{{/if}}
+    {{#if item}}
+      <p class="hint gb-sell-hint">{{localize "GRAND-BAZAAR.Sell.TickHint"}}</p>
+      {{!-- A find box and the type chips (E8, the owner's pick B). --}}
+      <input type="search" name="gbSellFind" class="gb-sell-find" value="{{find}}" placeholder="{{localize 'GRAND-BAZAAR.Sell.Find'}}" aria-label="{{localize 'GRAND-BAZAAR.Sell.Find'}}" autocomplete="off">
+      {{#if kinds.length}}<div class="gb-sell-kinds" role="group" aria-label="{{localize 'GRAND-BAZAAR.Sell.KindsLabel'}}">{{#each kinds}}<button type="button" class="gb-sell-kind {{#if on}}gb-on{{/if}}" data-action="kind" data-kind="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}">{{label}} {{count}}</button>{{/each}}</div>{{/if}}
+      {{!-- Tick all shown (audit 2026-12-11): what the chips and the find box leave in view. --}}
+      <p class="gb-sell-tickall"><button type="button" class="gb-link" data-action="tickAll" {{#unless canTickAll}}hidden{{/unless}}>{{tickAllLabel}}</button></p>
+      <div class="gb-sell-list" role="list" aria-label="{{localize "GRAND-BAZAAR.Sell.Item"}}">
+        {{#each rows}}
+          <div class="gb-sell-row{{#if focused}} gb-on{{/if}}{{#if refused}} gb-sell-refused{{/if}}" role="listitem" data-find="{{find}}">
+            {{#if refused}}<span class="gb-sell-tick"></span>{{else}}<input type="checkbox" class="gb-sell-tick" data-action="tick" data-id="{{id}}" {{#if ticked}}checked{{/if}} aria-label="{{localize "GRAND-BAZAAR.Sell.Tick"}}">{{/if}}
+            <button type="button" class="gb-sell-name" data-action="focus" data-id="{{id}}" aria-pressed="{{#if focused}}true{{else}}false{{/if}}">{{label}}{{#if worn}} <span class="gb-sell-worn">{{localize "GRAND-BAZAAR.Sell.Worn"}}</span>{{/if}}</button>
+            {{#if stack}}{{#unless refused}}<input type="number" name="qty" data-id="{{id}}" min="1" max="{{held}}" value="{{sellQty}}" aria-label="{{localize "GRAND-BAZAAR.Sell.HowMany"}}">{{/unless}}{{/if}}
+            <span class="gb-sell-offer">{{gbMarks offerText}}</span>
+          </div>
+        {{/each}}
+      </div>
+      {{#if wornLine}}<p class="hint gb-sell-wornline">{{wornLine}} <button type="button" class="gb-link" data-action="worn">{{wornButton}}</button></p>{{/if}}
+      {{#unless refused}}
+      <p class="gb-sell-they">{{theyOffer}}</p>
+      <p class="gb-sell-price">{{gbSay "GRAND-BAZAAR.Sell.Price" gp=gp}} <small>{{share}}</small></p>
+      {{/unless}}
+      {{#if note}}<p class="hint">{{note}}</p>{{/if}}
+    {{else}}
+      <p class="hint gb-empty">{{localize "GRAND-BAZAAR.Main.NothingToSell"}}</p>
+      {{#if wornLine}}<p class="hint gb-sell-wornline">{{wornLine}} <button type="button" class="gb-link" data-action="worn">{{wornButton}}</button></p>{{/if}}
+    {{/if}}
+    {{#if unidentified}}<p class="hint">{{unidentified}}</p>{{/if}}
+    {{{standing}}}
+  </div>
+
+  {{!-- Stacked, the offer first: taking it is what most sellers do. --}}
+  <footer class="form-footer gb-sell-actions">
+    <p class="hint gb-sell-purse">{{purse}}</p>
+    {{#if canSell}}
+      <button type="button" data-action="sell" {{#unless affordable}}disabled{{/unless}}><i class="fas fa-coins"></i> {{sellLabel}}</button>
+    {{/if}}
+    {{#if item}}{{#unless refused}}
+      {{#if canHaggle}}<button type="button" data-action="haggle"><i class="fas fa-comments-dollar"></i> {{haggleLabel}}</button>{{/if}}
+    {{/unless}}{{/if}}
+    <button type="button" data-action="leave"><i class="fas fa-xmark"></i> {{localize "GRAND-BAZAAR.Haggle.NeverMind"}}</button>
+  </footer>
+</div>

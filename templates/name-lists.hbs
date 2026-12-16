@@ -1,0 +1,92 @@
+{{!-- Shop names. Theme first, then the patterns that theme names shops with,
+      then the words those patterns read. Nobody sits down wanting to edit
+      "signage"; they want their taverns to sound like their campaign. --}}
+<div class="gb-shell">
+  <div class="gb-body">
+
+    <fieldset>
+      <legend>{{localize "GRAND-BAZAAR.Names.Legend.Shops"}}</legend>
+
+      <div class="form-group">
+        <label for="gb-names-theme">{{localize "GRAND-BAZAAR.Themes.Field.Theme"}}</label>
+        <div class="gb-name-row">
+          <select id="gb-names-theme" name="themeId">
+            {{#each themes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+          <button type="button" data-action="editTheme" aria-label="{{localize 'GRAND-BAZAAR.Names.Tooltip.EditTheme'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Names.Tooltip.EditTheme'}}">
+            <i class="fas fa-pen"></i>
+          </button>
+        </div>
+      </div>
+
+      <p class="hint">{{localize "GRAND-BAZAAR.Names.Hint.Patterns" theme=themeLabel}}</p>
+
+      {{#if patterns}}
+        <ul class="gb-patterns">
+          {{#each patterns}}<li><code>{{annotated}}</code></li>{{/each}}
+        </ul>
+      {{else}}
+        <p class="hint">{{localize "GRAND-BAZAAR.Names.Hint.NoPatterns" theme=themeLabel}}</p>
+      {{/if}}
+    </fieldset>
+
+    <fieldset>
+      <legend>{{localize "GRAND-BAZAAR.Names.Legend.Words"}}</legend>
+
+      <div class="gb-slot-tabs">
+        {{#each slots}}
+          <button type="button" class="gb-slot-tab {{#if selected}}is-selected{{/if}} {{#unless used}}is-unused{{/unless}}"
+                  data-action="slot" data-slot-id="{{id}}"
+                  data-tooltip="{{hint}}">
+            {{label}}
+            <span class="gb-slot-count {{#if (eq source "yours")}}is-yours{{/if}}">{{count}}</span>
+          </button>
+        {{/each}}
+      </div>
+
+      {{#if unusedCount}}
+        <button type="button" class="gb-linkish" data-action="showAll">
+          {{#if showAll}}{{gbCount "Names.HideOthers" unusedCount}}{{else}}{{gbCount "Names.ShowOthers" unusedCount}}{{/if}}
+        </button>
+      {{/if}}
+
+      <p class="hint gb-slot-blurb">
+        {{{localize "GRAND-BAZAAR.Names.SlotBlurb" label=slot.label hint=slot.hint example=slot.example}}}
+        {{#if slot.used}}{{localize "GRAND-BAZAAR.Names.SlotUsed" theme=themeLabel}}{{else}}{{localize "GRAND-BAZAAR.Names.SlotUnused" theme=themeLabel}}{{/if}}
+        {{#if alsoUsedBy}}
+          {{localize "GRAND-BAZAAR.Names.AlsoUsedBy"}} <span data-tooltip="{{alsoUsedByAll}}">{{#each alsoUsedBy}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{#if alsoUsedByMore}} {{localize "GRAND-BAZAAR.Names.AndMore" count=alsoUsedByMore}}{{/if}}</span>.
+        {{/if}}
+      </p>
+
+      <textarea name="names" rows="9" spellcheck="false"
+                placeholder="{{localize 'GRAND-BAZAAR.Names.Placeholder'}}">{{text}}</textarea>
+
+      <p class="hint">
+        {{#if (eq slot.source "yours")}}{{{gbCount "Names.Hint.Yours" slot.count pack=packLabel}}}{{else}}{{localize "GRAND-BAZAAR.Names.Hint.FromPack" pack=packLabel}} {{#if packText}}<em>{{packText}}</em>{{else}}{{localize "GRAND-BAZAAR.Names.NothingAtAll"}}{{/if}}. {{localize "GRAND-BAZAAR.Names.Hint.Replaces"}}{{/if}}
+      </p>
+    </fieldset>
+
+    {{#if samples}}
+      <fieldset>
+        <legend>{{localize "GRAND-BAZAAR.Names.Legend.Samples" theme=themeLabel}}</legend>
+        <div class="gb-scroll-list">
+          {{#each samples}}
+            <div class="gb-row">
+              <span class="gb-name">{{name}}</span>
+              <span class="gb-pack">{{localize "GRAND-BAZAAR.Names.KeptBy" keeper=keeper}}</span>
+            </div>
+          {{/each}}
+        </div>
+      </fieldset>
+    {{/if}}
+
+  </div>
+
+  <footer class="form-footer">
+    <span class="gb-footer-note">{{localize "GRAND-BAZAAR.Names.Footer"}}</span>
+    <button type="button" data-action="sample"><i class="fas fa-dice"></i> {{localize "GRAND-BAZAAR.Names.Button.Try"}}</button>
+    <button type="button" data-action="append"><i class="fas fa-plus"></i> {{localize "GRAND-BAZAAR.Button.Add"}}</button>
+    <button type="button" data-action="clear"><i class="fas fa-rotate-left"></i> {{localize "GRAND-BAZAAR.Names.Button.UsePack"}}</button>
+    <button type="button" data-action="save"><i class="fas fa-floppy-disk"></i> {{localize "GRAND-BAZAAR.Button.Save"}}</button>
+  </footer>
+</div>

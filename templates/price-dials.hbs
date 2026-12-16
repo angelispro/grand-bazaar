@@ -1,0 +1,22 @@
+{{!-- A shop's prices as dials (0.156.0, the owner's look A): presets, two
+      sliders on the fields buyMod and sellMod, and what a 15 gp thing costs.
+      The labels and the example are kept current by gbWireDials. --}}
+<fieldset class="gb-dial-card gb-dials" data-gb-prices>
+  <legend>{{localize "GRAND-BAZAAR.Shop.Legend.Prices"}}</legend>
+  <div class="gb-chips">
+    {{#each pricePresets}}
+      <button type="button" class="gb-chip {{#if on}}gb-on{{/if}}" data-gb-buy="{{buy}}">{{label}}</button>
+    {{/each}}
+  </div>
+  <label class="gb-dial-row" for="gb-buy">
+    <span>{{localize "GRAND-BAZAAR.Shop.Field.Buy"}}</span>
+    <output data-gb-show="buy">{{buyPct}}</output>
+  </label>
+  <input id="gb-buy" type="range" name="buyMod" min="0.5" max="3" step="0.05" value="{{buyMod}}">
+  <label class="gb-dial-row" for="gb-sell">
+    <span>{{localize "GRAND-BAZAAR.Shop.Field.Sell"}}</span>
+    <output data-gb-show="sell">{{sellPct}}</output>
+  </label>
+  <input id="gb-sell" type="range" name="sellMod" min="0.05" max="1" step="0.05" value="{{sellMod}}">
+  <p class="gb-dial-example" data-gb-example>{{example}}</p>
+</fieldset>

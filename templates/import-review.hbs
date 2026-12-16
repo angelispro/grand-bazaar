@@ -1,0 +1,205 @@
+{{!-- Import review. Nothing is written until Commit, and every near miss is a
+      visible choice rather than a silent guess. That guarantee is what makes
+      guessing at a prose brief acceptable. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-import-body">
+
+    <fieldset>
+      <legend>{{localize "GRAND-BAZAAR.Import.Legend.Paste"}}</legend>
+      <div class="gb-modes">
+        <label class="gb-mode">
+          <input type="radio" name="mode" value="list" {{#if isList}}checked{{/if}}>
+          <span><strong>{{localize "GRAND-BAZAAR.Import.Mode.List"}}</strong><br><small>{{localize "GRAND-BAZAAR.Import.Mode.ListHint"}}</small></span>
+        </label>
+        <label class="gb-mode">
+          <input type="radio" name="mode" value="describe" {{#if isDescribe}}checked{{/if}}>
+          <span><strong>{{localize "GRAND-BAZAAR.Import.Mode.Describe"}}</strong><br><small>{{localize "GRAND-BAZAAR.Import.Mode.DescribeHint"}}</small></span>
+        </label>
+      </div>
+
+      <textarea name="rawText" rows="7"
+                placeholder="{{localize 'GRAND-BAZAAR.Import.Placeholder.Text'}}">{{rawText}}</textarea>
+
+      {{#if hasTarget}}
+        <p class="hint">{{{localize "GRAND-BAZAAR.Import.Target" actor=actorName kind=targetKind}}}</p>
+      {{/if}}
+
+      <div class="gb-read-row">
+        <button type="button" data-action="resolve"><i class="fas fa-magnifying-glass"></i> {{localize "GRAND-BAZAAR.Import.Button.Read"}}</button>
+      </div>
+    </fieldset>
+
+    {{#if resolved}}
+
+      {{#if brief}}
+        <fieldset class="gb-brief">
+          <legend>{{localize "GRAND-BAZAAR.Import.Legend.ReadsAs"}}</legend>
+
+          {{#if brief.evidence}}
+            <ul class="gb-evidence">
+              {{#each brief.evidence}}<li>{{this}}</li>{{/each}}
+            </ul>
+          {{else}}
+            <p class="hint">{{localize "GRAND-BAZAAR.Import.NoTrade"}}</p>
+          {{/if}}
+
+          <div class="gb-brief-grid">
+            <div class="form-group">
+              <label for="gb-brief-theme">{{localize "GRAND-BAZAAR.Import.Field.Trade"}}</label>
+              <select id="gb-brief-theme" name="briefTheme">
+                {{#each themes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="gb-brief-wealth">{{localize "GRAND-BAZAAR.Shop.Field.Settlement"}}</label>
+              <select id="gb-brief-wealth" name="briefWealth">
+                {{#each wealths}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="gb-brief-level">{{localize "GRAND-BAZAAR.Import.Field.Level"}}</label>
+              <input id="gb-brief-level" type="number" name="briefLevel" min="1" max="20" value="{{briefLevel}}">
+            </div>
+            <div class="form-group">
+              <label for="gb-brief-count">{{localize "GRAND-BAZAAR.Import.Field.Items"}}</label>
+              <input id="gb-brief-count" type="number" name="briefCount" min="1" placeholder="{{localize 'GRAND-BAZAAR.Shop.Placeholder.Count'}}" value="{{briefCount}}">
+            </div>
+            <div class="form-group gb-span">
+              <label for="gb-brief-name">{{localize "GRAND-BAZAAR.Field.Name"}}</label>
+              <div class="gb-name-row">
+                <input id="gb-brief-name" type="text" name="briefName" placeholder="{{localize 'GRAND-BAZAAR.Import.Placeholder.Name'}}" value="{{briefName}}">
+                <button type="button" data-action="rollName" aria-label="{{localize 'GRAND-BAZAAR.Tooltip.RollName'}}" data-tooltip="{{localize 'GRAND-BAZAAR.Tooltip.RollName'}}"><i class="fas fa-dice"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <label class="gb-toggle">
+            <input type="checkbox" name="briefLaunders" {{#if briefLaunders}}checked{{/if}}>
+            <span>{{localize "GRAND-BAZAAR.Import.Toggle.Launders"}}</span>
+          </label>
+
+          <label class="gb-toggle">
+            <input type="checkbox" name="generate" checked>
+            <span>{{localize "GRAND-BAZAAR.Import.Toggle.Generate"}}</span>
+          </label>
+
+          {{#if makesLoot}}
+            <p class="hint">{{{localize "GRAND-BAZAAR.Import.MakesLoot"}}}</p>
+          {{/if}}
+        </fieldset>
+      {{/if}}
+
+      {{#if hasTarget}}
+        <label class="gb-toggle">
+          <input type="checkbox" name="createNew">
+          <span>{{{localize "GRAND-BAZAAR.Import.Toggle.CreateNew" actor=actorName}}}</span>
+        </label>
+      {{/if}}
+
+      <label class="gb-toggle">
+        <input type="checkbox" name="placeToken" {{#unless hasTarget}}checked{{/unless}}>
+        <span>{{localize "GRAND-BAZAAR.Import.Toggle.PlaceToken"}}</span>
+      </label>
+
+      <fieldset>
+        <legend>{{localize "GRAND-BAZAAR.Import.Legend.Coins"}}</legend>
+        <p class="hint">
+          {{#if hasCoins}}{{{localize coinsRead label=coinsLabel gp=coinsGp}}}{{else}}{{{localize coinsNone}}}{{/if}}
+        </p>
+        {{#if coinAmbiguities}}
+          <p class="hint gb-warn">
+            {{#each coinAmbiguities}}{{this}}{{#unless @last}}; {{/unless}}{{/each}}.
+            {{localize "GRAND-BAZAAR.Import.Coins.Ambiguous"}}
+          </p>
+        {{/if}}
+
+        <div class="gb-coin-row">
+          {{#each coinFields}}
+            <label class="gb-coin">
+              <span>{{label}}</span>
+              <input type="number" name="coin-{{id}}" min="0" step="1" value="{{value}}">
+            </label>
+          {{/each}}
+        </div>
+        {{#if hasTarget}}
+          <p class="hint">{{localize "GRAND-BAZAAR.Import.Coins.Added" actor=actorName}}</p>
+        {{/if}}
+      </fieldset>
+
+      <div class="gb-counts">
+        <span class="gb-pill gb-pill-ok">{{gbCount "Import.Counts.Matched" counts.matched}}</span>
+        <span class="gb-pill gb-pill-warn">{{gbCount "Import.Counts.Fuzzy" counts.fuzzy}}</span>
+        <span class="gb-pill gb-pill-bad">{{gbCount "Import.Counts.Unmatched" counts.unmatched}}</span>
+      </div>
+
+      {{#if counts.matched}}
+        <fieldset>
+          <legend>{{localize "GRAND-BAZAAR.Import.Legend.Matched"}}</legend>
+          <div class="gb-scroll-list">
+          {{#each matched}}
+            <div class="gb-row" data-gb-row>
+              <input type="hidden" name="m{{@index}}.action" value="include">
+              <input type="hidden" name="m{{@index}}.uuid" value="{{entry.uuid}}">
+              <span class="gb-name">{{entry.name}}</span>
+              <span class="gb-pack">{{entry.packId}}</span>
+              <input class="gb-qty" type="number" name="m{{@index}}.qty" min="1" value="{{line.qty}}">
+              <input class="gb-price" type="number" name="m{{@index}}.price" step="0.01" placeholder="{{localize 'GRAND-BAZAAR.Import.Placeholder.Price'}}" value="{{line.priceOverrideGp}}">
+            </div>
+          {{/each}}
+          </div>
+        </fieldset>
+      {{/if}}
+
+      {{#if counts.fuzzy}}
+        <fieldset>
+          <legend>{{localize "GRAND-BAZAAR.Import.Legend.DidYouMean"}}</legend>
+          <div class="gb-scroll-list">
+          {{#each fuzzy}}
+            <div class="gb-row gb-row-fuzzy" data-gb-row>
+              <span class="gb-raw">{{line.rawName}}</span>
+              <select name="f{{@index}}.action">
+                <option value="include" selected>{{localize "GRAND-BAZAAR.Import.Use"}}</option>
+                <option value="skip">{{localize "GRAND-BAZAAR.Import.Skip"}}</option>
+              </select>
+              <select name="f{{@index}}.uuid">
+                {{#each candidates}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} ({{packId}})</option>{{/each}}
+              </select>
+              <input class="gb-qty" type="number" name="f{{@index}}.qty" min="1" value="{{line.qty}}">
+              <input class="gb-price" type="number" name="f{{@index}}.price" step="0.01" placeholder="{{localize 'GRAND-BAZAAR.Import.Placeholder.Price'}}" value="{{line.priceOverrideGp}}">
+            </div>
+          {{/each}}
+          </div>
+        </fieldset>
+      {{/if}}
+
+      {{#if counts.unmatched}}
+        <fieldset>
+          <legend>{{localize "GRAND-BAZAAR.Import.Legend.NotFound"}}</legend>
+          <p class="hint">
+            {{localize "GRAND-BAZAAR.Import.NotFound.Hint"}}
+            {{#if brief}}{{localize "GRAND-BAZAAR.Import.NotFound.Brief"}}{{/if}}
+          </p>
+          <div class="gb-scroll-list">
+          {{#each unmatched}}
+            <div class="gb-row gb-row-unmatched" data-gb-row>
+              <input type="hidden" name="u{{@index}}.action" value="skip">
+              <span class="gb-raw">{{rawName}}</span>
+            </div>
+          {{/each}}
+          </div>
+        </fieldset>
+      {{/if}}
+
+    {{/if}}
+  </div>
+
+  {{#if resolved}}
+    <footer class="form-footer">
+      <span class="gb-footer-note">
+        {{localize "GRAND-BAZAAR.Commission.Footer"}}
+        {{#if hasTarget}}{{{localize "GRAND-BAZAAR.Import.Footer.Adding" actor=actorName}}}{{/if}}
+      </span>
+      <button type="button" data-action="commit"><i class="fas fa-check"></i> {{localize "GRAND-BAZAAR.Import.Button.Commit"}}</button>
+    </footer>
+  {{/if}}
+</div>

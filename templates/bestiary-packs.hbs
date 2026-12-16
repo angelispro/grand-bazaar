@@ -1,0 +1,24 @@
+{{!-- Bestiary compendiums: the Actor packs Bestiary harvest book reads after the world's own creatures. --}}
+<div class="gb-shell">
+  <div class="gb-body gb-bestiary-packs">
+    <p class="gb-note">{{localize "GRAND-BAZAAR.BestiaryPacks.Intro"}}</p>
+    {{#if packs.length}}
+      <ul class="gb-bestiary-pack-list">
+        {{#each packs}}
+          <li>
+            <label>
+              <input type="checkbox" name="pack.{{id}}" {{#if ticked}}checked{{/if}}>
+              <strong>{{title}}</strong>
+              <span class="gb-note">{{package}}, {{gbCount "BestiaryPacks.Count" count}}</span>
+            </label>
+          </li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <p>{{localize "GRAND-BAZAAR.BestiaryPacks.None"}}</p>
+    {{/if}}
+    <footer class="gb-bestiary-packs-foot">
+      <button type="submit">{{localize "GRAND-BAZAAR.Button.Save"}}</button>
+    </footer>
+  </div>
+</div>
