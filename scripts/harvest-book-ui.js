@@ -91,17 +91,47 @@ async function gbBookLootItemData(row) {
   };
 }
 
+/** The module or system an actor was imported from ("" for a hand-made one). */
+function gbActorSourcePackage(a) {
+  const source = String(a?._stats?.compendiumSource ?? a?.flags?.core?.sourceId ?? "");
+  return source.startsWith("Compendium.") ? source.split(".")[1] ?? "" : "";
+}
+
 /**
- * The world's actor of that name, one imported from a compendium or an
- * adventure first (a hand-made copy of the same name is the GM's scratch);
- * else the system's own creature of that name (`packed`, from
- * gbBookPackedActors), so a page of the standard book in a world without the
- * creature still opens its statblock.
+ * For each module or system, how many of the book's creatures this world has
+ * a copy of from it (0.183.1). The book's own adventure has the most, so its
+ * copies win over the same creature brought in by another module's shop.
+ * @param {string[]} names
+ * @returns {Map<string, number>}
  */
-function gbHarvestBookActorUuid(name, packed = null) {
+function gbBookSourceScores(names) {
+  const scores = new Map();
+  for (const name of new Set(names)) {
+    const from = new Set((game.actors?.filter?.(a => a.name === name) ?? []).map(gbActorSourcePackage).filter(Boolean));
+    for (const p of from) scores.set(p, (scores.get(p) ?? 0) + 1);
+  }
+  return scores;
+}
+
+/**
+ * The world's actor of that name: one imported from a compendium or an
+ * adventure first (a hand-made copy of the same name is the GM's scratch);
+ * among those, one from the module most of the book's creatures come from
+ * (`scores`, gbBookSourceScores), then one filed in a folder over a stray
+ * (0.183.1: in one adventure world a creature's page opened another
+ * module's copy of it). Else the system's own creature of that name (`packed`,
+ * from gbBookPackedActors), so a page of the standard book in a world
+ * without the creature still opens its statblock.
+ */
+function gbHarvestBookActorUuid(name, packed = null, scores = null) {
   const named = [...(game.actors?.filter?.(a => a.name === name) ?? [])];
-  const imported = (a) => !!(a?._stats?.compendiumSource ?? a?.flags?.core?.sourceId);
-  return (named.find(imported) ?? named[0])?.uuid ?? packed?.get?.(name) ?? "";
+  const rank = (a) => { const p = gbActorSourcePackage(a); return [p ? 1 : 0, p ? scores?.get?.(p) ?? 0 : 0, a?.folder ? 1 : 0]; };
+  let best = null, bestRank = null;
+  for (const a of named) {
+    const r = rank(a);
+    if (!best || r[0] > bestRank[0] || (r[0] === bestRank[0] && (r[1] > bestRank[1] || (r[1] === bestRank[1] && r[2] > bestRank[2])))) { best = a; bestRank = r; }
+  }
+  return best?.uuid ?? packed?.get?.(name) ?? "";
 }
 
 /**
@@ -152,7 +182,8 @@ async function gbPlaceHarvestBookNow(data, { standard = false } = {}) {
 
   const packed = await gbBookPackedActors();
   const entries = [...(data?.creatures ?? [])].sort((a, b) => String(a.creature).localeCompare(String(b.creature)));
-  const wanted = entries.map(e => ({ name: e.creature, html: gbHarvestBookPageHtml(e, gbHarvestBookActorUuid(e.actor || e.creature, packed)) }));
+  const scores = gbBookSourceScores(entries.map(e => e.actor || e.creature));
+  const wanted = entries.map(e => ({ name: e.creature, html: gbHarvestBookPageHtml(e, gbHarvestBookActorUuid(e.actor || e.creature, packed, scores)) }));
   return { book: String(journal.name ?? name), ...await gbWriteBookPages(journal, wanted) };
 }
 

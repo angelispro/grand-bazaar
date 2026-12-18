@@ -2,7 +2,7 @@
   "id": "grand-bazaar",
   "title": "Angel's Emporium",
   "description": "Generates themed Item Piles merchants from your installed compendiums. Pick a theme, a party level and a settlement size, and get a stocked, priced, named shop. Party level gates rarity; settlement wealth gates breadth. Themes are editable data, campaign flavour is a swappable setting pack, and a pasted item list from an LLM can be resolved against your compendiums and committed after review.",
-  "version": "0.183.0",
+  "version": "0.183.1",
   "compatibility": {
     "minimum": "13",
     "verified": "14.370"
@@ -202,5 +202,5 @@
   "url": "https://github.com/angelispro/grand-bazaar",
   "bugs": "https://github.com/angelispro/grand-bazaar/issues",
   "manifest": "https://github.com/angelispro/grand-bazaar/releases/latest/download/module.json",
-  "download": "https://github.com/angelispro/grand-bazaar/releases/download/v0.183.0/grand-bazaar.zip"
+  "download": "https://github.com/angelispro/grand-bazaar/releases/download/v0.183.1/grand-bazaar.zip"
 }

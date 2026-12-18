@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.183.1 (public beta)
+
+From 0.181.0 or later, a reload is enough.
+
+- **A harvest book's pages open the adventure's own creature.** When a world has several copies of a creature (an adventure's Wolf, another module's Wolf, a stray copy), a page now opens the copy from the module most of the book's creatures come from, and a filed one over a stray. Placing or updating a book sets its links again.
+
 ## 0.183.0 (public beta)
 
 From 0.181.0 or later, a reload is enough.
