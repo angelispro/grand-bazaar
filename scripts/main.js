@@ -55,6 +55,7 @@ Hooks.once("init", () => {
   gbRegisterOrderHooks();
   gbRegisterHarvestHooks();
   gbRegisterWorkbenchHooks();
+  gbRegisterBenches();
   gbRegisterLoreHooks();
   // Trader bounties: the coin on a token, the kill counted, the strip in the shop.
   gbRegisterBountyHooks();
@@ -114,6 +115,8 @@ Hooks.once("ready", () => {
     buildCatalog: gbBuildCatalog,
     themes: () => gbAllThemes(gbSetting("themeOverrides", {})),
     packs: gbAllPacks,
+    // Another module's bench on a character's menu and at the Workbench (0.184.0): see benches.js.
+    benches: GB_BENCHES_VERSION,
     // The ink ledger's beats on demand (0.163.0), GM only, nothing written:
     // motion.demo("buy"), motion.demo("haggle", { outcome, margin }), motion.demo("restock", { shop }).
     motion: { demos: GB_INK_DEMOS, demo: gbInkDemo },
@@ -436,7 +439,7 @@ Hooks.on("renderTokenHUD", (hud, html) => {
     // Or the click reaches the canvas underneath and deselects the body.
     event.preventDefault();
     event.stopPropagation();
-    new GBHarvestDialog({ actor }).render(true);
+    gbOpenHarvest(actor);
   });
   col.append(button);
 
@@ -568,7 +571,7 @@ function gbActorSheetButtons(actor) {
   if (offer("harvest", () => typeof gbCanBeHarvested === "function" && gbCanBeHarvested(actor))) {
     buttons.unshift({ key: "harvest", label: "GRAND-BAZAAR.Actor.Harvest", icon: "fas fa-box-open",
                       group: "body", hint: "GRAND-BAZAAR.Panel.Hint.Harvest",
-                      onClick: () => new GBHarvestDialog({ actor }).render(true) });
+                      onClick: () => gbOpenHarvest(actor) });
   }
 
   // Saving is only offered for shops this module made, because it is the only
@@ -939,7 +942,7 @@ function gbLabelTheClose(app, element) {
  */
 function gbPlateWord(title, moduleName, toolbox) {
   let word = String(title ?? "").trim();
-  // The plate already says the module's name, so "Angel's Emporium: Leif Luta" reads "Leif Luta" (0.162.1).
+  // The plate already says the module's name, so "Angel's Emporium: Erling Luta" reads "Erling Luta" (0.162.1).
   if (moduleName && word.startsWith(`${moduleName}: `)) word = word.slice(moduleName.length + 2).trim();
   return !word || word === moduleName ? toolbox : word;
 }

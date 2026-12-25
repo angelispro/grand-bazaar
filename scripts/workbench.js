@@ -1896,7 +1896,7 @@ class GBWorkbench extends GBWbHbs(GBWbAppV2) {
     position: { width: 720, height: 640 },
     classes: ["grand-bazaar", "gb-dialog", "gb-workbench"],
     actions: { start: GBWorkbench.#onStart, salvage: GBWorkbench.#onSalvage, mend: GBWorkbench.#onMend, preserve: GBWorkbench.#onPreserve,
-      study: GBWorkbench.#onStudy, studyReset: GBWorkbench.#onStudyReset, scribe: GBWorkbench.#onScribe, ledger: GBWorkbench.#onLedger }
+      study: GBWorkbench.#onStudy, studyReset: GBWorkbench.#onStudyReset, scribe: GBWorkbench.#onScribe, ledger: GBWorkbench.#onLedger, bench: GBWorkbench.#onBench }
   };
 
   static PARTS = { body: { template: "modules/grand-bazaar/templates/workbench.hbs" } };
@@ -2022,6 +2022,9 @@ class GBWorkbench extends GBWbHbs(GBWbAppV2) {
       canStudyReset: !!game.user?.isGM && gbStudyCharacter(this.actor) && ((this.actor?.getFlag?.(GB_ID, "studied") ?? []).length > 0 || (this.actor?.getFlag?.(GB_ID, "studyRest") ?? []).length > 0),
       // Scribing a scroll, by hand (scribe-ui.js).
       canScribe: this.venue === "self" && gbCanScribe(this.actor),
+      // Other modules' benches (benches.js, 0.184.0), at the character's own Workbench only: a shop's is its keeper's.
+      benches: this.venue === "self"
+        ? gbBenchesFor(this.actor).map(b => ({ ...b, label: game.i18n.localize(b.label), hint: game.i18n.localize(b.hint) })) : [],
       empty: rows.length === 0 && salvage.length === 0 && mend.length === 0 && preserve.length === 0,
       emptyLine: this.venue === "shop"
         ? gbT("Craft.NothingHere", { shop: this.merchant?.name ?? "" })
@@ -2072,6 +2075,14 @@ class GBWorkbench extends GBWbHbs(GBWbAppV2) {
     // Straight to the roll for one creature's parts; asked which, for more (v0.121.0).
     await gbStudyFromBench(this.actor);
     this.render(false);
+  }
+
+  /** Another module's bench: opened, and once its window is done this one reads what waits there again. */
+  static async #onBench(event, target) {
+    const bench = gbBenchesFor(this.actor).find(b => b.id === target?.dataset?.key);
+    if (!bench) return;
+    await gbOpenBench(bench);
+    if (this.rendered) this.render(false);
   }
 
   static #onScribe() {

@@ -14,6 +14,8 @@ function gbReadHarvestBooks() {
   const known = { materials: GB_BODY_MATERIALS, parts: gbHarvestPartNames(), tools: GB_DND5E_TOOL_IDS };
   const entries = [];
   const problems = [];
+  // The names already read (0.184.2: comparing each page with every one before it was most of the reading).
+  const seen = new Set();
   // A collection, or anything else a stand-in world calls its journal.
   const all = (list) => [...(list?.contents ?? (typeof list?.[Symbol.iterator] === "function" ? list : []))];
   // A campaign's own books before the standard one, so theirs is the page that stands (0.141.0).
@@ -28,7 +30,9 @@ function gbReadHarvestBooks() {
       const read = gbParseHarvestBookPage(page?.text?.content ?? "", page?.name, known);
       // One page per creature: a second book (or a copied page) never doubles
       // its parts or its recipes. The first read stands.
-      if (entries.some(e => gbBookName(e.creature) === gbBookName(read.entry.creature))) continue;
+      const name = gbBookName(read.entry.creature);
+      if (seen.has(name)) continue;
+      seen.add(name);
       entries.push(read.entry);
       problems.push(...read.problems.map(p => ({ page: String(page?.name ?? ""), ...p })));
     }
@@ -58,9 +62,20 @@ function gbForgetHarvestBooks() {
   gbHarvestBookMemo = null;
 }
 
+/**
+ * Is this page or journal a harvest book's, or did this change make a journal one, or stop it being one? Every other page
+ * written (the Lorekeeper writes one for each new face as a fight begins) had the whole book read again (0.184.2).
+ */
+function gbTouchesHarvestBook(doc, change) {
+  if (!doc) return true;
+  const journal = doc.documentName === "JournalEntryPage" ? doc.parent : doc;
+  if (!journal || foundry.utils.getProperty(journal, `flags.${GB_ID}.harvestBook`)) return true;
+  return Object.keys(foundry.utils.flattenObject(change?.flags ?? {})).some(k => k.includes(GB_ID)) || Object.keys(change ?? {}).some(k => k.startsWith("flags."));
+}
+
 for (const hook of ["createJournalEntryPage", "updateJournalEntryPage", "deleteJournalEntryPage",
                     "createJournalEntry", "updateJournalEntry", "deleteJournalEntry"]) {
-  Hooks.on(hook, gbForgetHarvestBooks);
+  Hooks.on(hook, (doc, change) => { if (gbTouchesHarvestBook(doc, change)) gbForgetHarvestBooks(); });
 }
 
 /**

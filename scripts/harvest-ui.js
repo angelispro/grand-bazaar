@@ -373,6 +373,23 @@ async function gbDecideHarvest(creature, verdict) {
 }
 
 /**
+ * Open the harvest window. A GM's own press on Harvest is also their yes to
+ * the party (0.184.1, owner: "when clicking the harvest option it should
+ * automatically allow players to harvest"), so no player is held up by a
+ * question after it. A body the GM closed stays closed.
+ *
+ * @param {Actor} creature
+ */
+function gbOpenHarvest(creature) {
+  if (game.user?.isGM && gbHarvestDecision(creature) === "") {
+    gbDecideHarvest(creature, "yes")
+      .then(() => gbInfo("Harvest.OpenedToAll", { creature: creature.name }))
+      .catch(err => console.error("Angel's Emporium | opening the body to the party failed:", err));
+  }
+  new GBHarvestDialog({ actor: creature }).render(true);
+}
+
+/**
  * The GM's HUD switch: an open body is closed; a closed one opened, and when
  * its whole kind was closed, the kind opened again too.
  *
@@ -1825,7 +1842,7 @@ function gbAnswerHarvestCall(uuid) {
   }
   // The GM has not said yet: asked now, and the window opens on a yes (0.145.0).
   if (open === "ask") { gbAskHarvestPermit(uuid, creature); return; }
-  new GBHarvestDialog({ actor: creature }).render(true);
+  gbOpenHarvest(creature);
 }
 
 /** The socket kinds of a player's ask to harvest a body, and the GM's answer (0.145.0). */

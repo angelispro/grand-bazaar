@@ -120,7 +120,7 @@ const GB_NORSE_PACK = {
     proprietor: [
       "Halvard", "Sigrun", "Bjarke", "Ingrith", "Ottarr", "Thora",
       "Eirik", "Gudrun", "Sten", "Ragna", "Torvald", "Astrid", "Knut", "Hilde",
-      "Leif", "Solveig", "Gorm", "Yrsa", "Alrik", "Bera", "Sveinn", "Dagny",
+      "Erling", "Solveig", "Gorm", "Yrsa", "Alrik", "Bera", "Sveinn", "Dagny",
       "Hakon", "Frida", "Orm", "Tove", "Ulf", "Ranveig", "Egil", "Saga"
     ],
     locale: [

@@ -2311,7 +2311,8 @@ function gbHarvestOpenTo(facts) {
   if (Number.isFinite(hp) && hp > 0 && (facts?.companion || !facts?.markedDead)) return "alive";
   if (facts?.companion && !facts?.markedDead) return "dying";
   if (facts?.gm === "no" || facts?.gm === "never") return "closed";
-  if (facts?.fighting) return "fighting";
+  // A yes given while the fight still runs is the GM opening this body on purpose (0.184.1).
+  if (facts?.fighting && facts?.gm !== "yes") return "fighting";
   if (facts?.locked) return "locked";
   if (facts?.asks && facts?.gm !== "yes") return "ask";
   return "ok";

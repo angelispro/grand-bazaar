@@ -548,7 +548,7 @@ function gbGuidePages() {
         a famous kill, or one sale or buy worth the shop's whole till is kept
         as a deed. Its own town hears it at once; with <em>ask me first</em>
         on, nothing goes further until you say. A shop's Emporium card lists
-        <em>What its town has heard</em>: each deed with its chip (+1 Leif),
+        <em>What its town has heard</em>: each deed with its chip (+1 Erling),
         where it came from, and when it fades. <strong>Let it be known</strong>
         sends it on its way, <strong>Keep it quiet</strong> keeps it in its
         own town, <strong>Forget it</strong> takes it back from every town.

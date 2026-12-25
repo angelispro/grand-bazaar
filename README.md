@@ -103,6 +103,17 @@ await gb.motion.demo("restock");                                   // the pen do
 await gb.motion.demo("restock", { shop: actor });                  // or one shop's
 ```
 
+A module with a crafting window of its own can put it on a character's menu and
+as a button at their Workbench. It is asked each time they are drawn:
+
+```js
+Hooks.on("grand-bazaar.benches", ({ actor, add }) => add({
+  id: "my-module.forge", label: "The Forge", hint: "What it is for.", icon: "fas fa-fire",
+  status: "3 doses on hand",            // optional: what waits there
+  open: () => openMyForge(actor)        // awaited, then the Workbench reads the status again
+}));
+```
+
 [docs/SETTING-PACKS.md](docs/SETTING-PACKS.md) explains how to write a setting
 pack (names, flavour and stock weighting for your campaign) from another module.
 

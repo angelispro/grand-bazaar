@@ -1413,6 +1413,11 @@ body.gb-look-gothic .gb-price-news-card { box-shadow: inset 3px 0 0 #141414; }
 .gb-study-card .gb-saga-tag { font-size: var(--gb-t1); text-transform: uppercase; letter-spacing: 0.05em; border: 1px solid currentColor;
   border-radius: 3px; padding: 0 4px; margin-left: 6px; white-space: nowrap; opacity: 0.85; }
 .grand-bazaar .gb-craft-study { margin: 0 0 8px; }
+/* Scribe and other modules' benches in one row (0.184.0). */
+.grand-bazaar .gb-benches { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.grand-bazaar .gb-benches button { flex: 0 0 auto; width: auto; }
+.grand-bazaar .gb-bench { display: inline-flex; align-items: center; gap: 8px; }
+.grand-bazaar .gb-bench-status { font-style: italic; }
 /* What is left to study, a creature a line (v0.123.0). */
 .grand-bazaar .gb-study-lines { margin: -4px 0 8px; padding-left: 18px; font-size: var(--gb-t3); opacity: 0.85; }
 .grand-bazaar .gb-study-lines li { margin: 0; }

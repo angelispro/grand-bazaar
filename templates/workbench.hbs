@@ -11,8 +11,16 @@
       <p class="gb-craft-study"><button type="button" data-action="study">{{localize "GRAND-BAZAAR.Craft.Study"}}</button></p>
       <ul class="gb-study-lines">{{#each studyLines}}<li>{{this}}</li>{{/each}}</ul>
     {{/if}}
-    {{#if canScribe}}
-      <p class="gb-craft-study"><button type="button" data-action="scribe">{{localize "GRAND-BAZAAR.Scribe.Button"}}</button></p>
+    {{#if (or canScribe benches.length)}}
+      <div class="gb-craft-study gb-benches">
+        {{#if canScribe}}<button type="button" data-action="scribe">{{localize "GRAND-BAZAAR.Scribe.Button"}}</button>{{/if}}
+        {{#each benches}}
+          <span class="gb-bench">
+            <button type="button" data-action="bench" data-key="{{this.id}}" {{#if this.hint}}data-tooltip="{{this.hint}}"{{/if}}><i class="{{this.icon}}" inert></i> {{this.label}}&hellip;</button>
+            {{#if this.status}}<span class="gb-bench-status">{{this.status}}</span>{{/if}}
+          </span>
+        {{/each}}
+      </div>
     {{/if}}
     {{#if canStudyReset}}
       <p class="gb-craft-study"><button type="button" data-action="studyReset">{{localize "GRAND-BAZAAR.Craft.StudyReset"}}</button></p>

@@ -301,7 +301,7 @@ function gbWordWhat(deed) {
   return deed?.what || deed?.shop || "";
 }
 
-/** A deed in a sentence: "Leif Luta brought down the Wyvern". */
+/** A deed in a sentence: "Erling Luta brought down the Wyvern". */
 function gbWordDeedText(deed) {
   const who = deed?.actorName || gbT("Word.Someone");
   const what = gbWordWhat(deed);
@@ -556,7 +556,7 @@ function gbWordFadesText(deed, now) {
 
 /**
  * The "What <town> has heard" list on a shop's card (look A): each deed this town has heard, on its way, or kept to a
- * town in its region, with its chip (+1 Leif) and where it came from, when, and how long it has. GM only.
+ * town in its region, with its chip (+1 Erling) and where it came from, when, and how long it has. GM only.
  * @param {Actor} shop
  * @returns {object|null}
  */

@@ -512,7 +512,9 @@ const GB_THEMES = [
       container: 0.8
     },
     rarityCurve: "martial", priceBand: { minGp: 0.5, maxGp: null },
-    signature: [{ name: ["Flask of Holy Water", "Holy Water (flask)", "Holy Water"], qty: 4 }, { name: "Priest's Pack", qty: 1 }, { name: "Healer's Kit", qty: 2 }],
+    signature: [{ name: ["Flask of Holy Water", "Holy Water (flask)", "Holy Water"], qty: 4 }, { name: "Priest's Pack", qty: 1 }, { name: "Healer's Kit", qty: 2 },
+      // For holy water and wards (0.184.0): the module's own (module-items.js), as no compendium has it.
+      { name: "Powdered Silver", qty: 12, optional: true }],
     buyMod: 1.0, sellMod: 0.5, scrolls: false, cursedDiscount: false,
     naming: {
       patterns: ["The Shrine of {oath}", "{locale} Temple Almonry", "The {signage} Reliquary"],

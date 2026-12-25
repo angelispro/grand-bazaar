@@ -177,7 +177,13 @@ const GB_MODULE_ITEMS = [
     img: "icons/environment/settlement/wagon-black.webp",
     description: "A light two-wheeled fighting platform, built for speed over rough ground."
   }),
-  ...GB_GEMS
+  ...GB_GEMS,
+  // A temple's powdered silver (0.184.0), sold by the measure. Of the kind "resource", never "trade" or "material": those
+  // are a rare craft's components, and its pick takes the cheapest first (gbAutoComponents), which would eat it unasked.
+  gbSuppliedItem({ uuid: `${GB_ITEM_PREFIX}powdered-silver`, name: "Powdered Silver", type: "loot", priceGp: 10, weightLb: 0.1,
+    img: "icons/commodities/materials/powder-grey.webp",
+    description: "One measure of silver, ground fine and sifted. It goes into holy water, and into the circles drawn against fiends and the undead.",
+    system: { type: { value: "resource", subtype: "" }, identifier: "powdered-silver" } })
 ];
 
 /** Look one up by its synthetic uuid. */
